@@ -1,0 +1,5 @@
+# Virtua Racing (vr): the screen view of MAME's built-in vr.lay, chosen by Build-Config from the monitor
+# (resolutions.csv, MAME_VR_VUE). vr.lay's first view is "Wide (16:9)", taken by "view auto": on a 4:3 screen the
+# game would sit in a 16:9 frame whatever its own Monitor setting. "Screen 0 Standard (4:3)" on 4:3 screens and in
+# the super-resolutions, "Wide (16:9)" on 16:9 screens. The full view name is needed. Mame and Mame LINK.
+view                      {{MAME_VR_VUE}}

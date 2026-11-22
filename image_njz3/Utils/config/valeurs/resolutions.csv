@@ -42,16 +42,21 @@
 # ASPECT_AP : aspect_ratio d AttractPlus (ffbedition), meme regle : 4:3 en super-resolution,
 # le menu dessine dans un cadre 4:3 etire a tout l ecran ; original ailleurs (choix du
 # proprietaire, 20/11/2026). Pose par la cible LINES (attract.cfg.lignes).
-RES;LARGEUR;HAUTEUR;PLEIN_ECRAN;ECHELLE_RENDU;METHODE_ECHELLE;ASPECT;UPSCALE_2D;MODE_FENETRE;ETIRER;FLYCAST_RENDU;FLYCAST_VRES;FLYCAST_ETIRER;FLYCAST_LARGE;SUPERMODEL_LARGE;SUPERMODEL_UPSCALE;MAME_GARDER_ASPECT;MAME_POLICE;MAME_VIDEO;MAME_NAMCO_ASPECT;MAME_NAMCO_FILTRE;HIKARU_LARGE;MAME_HIRES3D;MAME_LARGE;ASPECT_CHARGEURS;ASPECT_AP
-_320x240;320;240;true;1;nearest;4:3;faithful;BORDERLESS;false;240;480;no;no;false;0;1;uismall;d3d;auto;1;false;1;0;ORIGINAL;original
-_512x384;512;384;true;1;nearest;4:3;faithful;BORDERLESS;false;480;480;no;no;false;0;1;uismall;d3d;auto;1;false;2;0;ORIGINAL;original
-_640x480;640;480;true;1;bilinear;4:3;faithful;BORDERLESS;false;480;480;no;no;false;0;1;default;d3d;auto;1;false;2;0;ORIGINAL;original
-_1024x384;1024;384;true;1;bilinear;4:3;faithful;BORDERLESS_STRETCH;true;480;480;yes;no;false;0;0;uismall;d3d;auto;1;false;2;0;4:3;4:3
-_1024x768;1024;768;true;2;bilinear;4:3;faithful;BORDERLESS;false;720;720;no;no;false;0;1;default;d3d;auto;1;false;2;0;ORIGINAL;original
-_1280x240;1280;240;true;1;nearest;4:3;faithful;BORDERLESS_STRETCH;true;480;480;yes;no;false;0;0;uismall;d3d;auto;1;false;1;0;4:3;4:3
-_1920x240;1920;240;true;1;nearest;4:3;faithful;BORDERLESS_STRETCH;true;480;480;yes;no;false;0;0;uismall;d3d;auto;1;false;1;0;4:3;4:3
-_1280x480;1280;480;true;1;bilinear;4:3;faithful;BORDERLESS_STRETCH;true;480;480;yes;no;false;0;0;uismall;d3d;auto;1;false;2;0;4:3;4:3
-_1280x960;1280;960;true;2;bilinear;4:3;faithful;BORDERLESS;false;960;720;no;no;false;0;1;default;bgfx;auto;1;false;2;0;ORIGINAL;original
-_1920x1080;1920;1080;true;2;bilinear;16:9;faithful;BORDERLESS;false;960;720;no;yes;true;2;1;default;bgfx;16:9;0;true;3;1;ORIGINAL;original
-_2560x1440;2560;1440;true;3;bilinear;16:9;faithful;BORDERLESS;false;1440;720;no;yes;true;2;1;default;bgfx;16:9;0;true;4;1;ORIGINAL;original
-_3840x2160;3840;2160;true;4;bilinear;16:9;faithful;BORDERLESS;false;2160;720;no;yes;true;2;1;default;bgfx;16:9;0;true;6;1;ORIGINAL;original
+#
+# MAME_VR_VUE : vue de Virtua Racing sous MAME (ini\vr.ini, Mame et Mame LINK). La disposition d ecran
+# integree vr.lay n a d abord qu une vue 16:9, prise par view auto : sur un ecran 4:3 le jeu serait dans un
+# cadre 16:9. Wide (16:9) aux resolutions 16:9, Screen 0 Standard (4:3) ailleurs, super-resolution comprise
+# (22/11/2026, premier clone en 640x480).
+RES;LARGEUR;HAUTEUR;PLEIN_ECRAN;ECHELLE_RENDU;METHODE_ECHELLE;ASPECT;UPSCALE_2D;MODE_FENETRE;ETIRER;FLYCAST_RENDU;FLYCAST_VRES;FLYCAST_ETIRER;FLYCAST_LARGE;SUPERMODEL_LARGE;SUPERMODEL_UPSCALE;MAME_GARDER_ASPECT;MAME_POLICE;MAME_VIDEO;MAME_NAMCO_ASPECT;MAME_NAMCO_FILTRE;HIKARU_LARGE;MAME_HIRES3D;MAME_LARGE;ASPECT_CHARGEURS;ASPECT_AP;MAME_VR_VUE
+_320x240;320;240;true;1;nearest;4:3;faithful;BORDERLESS;false;240;480;no;no;false;0;1;uismall;d3d;auto;1;false;1;0;ORIGINAL;original;Screen 0 Standard (4:3)
+_512x384;512;384;true;1;nearest;4:3;faithful;BORDERLESS;false;480;480;no;no;false;0;1;uismall;d3d;auto;1;false;2;0;ORIGINAL;original;Screen 0 Standard (4:3)
+_640x480;640;480;true;1;bilinear;4:3;faithful;BORDERLESS;false;480;480;no;no;false;0;1;default;d3d;auto;1;false;2;0;ORIGINAL;original;Screen 0 Standard (4:3)
+_1024x384;1024;384;true;1;bilinear;4:3;faithful;BORDERLESS_STRETCH;true;480;480;yes;no;false;0;0;uismall;d3d;auto;1;false;2;0;4:3;4:3;Screen 0 Standard (4:3)
+_1024x768;1024;768;true;2;bilinear;4:3;faithful;BORDERLESS;false;720;720;no;no;false;0;1;default;d3d;auto;1;false;2;0;ORIGINAL;original;Screen 0 Standard (4:3)
+_1280x240;1280;240;true;1;nearest;4:3;faithful;BORDERLESS_STRETCH;true;480;480;yes;no;false;0;0;uismall;d3d;auto;1;false;1;0;4:3;4:3;Screen 0 Standard (4:3)
+_1920x240;1920;240;true;1;nearest;4:3;faithful;BORDERLESS_STRETCH;true;480;480;yes;no;false;0;0;uismall;d3d;auto;1;false;1;0;4:3;4:3;Screen 0 Standard (4:3)
+_1280x480;1280;480;true;1;bilinear;4:3;faithful;BORDERLESS_STRETCH;true;480;480;yes;no;false;0;0;uismall;d3d;auto;1;false;2;0;4:3;4:3;Screen 0 Standard (4:3)
+_1280x960;1280;960;true;2;bilinear;4:3;faithful;BORDERLESS;false;960;720;no;no;false;0;1;default;bgfx;auto;1;false;2;0;ORIGINAL;original;Screen 0 Standard (4:3)
+_1920x1080;1920;1080;true;2;bilinear;16:9;faithful;BORDERLESS;false;960;720;no;yes;true;2;1;default;bgfx;16:9;0;true;3;1;ORIGINAL;original;Wide (16:9)
+_2560x1440;2560;1440;true;3;bilinear;16:9;faithful;BORDERLESS;false;1440;720;no;yes;true;2;1;default;bgfx;16:9;0;true;4;1;ORIGINAL;original;Wide (16:9)
+_3840x2160;3840;2160;true;4;bilinear;16:9;faithful;BORDERLESS;false;2160;720;no;yes;true;2;1;default;bgfx;16:9;0;true;6;1;ORIGINAL;original;Wide (16:9)

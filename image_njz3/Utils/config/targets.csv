@@ -41,6 +41,10 @@ Emulators\Supermodel LINK\Config\Supermodel.ini;Emulators\Supermodel\Config\Supe
 # (memes cles).
 Emulators\Mame\mame.ini;Emulators\Mame\mame.ini.template;_single;TEMPLATE;
 Emulators\Mame LINK\mame.ini;Emulators\Mame\mame.ini.template;_single;TEMPLATE;
+# Virtua Racing : la vue de vr.lay selon le format de l ecran (MAME_VR_VUE), dans le dossier ini que lisent
+# Mame et Mame LINK (inipath .;ini;ini/presets).
+Emulators\Mame\ini\vr.ini;Emulators\Mame\ini\vr.ini.template;_single;TEMPLATE;
+Emulators\Mame LINK\ini\vr.ini;Emulators\Mame\ini\vr.ini.template;_single;TEMPLATE;
 # Affichage des deux chargeurs selon la resolution (MODE_FENETRE), dans leur
 # ini. linuxloader lit la copie de son ini faite dans son dossier d ecriture
 # (Saves\linuxloader_<identite>) : la cible STALE efface celles qui ne sont
