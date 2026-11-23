@@ -14,6 +14,146 @@
 
                                  CHANGE LOG
 
+Commit 080672b on 2026-11-20 by njz3
+
+    Merge upstream 596f154: Model 1/2 lamps, Model 3 IRQ enable, MIDI USART, ski
+    board
+
+    Upstream master 0b82a98..596f154: the Model 1 I/O board's lamps, the Model 2 
+    original I/O board's (Daytona USA), lamp outputs named only where they are 
+    lamps; Model 3: an IRQ enable write updates the PowerPC's IRQ line, the MIDI 
+    port is the uPD71051 USART (its TxRDY the sound IRQ), the ski board answers 
+    without force feedback.
+
+    Model2.cpp, port F: upstream's LampOutputWrite, then our guns' motors
+    (m_stateOutputs.Lamps); port E keeps our DriveCommandOutput (RawDrive,
+    M2ffb).
+
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+Commit 940f44a on 2026-11-20 by njz3
+
+    EPR-20512 simulated without its ROM for Sega Rally 2 and ECA
+
+    Without epr-20512.bin (ECA's sets never have it), Sega Rally 2 and Emergency
+    Call Ambulance ran with a dummy drive board: no force feedback. Their board
+    is now simulated without its ROM, whatever SimulateDriveBoard says (with the
+    ROM, SimulateDriveBoard already ran the same simulation for both).
+
+    The simulation reads a few tables (traced with both games: attract, start, 
+    race, test menu). BuildRomlessServoImage rebuilds them from what they do, 
+    nothing copied: the parameter rows (FC 0C + 8 a row; FD 11, 21, 21, 31, 31, 
+    41, 51, 51), the servo table (80, a push of 1 within 8 of the centre), the 
+    torque tables (FE = 80 +- n), the FB curve (87 + 8 n); the shakes C2 and C6, 
+    which neither game sends, play nothing. CWheelBoard::SimulateWithoutROM 
+    passes the image to the simulation; Model3.cpp uses it for the srally2 and 
+    eca families, with a line in the log.
+
+    Agent mode, a ROM folder without EPR-20512: the start-up and each phase's 
+    register writes as emulated and as simulated with the ROM; ECA's race, the 
+    last FE of each frame as with the ROM on 1915 of 1920 frames.
+
+    README, GameNotes, Games.xml's comment, FFBRework.md 2.29.
+
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+Commit f3b0d08 on 2026-11-20 by njz3
+
+    ECA: its bytes to EPR-20512 as on a cabinet; Naomi drive boards removed
+
+    An original ECA cabinet's drive board runs EPR-20512: the game's bytes now 
+    reach it as they do there, the step of ECA's table included (magnitudes 0, 
+    1, 5, 9, then the torque + 5). The centring spring EcaSpring (30 %) stays, 
+    for the servo board's stiff spring a DirectInput spring plays weaker.
+
+    The emulation of F355 Challenge's and 18 Wheeler's Naomi drive boards
+    (EPR-21867, EPR-23000), added for ECA's list of programs, is gone: no game 
+    uses them since ECA has EPR-20512 alone. CWheelBoard is back to its code 
+    before them (start-up replies, servo registers, gain, wheel read), and the 
+    Tab menu's DIP notes lose theirs.
+
+    README, GameNotes, FFBRework.md 2.28.
+
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+Commit 7df3be2 on 2026-11-20 by njz3
+
+    ECA: the factory drive board program is EPR-20512 (photo of an original
+    cabinet)
+
+    A photo of the drive board of an original, dedicated Emergency Call 
+    Ambulance cabinet, sent by its owner: board 838-12898 (PCB PEP04-0001-02), 
+    its program EPROM labelled EPR-20512. The manual's part number is right, but 
+    its name for the board, "DRIVE BD DUT" (Daytona USA 2's code), misled: the 
+    board carries Sega Rally 2's program, which Supermodel already uses alone 
+    for ECA.
+
+    Games.xml's comment, README, GameNotes, FFBRework.md 2.28.
+
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+Commit 596f154 on 2026-11-19 by Ian
+
+    Model 2: name only the lamp outputs that are lamps
+
+    Port F's bits differ per game (MAME's OUTPUTS notes): bit 2 is the start
+    lamp in all of them, but Desert Tank's bits 6-7 are its gun motors, Sega
+    Rally's VR lamp is bit 5, Indy 500's, Over Rev's and Super GT 24h's view
+    lamps are bits 4-5, STCC's bit 3 is the max revs lamp, Virtua Cop's bit 3
+    its second start lamp. All games keep the byte as RawLamps; Start is named
+    for all, the view and leader lamps only where MAME says which bits they are.
+
+Commit dfcd93e on 2026-11-19 by Ian
+
+    Model 1: name only the lamp outputs that are lamps
+
+    MAME's per-game output handlers give port F's bits different meanings: 
+    Virtua Fighter's bit 3 is start 2, Star Wars Arcade's VR lamp is bit 4, Wing 
+    War R360's bit 3 is the danger lamp and NetMerc's bit 2 the trigger/thumb 
+    motor. All games keep the byte as RawLamps; Start is named for all but 
+    NetMerc, the view lamps for Virtua Racing, V-Formula and Wing War, the 
+    leader lamp for the Virtua Racing sets.
+
+Commit e90c186 on 2026-11-19 by Ian
+
+    Model 1: the I/O board's lamps
+
+    The same I/O board as Daytona: its firmware (epr-14869c at 016E) copies
+    DPRAM byte 0F, the game's lamps, to port F (coin counters, start, VR1-4,
+    leader). It now drives the lamp outputs as Model 2's and Model 3's, held at
+    0 while the board boots (the DPRAM starts as FF).
+
+    Virtua Racing and Wing War run their lamp chases in attract mode.
+
+Commit 1e46afa on 2026-11-19 by Ian
+
+    Model 2: the original I/O board's lamps (Daytona USA)
+
+    The board's firmware (epr-14869c at 016E) copies DPRAM byte 0F, the game's 
+    lamps, to its port F: coin counters, start, VR1-4 and leader, as the 2A/B/C 
+    I/O chip's port F. We wrote FF there every frame as an input port, which 
+    broke the game's read-modify-write of it; only byte 0E (port G) is one. Byte
+    0F now drives the lamp outputs each frame.
+
+    Daytona's attract mode runs its VR/leader lamp chase, the leader lamp
+    flashes in a race.
+
+Commit be8aa59 on 2026-11-18 by Ian
+
+    Model 3: an IRQ enable write updates the PowerPC's IRQ line
+
+    The line is high whenever an enabled IRQ is pending, but it was only worked 
+    out when an IRQ was asserted or cleared, not when the mask changed. With the 
+    sound IRQ now the USART's TxRDY, pending whenever the USART can take a byte, 
+    Sega Rally 2 unmasking it at 78670 to send a command didn't take it until 
+    some other IRQ came along: in a race the game missed frames (12 two frame 
+    hitches in 25 seconds) and drew corrupt geometry. It now draws every frame.
+
+    Daytona 2 PE, ECA, Fighting Vipers 2, Scud Race (and DX, Plus, Plus a), 
+    Spikeout FE, VF3 and VF3tb states: PowerPC RAM identical every 60 frames for 
+    600 frames. Ocean Hunter and L.A. Machineguns (not repeatable run to run) 
+    play normally.
+
 Commit 6a3f1e6 on 2026-11-18 by njz3
 
     ECA: EPR-20512 only; centring spring 30 % on its Game page, linear torque
@@ -60,6 +200,39 @@ Commit 1d5df85 on 2026-11-18 by njz3
     FFBRework.md 2.28, README.
 
     Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+Commit b850e0d on 2026-11-18 by Ian
+
+    Model 3: the MIDI port is the uPD71051 USART, its TxRDY the sound IRQ
+
+    The sound commands go to the SCSP through the main board's uPD71051 (an 
+    8251), whose TxRDY/RxRDY is IRQ 0x40. It was simulated with a burst of up to 
+    128 sound IRQs in vblank only. The port is now the 8251 emulation Model 1/2 
+    use (data port: transmit buffer, control port: mode/command), clocked with 
+    the PowerPC through the whole frame at 500 kHz (31.25 kbaud at the games'
+    x16 mode, 4E, as MAME's Model 2 for the same chip).
+
+    After a byte is written the IRQ stays clear for 1000 PowerPC cycles (TxRDY 
+    comes back when the byte moves to the transmit register): the games' 
+    handlers poll until it is clear (Scud Race at 1E18, Ski Champ at 99A84), and 
+    released at once they spin forever. Loaded states start with that hold, so 
+    one saved with a handler polling carries on.
+
+    Fixes Ski Champ (export) freezing on the FBI screen: its vblank handler 
+    fills its 32 entry sound queue and adds to it in the next vblank, before 
+    anything drained it. States saved before keep working (the USART is set up 
+    from the saved control value). Scud Race, Scud Race Plus, VF3, VF3tb, Le
+    Mans 24, Spikeout, Daytona 2, ECA and Fighting Vipers 2 states were pixel 
+    identical; Sega Rally 2 plays at the same speed with no repeated frames.
+
+Commit 14a48e5 on 2026-11-18 by Ian
+
+    Model 3: the ski board answers without force feedback
+
+    With ForceFeedback off the simulated ski board was disabled, so every read 
+    returned FF: the export versions of Ski Champ stopped at boot with DRIVE 
+    BOARD TROUBLE, CODE: FF. The board now always answers; ForceFeedback only 
+    controls the vibration.
 
 Commit 4948140 on 2026-11-17 by njz3
 

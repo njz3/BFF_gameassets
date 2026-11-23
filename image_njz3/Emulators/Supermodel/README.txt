@@ -721,7 +721,8 @@ STANDARD (TEST, GAME SYSTEM): a blank NVRAM in Supermodel gets the game's own
 factory settings, which are not STANDARD, so nothing needs changing.
 
 Drive board ROMs are optional: without one, the game runs without its drive
-board, or for the Model 1 and Model 2 programs with the board simulated (see
+board, or with the board simulated for the Model 1 and Model 2 programs and for
+Sega Rally 2's EPR-20512 (Sega Rally 2, Emergency Call Ambulance; see
 '-simulate-driveboard').  They can be in the game's ZIP file or beside it in the
 ROM folder (see 'Running Games').  They first appear in the MAME 0.143u6 ROM
 catalog and at the time of this writing, have not yet widely proliferated.
@@ -731,12 +732,15 @@ catalog and at the time of this writing, have not yet widely proliferated.
     Daytona USA 2   epr-20985.bin           64 KB       B139481D
     Scud Race       epr-19338a.bin          64 KB       C9FAC464
     Sega Rally 2    epr-20512.bin           64 KB       CF64350D
+    Emergency Call  epr-20512.bin           64 KB       CF64350D
+    Ambulance
 
 The sizes and checksums must match those listed above.  The file names may be
 different but will almost certainly contain the same identifying numbers.
 Ensure that the appropriate drive board ROM files are present in the
 corresponding games' ZIP archives or beside them, otherwise Supermodel will
-proceed without force feedback (a line in the log says so).
+proceed without force feedback (a line in the log says so), but for Sega Rally
+2 and Emergency Call Ambulance, whose EPR-20512 is then simulated.
 
 Force feedback will only work with the DirectInput (the default on Windows) and
 XInput input systems.  XInput is intended only for XBox 360 controllers, which
@@ -881,20 +885,21 @@ Supermodel presently only emulates a sequential shifter but cabinets with a 4-
 way H-type shifter exist and the shift sequence on this units is: 3, 3, 4, 4, 3
 or 1, 1, 2, 2, 1.
 
-Force feedback: ECA's sets have no drive board program.  The game sends the
-wheel's torque directly (a signed value in each byte), as Sega Rally 2 does to
-its drive board, so Supermodel uses Sega Rally 2's program, epr-20512.bin: put
-it in eca.zip or beside it, or keep srally2.zip in the same folder (it is found
-there by its checksum).  The other drive board programs (Daytona USA 2's, which
-the manual's "DRIVE BD DUT" suggests, Scud Race's, Le Mans 24's, the Naomi
-boards') were tried on a cabinet and are not offered: none was playable.  The
-torque goes to the board as the game works it out: ECA's own table adds a step
-to it (1, then 5, then 9 as it starts to grow, a push for the cabinet's motor
-to start), which makes every return of the wheel through the centre a jolt:
-Supermodel takes the step out (the strongest torque is then 18 against 23,
-STEERING REACTION at 4).  ECA's torque is mostly the front tyres' aligning
-moment: with a large steering angle they grip and slide in turn, and the
-torque flips every third of a second or so, knocks with the wheel held.
+Force feedback: ECA's sets have no drive board program.  Its cabinet's drive
+board runs Sega Rally 2's program, epr-20512.bin (a photo of an original
+dedicated cabinet's board, 838-12898, shows its EPROM labelled EPR-20512; the
+manual's parts list calls it "DRIVE BD DUT", Daytona USA 2's code, which is
+misleading): the game sends the wheel's torque
+directly (a signed value in each byte), as Sega Rally 2 does.  Put it in
+eca.zip or beside it, or keep srally2.zip in the same folder (it is found there
+by its checksum).  The other drive board programs (Daytona USA 2's, Scud
+Race's, Le Mans 24's, the Naomi boards') were tried on a cabinet and are not
+offered: none was playable.  The game's bytes go to the board as a cabinet's
+board gets them, the step of ECA's table included (1, then 5, then 9 as the
+torque starts to grow, a push for the cabinet's motor to start, felt as a
+small knock through the centre).  ECA's torque is mostly the front tyres'
+aligning moment: with a large steering angle they grip and slide in turn, and
+the torque flips every third of a second or so, knocks with the wheel held.
 EcaSpring (30 % by default; Game Options, Game page, "Centring spring", saved
 in ECA's section) plays a centring spring under the game's torque during the
 race.
@@ -1762,12 +1767,11 @@ not.  All options are case sensitive.
                     logic instead, for the steering wheel and joystick drive
                     boards:
 
-                        EPR-19338A  Scud Race, Dirt Devils, Emergency Call
-                                    Ambulance, Le Mans 24 (CABINET TYPE
-                                    TWIN-LEMANS)
+                        EPR-19338A  Scud Race, Dirt Devils, Le Mans 24
+                                    (CABINET TYPE TWIN-LEMANS)
                         EPR-19338   Scud Race Plus
                         EPR-20985   Daytona USA 2
-                        EPR-20512   Sega Rally 2
+                        EPR-20512   Sega Rally 2, Emergency Call Ambulance
                         EPR-18261   Le Mans 24 (CABINET TYPE TWIN-NORMAL),
                                     the Model 2 drive board of Indy 500,
                                     Sega Touring Car Championship, Over Rev
@@ -1779,7 +1783,11 @@ not.  All options are case sensitive.
 
                     The billboard is still emulated.  The Model 3 programs
                     read their tables from the drive board's ROM, which they
-                    need either way.  The Model 1 and Model 2 programs do not:
+                    need, but EPR-20512: without it (ECA's sets never have
+                    it), the few tables it reads with Sega Rally 2 and ECA are
+                    rebuilt from what they do, and it is simulated whatever
+                    this option says (C2 and C6, shakes neither game sends,
+                    play nothing).  The Model 1 and Model 2 programs do not:
                     without the ROM (MAME's sets have none of them but stcc's
                     EPR-18261; Virtua Racing's EPR-15111 is in no MAME set),
                     they are simulated whatever this option says.  A
