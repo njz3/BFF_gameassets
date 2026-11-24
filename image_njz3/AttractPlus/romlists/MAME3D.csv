@@ -6,6 +6,8 @@ cartfury;CART Fury Championship Racing (ver 1.00);MAME;;2000;Midway Games;Racing
 crusnexo;Cruis'n Exotica (version 2.4);MAME;;1999;Midway;Racing *FFB*;1;0;paddle,pedal;preliminary;1;raster;;;;9;;;;
 crusnusa;Cruis'n USA (v4.5);MAME;;1994;Midway;Racing *FFB*;1;0;paddle,pedal;good;1;raster;;;;11;;;;
 crusnwld;Cruis'n World (v2.5);MAME;;1996;Midway;Racing *FFB*;1;0;paddle,pedal;good;1;raster;;;;11;;;;
+cybrcycc;Cyber Cycles (World, CB2 Ver.C);MAME;;1995;Namco;Bike;1;0;paddle,pedal;imperfect;1;raster;;;;;;;;
+dangcurv;Dangerous Curves (Ver 2.9 O);MAME;;1995;Taito;Racing;1;0;joystick (vertical2-way),paddle,pedal;imperfect;1;raster;;;;;;;;
 daytona;Daytona USA (Revision A);MAME;;1994;Sega;Racing *FFB*;1;0;paddle,pedal;preliminary;1;raster;;;;9;;;;
 dirtdash;Dirt Dash (World, DT2 Ver.C);MAME;;1995;Namco;Racing *FFB*;1;0;joystick (vertical2-way),paddle,pedal;imperfect;1;raster;;;;4;;;;
 drivedge;Driver's Edge (v1.6);MAME;;1994;Strata / Incredible Technologies;Racing *FFB*;1;0;paddle,pedal;imperfect;1;raster;;;;9;;;;

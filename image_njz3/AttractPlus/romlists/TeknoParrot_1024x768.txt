@@ -1,10 +1,10 @@
 #Name;Title;Emulator;CloneOf;Year;Manufacturer;Category;Players;Rotation;Control;Status;DisplayCount;DisplayType;AltRomname;AltTitle;Extra;Buttons;Series;Language;Region;Rating
-#Batman;Batman;TeknoParrot-latest;;;;Racing *FFB*;;;;;;;;;;;;;;
-Cars;Cars;TeknoParrot-latest;;;;;;;;;;;Cars.bat;;;;;;;
-#CrazySpeed;Crazy Speed;RunAltRomname;;;;;;;;;;;C:\Racecab\Games\CrazySpeed\release\CrazySpeed.cmd;;;;;;;
-#DirtyDrivin;Dirty Drivin;TeknoParrot-latest;;;;Racing *FFB*;;;;;;;;;;;;;;
-FNF;Fast'N Furious;TeknoParrot-latest;;;;;;;;;;;;;;;;;;
-#FNFDrift;Fast'N Furious Tokyo Drift;TeknoParrot-latest;;;;;;;;;;;;;;;;;;
-#FNFSC;Fast'N Furious SuperCars;TeknoParrot-latest;;;;;;;;;;;;;;;;;;
-#H2Overdrive;H2 Overdrive;TeknoParrot-latest;;;;Racing *FFB*;;;;;;;;;;;;;;
-NicktoonsNitro;Nicktoons Nitro;TeknoParrot-latest;;;;;;;;;;;;;;;;;;
+#Batman;Batman;WindowsLoader;;;;Racing *FFB*;;;;;;;;;;;;;;
+Cars;Cars;WindowsLoader;;;;;;;;;;;;;;;;;;
+#CrazySpeed;Crazy Speed;WindowsLoader;;;;;;;;;;;;;;;;;;
+#DirtyDrivin;Dirty Drivin;WindowsLoader;;;;Racing *FFB*;;;;;;;;;;;;;;
+FNF;Fast'N Furious;WindowsLoader;;;;;;;;;;;;;;;;;;
+#FNFDrift;Fast'N Furious Tokyo Drift;WindowsLoader;;;;;;;;;;;;;;;;;;
+#FNFSC;Fast'N Furious SuperCars;WindowsLoader;;;;;;;;;;;;;;;;;;
+#H2Overdrive;H2 Overdrive;WindowsLoader;;;;Racing *FFB*;;;;;;;;;;;;;;
+NicktoonsNitro;Nicktoons Nitro;WindowsLoader;;;;;;;;;;;;;;;;;;

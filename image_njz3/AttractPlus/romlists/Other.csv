@@ -1,4 +1,7 @@
 #Name;Title;Emulator;CloneOf;Year;Manufacturer;Category;Players;Rotation;Control;Status;DisplayCount;DisplayType;AltRomname;AltTitle;Extra;Buttons;Series;Language;Region;Rating
+alpinerd;Alpine Racer (World, AR2 Ver.D);MAME;;1994;Namco;Ski;2;0;joystick (2-way),stick,stick;imperfect;1;raster;;;;;;;;
+alpinr2b;Alpine Racer 2 (World, ARS2 Ver.B);MAME;;1996;Namco;Ski;2;0;joystick (2-way),stick,stick;imperfect;1;raster;;;;;;;;
+aquajet;Aqua Jet (World, AJ2 Ver.B);MAME;;1996;Namco;Jet Ski;1;0;stick,paddle,pedal;imperfect;1;raster;;;;;;;;
 fzeroax;F-Zero AX;RunAltRomname;;2003;Namco/Nintendo;;0;0;;preliminary;1;raster;Triforce\RunTriforceGame.cmd;;;;;;;
 fzeroaxgx;F-Zero AX on GX;RunAltRomname;;2003;Namco/Nintendo;;0;0;;preliminary;1;raster;Dolphin\RunDolphinGame.cmd;;;;;;;
 mkartagp;Mario Kart Arcade GP;RunAltRomname;;2005;Namco/Nintendo;;0;0;;preliminary;1;raster;Triforce\RunTriforceGame.cmd;;;;;;;

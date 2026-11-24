@@ -1,4 +1,5 @@
 #Name;Title;Emulator;CloneOf;Year;Manufacturer;Category;Players;Rotation;Control;Status;DisplayCount;DisplayType;AltRomname;AltTitle;Extra;Buttons;Series;Language;Region;Rating
+f355;F355 Challenge Deluxe;HikaruloaderRaw;;1999;Sega;Racing *FFB*;1;;;;;;;;;;;;;
 f355twin;F355 Challenge;HikaruloaderRaw;;1999;Sega;Racing *FFB*;2;;;;;;;;;;;;;
 f355twn2;F355 Challenge 2 International Courses;HikaruloaderRaw;;2000;Sega;Racing *FFB*;2;;;;;;;;;;;;;
 jambo;Jambo Safari;HikaruloaderRaw;;;;;;;;;;;;;;;;;;

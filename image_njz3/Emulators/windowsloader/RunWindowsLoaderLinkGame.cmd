@@ -95,6 +95,30 @@ if /I "%ROM%"=="StormRider"              set "GAME=C:\Racecab\Games\Storm Rider 
 :: Crazy Ride : windowsloader 20261101-6 et plus ; Start deux fois, puis
 :: l ecran "Searching for other players" reunit les bornes (Linking succeed)
 if /I "%ROM%"=="CrazyRide"               set "GAME=C:\Racecab\Games\Crazy Ride (V1.9.0) - UNIS PC Based\Crazy Ride\SysStart\Game\CrazyCab\CrazyTaxiGame\Binaries\Win64\CrazyTaxiGame-Win64-Shipping.exe"
+:: Raw Thrills, Crazy Speed et Road Fighters 3D : link de windowsloader (essais 17 a 21, course a deux
+:: sur racecab1 et racecab2 les 23 et 24/11/2026), LINK et CABINET. Au premier lancement linke, un Raw
+:: Thrills peut redemarrer une fois tout seul (relance par windowsloader).
+:: - SuperCars, Super Bikes 1 et 2, SnoCross : une borne lance sa partie, l autre la rejoint sur
+::   "JOIN IN NOW!" en appuyant sur Start.
+:: - Crazy Speed : GAME MODE, IN-STORE TOURNAMENT (volant a droite), puis Start sur les deux.
+:: - Road Fighters 3D : mode "tennai taisen" (a droite de Road Fighter Challenge), puis oui a
+::   MATCHING LOCAL AREA sur les deux bornes, dans le compte a rebours.
+:: - H2Overdrive : les deux joueurs se trouvent seuls (Network test du menu de test).
+if /I "%ROM%"=="FNF"                     set "GAME=C:\rawart FnF\sdaemon.exe"
+if /I "%ROM%"=="FNFDrift"                set "GAME=C:\rawart FnFDrift\sdaemon.exe"
+if /I "%ROM%"=="FNFSB"                   set "GAME=C:\rawart FnFSuperbikes\sdaemon.exe"
+if /I "%ROM%"=="FNFSB2"                  set "GAME=C:\rawart FnFSuperbikes2\sdaemon.exe"
+if /I "%ROM%"=="FNFSC"                   set "GAME=C:\rawart FnFSuperCars\sdaemon.exe"
+if /I "%ROM%"=="NicktoonsNitro"          set "GAME=C:\rawart NickToons\sdaemon.exe"
+if /I "%ROM%"=="H2Overdrive"             set "GAME=C:\Racecab\Games\H2 Overdrive - Raw Thrills PC based\sdaemon.exe"
+if /I "%ROM%"=="DirtyDrivin"             set "GAME=C:\Racecab\Games\Dirty Drivin - Raw Thrills PC Based\sdaemon.exe"
+if /I "%ROM%"=="DirtyDrivin"             set "GARGS=-WinPC -Windowed -r 1360x768"
+if /I "%ROM%"=="Cars"                    set "GAME=C:\Racecab\Games\Cars (Disney Pixar) - Raw Thrills PC Based\carscade\sdaemon.exe"
+if /I "%ROM%"=="Batman"                  set "GAME=C:\Racecab\Games\Batman - Raw Thrills PC Based\ZeusSP\sdaemon.exe"
+if /I "%ROM%"=="SnoCross"                set "GAME=C:\rawart Winter X Games Snocross - Raw Thrills PC Based\sdaemon.exe"
+if /I "%ROM%"=="CrazySpeed"              set "GAME=C:\Racecab\Games\CrazySpeed\release\Client_r.exe"
+if /I "%ROM%"=="RF3D"                    set "GAME=C:\Racecab\Games\Road Fighters 3D - Konami PC Based\jgt.dll"
+for %%j in (FNF FNFDrift FNFSB FNFSB2 FNFSC NicktoonsNitro H2Overdrive DirtyDrivin Cars Batman SnoCross CrazySpeed RF3D) do if /I "%ROM%"=="%%j" set "NUMERO=1"
 if not defined GAME (
     echo Jeu sans link connu : "%ROM%"
     exit /b 2

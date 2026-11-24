@@ -3,6 +3,7 @@
 clubk2k3;Club Kart 2003;Hikaruloader;;2003;Sega;Racing;2;;;;;;;;;;;;;
 clubkrt;Club Kart European Session;Hikaruloader;;2001;Sega;Racing;2;;;;;;;;;;;;;
 crzytaxi;Crazy Taxi;Hikaruloader;;2000;Sega;Racing;2;;;;;;;;;;;;;
+f355;F355 Challenge Deluxe;Hikaruloader;;1999;Sega;Racing *FFB*;1;;;;;;;;;;;;;
 f355twin;F355 Challenge;Hikaruloader;;1999;Sega;Racing *FFB*;2;;;;;;;;;;;;;
 f355twn2;F355 Challenge 2 International Courses;Hikaruloader;;2000;Sega;Racing *FFB*;2;;;;;;;;;;;;;
 ftspeed;Faster Than Speed;Hikaruloader;;2001;;Racing *FFB*;;;;;;;;;;;;;;

@@ -78,6 +78,24 @@ if /I "%ROM%"=="IDZv2TP"                 set "GAME=C:\Racecab\Games\Initial D Ar
 if /I "%ROM%"=="FrenzyExpress"           set "GAME=C:\Racecab\Games\Frenzy Express - Uniana PC Based\xwin.exe"
 if /I "%ROM%"=="StormRider"              set "GAME=C:\Racecab\Games\Storm Rider V1.2.6 - WAHLAP PC Based\Ntfs\all_test\game\Gold\motobike.exe"
 if /I "%ROM%"=="WMMT6"                   set "GAME=C:\Racecab\Games\Wangan Midnight Maximum Tune 6 - Namco ES3B\wmn6r.exe"
+:: Raw Thrills, Crazy Speed et Road Fighters 3D : passes de TeknoParrot a windowsloader (24/11/2026).
+:: Pas d argument, sauf Dirty Drivin'. Les fichiers TeknoParrot et du plugin FFB ont quitte leurs dossiers.
+if /I "%ROM%"=="FNF"                     set "GAME=C:\rawart FnF\sdaemon.exe"
+if /I "%ROM%"=="FNFDrift"                set "GAME=C:\rawart FnFDrift\sdaemon.exe"
+if /I "%ROM%"=="FNFSB"                   set "GAME=C:\rawart FnFSuperbikes\sdaemon.exe"
+if /I "%ROM%"=="FNFSB2"                  set "GAME=C:\rawart FnFSuperbikes2\sdaemon.exe"
+if /I "%ROM%"=="FNFSC"                   set "GAME=C:\rawart FnFSuperCars\sdaemon.exe"
+if /I "%ROM%"=="NicktoonsNitro"          set "GAME=C:\rawart NickToons\sdaemon.exe"
+if /I "%ROM%"=="H2Overdrive"             set "GAME=C:\Racecab\Games\H2 Overdrive - Raw Thrills PC based\sdaemon.exe"
+if /I "%ROM%"=="DirtyDrivin"             set "GAME=C:\Racecab\Games\Dirty Drivin - Raw Thrills PC Based\sdaemon.exe"
+if /I "%ROM%"=="DirtyDrivin"             set "GARGS=-WinPC -Windowed -r 1360x768"
+if /I "%ROM%"=="Cars"                    set "GAME=C:\Racecab\Games\Cars (Disney Pixar) - Raw Thrills PC Based\carscade\sdaemon.exe"
+if /I "%ROM%"=="Batman"                  set "GAME=C:\Racecab\Games\Batman - Raw Thrills PC Based\ZeusSP\sdaemon.exe"
+if /I "%ROM%"=="SnoCross"                set "GAME=C:\rawart Winter X Games Snocross - Raw Thrills PC Based\sdaemon.exe"
+:: Crazy Speed : ni x360ce ni CrazySpeed.cmd ; windowsloader joue la carte d E/S sur COM1
+if /I "%ROM%"=="CrazySpeed"              set "GAME=C:\Racecab\Games\CrazySpeed\release\Client_r.exe"
+:: Road Fighters 3D : jgt.dll, windowsloader passe par wl_avsboot.exe
+if /I "%ROM%"=="RF3D"                    set "GAME=C:\Racecab\Games\Road Fighters 3D - Konami PC Based\jgt.dll"
 
 if not defined GAME (
     echo Jeu inconnu : "%ROM%"

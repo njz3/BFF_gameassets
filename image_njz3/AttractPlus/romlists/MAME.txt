@@ -7,6 +7,9 @@ abcop;A.B. Cop (World) (FD1094 317-0169b);MAME;;1990;Sega;Bike;1;0;paddle,pedal;
 acedriv3;Ace Driver 3: Final Turn;MAME;;2008;Namco;;0;0;;preliminary;1;raster;sys246;;chd;;;;;
 acedrive;Ace Driver: Racing Evolution (World, AD2);MAME;;1994;Namco;Racing *FFB*;2;0;joystick (vertical2-way),paddle,pedal,joystick (8-way);imperfect;1;raster;;;;4;;;;
 victlap;Ace Driver: Victory Lap (World, ADV2 Ver.B);MAME;;1996;Namco;Racing *FFB*;2;0;joystick (vertical2-way),paddle,pedal,joystick (8-way);imperfect;1;raster;;;;4;;;;
+alpinerd;Alpine Racer (World, AR2 Ver.D);MAME;;1994;Namco;Ski;2;0;joystick (2-way),stick,stick;imperfect;1;raster;;;;;;;;
+alpinr2b;Alpine Racer 2 (World, ARS2 Ver.B);MAME;;1996;Namco;Ski;2;0;joystick (2-way),stick,stick;imperfect;1;raster;;;;;;;;
+aquajet;Aqua Jet (World, AJ2 Ver.B);MAME;;1996;Namco;Jet Ski;1;0;stick,paddle,pedal;imperfect;1;raster;;;;;;;;
 atvtrack;ATV Track (set 1);MAME;;2002;Gaelco;;0;0;;preliminary;1;raster;;;;;;;;
 badlands;Bad Lands;MAME;;1989;Atari Games;;2;0;dial,dial;good;1;raster;;;;2;;;;
 batlgear;Battle Gear (VER.2.40A);MAME;;1999;Taito;;1;0;paddle,pedal;preliminary;1;raster;taitotz;;chd;3;;;;
@@ -36,6 +39,8 @@ crzytaxi;Crazy Taxi;MAME;;1999;Sega;;1;0;paddle,pedal;preliminary;1;raster;naomi
 crusnexo;Cruis'n Exotica (version 2.4);MAME;;1999;Midway;Racing *FFB*;1;0;paddle,pedal;preliminary;1;raster;;;;9;;;;
 crusnusa;Cruis'n USA (v4.5);MAME;;1994;Midway;Racing *FFB*;1;0;paddle,pedal;good;1;raster;;;;11;;;;
 crusnwld;Cruis'n World (v2.5);MAME;;1996;Midway;Racing *FFB*;1;0;paddle,pedal;good;1;raster;;;;11;;;;
+cybrcycc;Cyber Cycles (World, CB2 Ver.C);MAME;;1995;Namco;Bike;1;0;paddle,pedal;imperfect;1;raster;;;;;;;;
+dangcurv;Dangerous Curves (Ver 2.9 O);MAME;;1995;Taito;Racing;1;0;joystick (vertical2-way),paddle,pedal;imperfect;1;raster;;;;;;;;
 daytona;Daytona USA (Revision A);MAME;;1994;Sega;Racing *FFB*;1;0;paddle,pedal;preliminary;1;raster;;;;9;;;;
 dirtdash;Dirt Dash (World, DT2 Ver.C);MAME;;1995;Namco;Racing *FFB*;1;0;joystick (vertical2-way),paddle,pedal;imperfect;1;raster;;;;4;;;;
 dblaxle;Double Axle (US, Rev 1, set 1);MAME;;1991;Taito America Corporation;Racing *FFB*;1;0;paddle;imperfect;1;raster;;;;5;;;;
