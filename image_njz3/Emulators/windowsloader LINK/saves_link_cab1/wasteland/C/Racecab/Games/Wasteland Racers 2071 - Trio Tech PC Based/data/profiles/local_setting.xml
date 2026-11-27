@@ -1,0 +1,60 @@
+<?xml version="1.0" ?>
+<!DOCTYPE ScriptDataBase SYSTEM "ScriptDataBase.dtd">
+
+<ScriptDataBase name="local_setting">
+	<block name="car">
+		<string name="car" value="02"/>
+	</block>
+	<block name="Continue">
+		<integer name="Cost" value="1"/>
+		<integer name="Paid" value="0"/>
+	</block>
+	<block name="Free Play">
+		<integer name="Enabled" value="1"/>
+	</block>
+	<block name="level">
+		<string name="level" value="metropolis"/>
+	</block>
+	<block name="map">
+		<integer name="map" value="2"/>
+		<string name="map_name" value="Ruins of Megapolis"/>
+	</block>
+	<block name="Motion">
+		<integer name="Enabled" value="0"/>
+		<integer name="Intensity" value="2"/>
+		<integer name="Volume" value="99"/>
+	</block>
+	<block name="Network Winner Obtain a Free Game">
+		<integer name="Enabled" value="0"/>
+		<integer name="Paid" value="0"/>
+	</block>
+	<block name="Next Car">
+		<integer name="1" value="2"/>
+		<integer name="2" value="3"/>
+		<integer name="3" value="4"/>
+		<integer name="4" value="5"/>
+		<integer name="5" value="6"/>
+		<integer name="6" value="1"/>
+	</block>
+	<block name="players">
+		<integer name="players" value="2"/>
+	</block>
+	<block name="Previous Car">
+		<integer name="1" value="6"/>
+		<integer name="2" value="1"/>
+		<integer name="3" value="2"/>
+		<integer name="4" value="3"/>
+		<integer name="5" value="4"/>
+		<integer name="6" value="5"/>
+	</block>
+	<block name="Stress Test">
+		<integer name="Enabled" value="0"/>
+	</block>
+	<block name="Transmission">
+		<integer name="Enabled" value="0"/>
+		<integer name="Mode" value="0"/>
+	</block>
+	<block name="Version">
+		<string name="Current" value="Chuck E. Cheese"/>
+	</block>
+</ScriptDataBase>

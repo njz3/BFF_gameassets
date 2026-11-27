@@ -1,0 +1,1 @@
+<?xml version="1.0"?><opt><eacoin><enable __type="u8">1</enable><game><start __type="u16">200</start><continue __type="u16">100</continue><revenge __type="u16">100</revenge><purchase __type="u16">100</purchase></game><slot1><player __type="u8">1</player></slot1></eacoin></opt>

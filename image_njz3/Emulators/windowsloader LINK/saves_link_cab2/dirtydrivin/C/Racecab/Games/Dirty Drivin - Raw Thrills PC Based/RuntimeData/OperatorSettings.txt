@@ -1,0 +1,112 @@
+;======== Game adjustments ========
+; GameAdjustments.Metric=false
+; GameAdjustments.FfbStrength=80
+; GameAdjustments.NumRacesToReset=10000
+; GameAdjustments.AdultMode=true
+; GameAdjustments.UnlockAll=false
+; GameAdjustments.CabinetLightsInAttractMode=true
+; GameAdjustments.CabinetFogLightIntensity=80
+; GameAdjustments.EnableDNF=false
+
+;======== Auto Gas ========
+; GameAdjustments.AutoGas=true
+; GameAdjustments.ActivateAutoGasOnce=false
+; GameAdjustments.IdleSecUntilStartAutoGas=10
+; GameAdjustments.HeldSecUntilStopAutoGas=4
+
+;======== Frostbite ========
+; GameAdjustments.FirstPlaceFrostbite=20
+; GameAdjustments.BreakFrostbiteDifficulty=4
+
+;======== Unlockable Tracks & Trucks ========
+; GameAdjustments.PrizeWheelUnlockedTracks.MMES=false
+; GameAdjustments.PrizeWheelUnlockedTracks.MSWI=false
+; GameAdjustments.PrizeWheelUnlockedTracks.MLOP=false
+; GameAdjustments.PrizeWheelUnlockedTracks.MEGY=false
+; GameAdjustments.PrizeWheelUnlockedTracks.MSTA=false
+; GameAdjustments.PrizeWheelUnlockedTracks.MLOS=false
+; GameAdjustments.PrizeWheelUnlockedTracks.MVOL=false
+; GameAdjustments.PrizeWheelUnlockedTrucks.TYC=false
+; GameAdjustments.PrizeWheelUnlockedTrucks.VOO=false
+; GameAdjustments.ProfileUnlockedTrucks.BON=true
+
+;======== Rival system ========
+; GameAdjustments.RivalEnabled=true
+; GameAdjustments.RivalDifficulty=5
+; GameAdjustments.RivalLeadDistance=50
+; GameAdjustments.RivalCatchupFactor=5
+
+;======== Volume and sound ========
+Sound.MuteMasterVolume=true
+Sound.MasterVolume=70
+; Sound.SeatRumble=100
+; Sound.MuteAttractVolume=false
+; Sound.AttractVolume=50
+
+;======== Gameplay, AI, Scoring ========
+; GamePlay.RaceTime.SecondPlaceMaxSeconds=6
+; GamePlay.RaceTime.CheckpointGracePeriod=2
+; GamePlay.Ai.SkillBased=false
+; GamePlay.Ai.GameDifficultyLevel=8
+; GamePlay.Scoring.UseWeeklyScores=true
+; GamePlay.Scoring.ResetWeeklyScoreDay=1
+
+;======== Postgame flow tweaks ========
+; Postgame.Spin=true
+; Postgame.SpinAfterFreeGame=true
+; Postgame.SpinAwardFreeGameAfterDNF=true
+; Postgame.SpinFreeGamePercent=5
+; Postgame.AutoSpin=true
+; Postgame.SpinTimeOut=5
+; Postgame.DeclineFreeGame=false
+; Postgame.AllowNameEntryAfterLoseIt=true
+; Postgame.AllowContinueAfterName=false
+; Postgame.AllowPINEntry=true
+; Postgame.NumContinuesToForcePIN=2
+; Postgame.UseOrLoseTimeOut=30
+; Postgame.LoseItOnTimeOut=false
+; Postgame.BuyInWaitTime=30
+
+;======== System settings ========
+; System.Power.Dummy=0
+;======== System Time and Date ========
+; System.TimeAndDate.Year=110
+; System.TimeAndDate.Month=0
+; System.TimeAndDate.Day=0
+; System.TimeAndDate.Hour=0
+; System.TimeAndDate.Min=0
+
+; System.DisableMaintenanceShutdown=false
+; System.MaintenanceRebootTime_Hour=2
+; System.MaintenanceRebootTime_AM=true
+; System.LocalTime_AM=true
+; System.TrimProfilesOnBoot=1
+; System.TrimProfilesMax=4000
+
+;======== Multiplayer ========
+; Network.AutoSyncVolume=true
+; Network.AutoSyncOperatorSettings=false
+; Network.AutoSyncScores=true
+; Network.AutoSyncProfiles=true
+; Network.BootNetworkCheckDuration=5
+; Network.RequireIdenticalVersions=true
+
+;======== Pricing ========
+Pricing.IsFreePlay=true
+; Pricing.CoinsPerCredit=4
+; Pricing.CreditsToStart=1
+; Pricing.CreditsToContinue=1
+; Pricing.MaxCredits=30
+; Pricing.CoinsPerBillPulse=1
+; Pricing.PurchasableUpgrades=true
+; Pricing.UpgradesPerCredit=2
+; Pricing.FreeRaceCrate_Singleplayer=true
+; Pricing.FreeRaceCrate_Multiplayer=false
+; Pricing.FreeRacePercent_Singleplayer=10
+; Pricing.SpinWheelFreeGame=true
+; Pricing.SpinWheelFreeGamePercent=5
+; Pricing.SpinWheelFreeGameEntry=2
+Pricing.InsertMoneyMessage=FREE PLAY
+
+
+checksum=0x0004ce22

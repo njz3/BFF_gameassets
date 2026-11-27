@@ -4,8 +4,8 @@
 # link\hikaruloader.ini (la cabine de cette machine, que RunHikaruloaderLinkGame.cmd
 # pose dans Saves\hikaruloader<CAB_ID>). Valeurs : resolutions.csv (MODE_FENETRE :
 # sans bordure, etire en super-resolution ; ECHELLE_RENDU) et cabinets.csv (HIKARU_LINK,
-# HIKARU_SUIVANTE, PORT_LOCAL, PORT_SUIVANT). COMM_BOARD = SIMULATED : deux bornes au plus ;
-# a partir de trois, PROGRAM sur toutes. Le retour de force reste le natif
+# HIKARU_SUIVANTE, PORT_LOCAL, PORT_SUIVANT). COMM_BOARD = HIKARU_COMM de Build-Config, d apres
+# -linksize : SIMULATED a deux bornes, PROGRAM sur toutes au-dela. Le retour de force reste le natif
 # (DirectInput vers vJoy, relaye par BFF) : aucun reglage FFB ici (03/11/2026).
 # Hikaruloader settings, written by the settings window (Tab, then Save).
 # Each save writes the whole file again, these comments with it: comments
@@ -292,7 +292,7 @@ LINK = {{HIKARU_LINK}}
 # program the game gives it, as on the board: up to 4 cabinets for Star
 # Wars Racer Arcade and Virtual-On, 8 for NASCAR Arcade. The same in all
 # the cabinets of a ring. From the game's start. Default: SIMULATED
-COMM_BOARD = SIMULATED
+COMM_BOARD = {{HIKARU_COMM}}
 
 # The ring, over TCP: the previous cabinet connects to this one's PORT_IN,
 # this one to the next cabinet's ADDRESS_OUT and PORT_OUT, the last one to

@@ -242,6 +242,8 @@ echo  [5] Cab5
 echo  [6] Cab6
 echo  [7] Cab7
 echo  [8] Cab8
+echo  [9] Cab9      [10] Cab10   [11] Cab11   [12] Cab12
+echo  [13] Cab13    [14] Cab14   [15] Cab15   [16] Cab16
 echo  [S] Show current network config
 echo  [C] Clean / Reset network stack
 echo  [Q] Quit

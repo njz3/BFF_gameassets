@@ -164,7 +164,7 @@ même moteur, `Utils\config\Build-Config.ps1`.
 | | Changement de résolution | Configuration de cabine |
 |---|---|---|
 | C'est une propriété du | moniteur | PC de la borne |
-| Script à lancer | `Utils\SetXXX.bat`, un par mode vidéo | `Build-Config.ps1 -Cabine _link_cabN` |
+| Script à lancer | `Utils\SetXXX.bat`, un par mode vidéo | `Build-Config.ps1 -cabinet _link_cabN` |
 | Quand | à chaque changement d'écran | une fois, en général au clonage du disque |
 | Ce qu'il écrit | de la **configuration**, uniquement | de la configuration **et** les NVRAM |
 | Où il note ce qui est en place | `C:\Racecab\Configured_for<RES>.txt` | `Utils\set_cab_id.bat`, et `_cabine.txt` dans chaque dossier NVRAM |
@@ -191,12 +191,12 @@ On lance le script du mode vidéo voulu, par exemple
      moteur : `mame<RES>.ini` des trois MAME (normal, LINK, Namco LINK),
      `GFX<RES>.ini` de
      Dolphin et des deux Triforce ;
-   - appelle `Build-Config.ps1 -Res <RES>` pour tout le reste : Keisho,
+   - appelle `Build-Config.ps1 -resolution <RES>` pour tout le reste : Keisho,
      Supermodel, Flycast, les listes de jeux d'AttractMode Plus et les profils
      TeknoParrot ;
    - Build-Config laisse enfin le témoin `C:\Racecab\Configured_for<RES>.txt`.
 
-Ce que fait Build-Config avec `-Res` : il lit `Utils\config\targets.csv`, une
+Ce que fait Build-Config avec `-resolution` : il lit `Utils\config\targets.csv`, une
 ligne par fichier à produire, et traite chaque ligne selon son type.
 
 | Type | Ce qu'il fait | Exemples |
@@ -219,7 +219,7 @@ service et les meilleurs temps survivent à tous les changements d'écran.
 Pour voir ce qui serait fait sans rien écrire :
 
 ```
-powershell -ExecutionPolicy Bypass -File C:\Racecab\Utils\config\Build-Config.ps1 -Res _640x480 -WhatIf
+powershell -ExecutionPolicy Bypass -File C:\Racecab\Utils\config\Build-Config.ps1 -resolution _640x480 -whatif
 ```
 
 **Ajouter une résolution**, c'est : une ligne dans `resolutions.csv`, la
@@ -230,7 +230,7 @@ copié d'un voisin. Sans variante, la cible échoue, sauf si elle est marquée
 ## La configuration de cabine, pas à pas
 
 ```
-powershell -ExecutionPolicy Bypass -File C:\Racecab\Utils\config\Build-Config.ps1 -Cabine _link_cab2
+powershell -ExecutionPolicy Bypass -File C:\Racecab\Utils\config\Build-Config.ps1 -cabinet _link_cab2
 ```
 
 1. **Il réécrit `Utils\set_cab_id.bat`** : `set CAB_ID=_link_cab2`. C'est la
@@ -261,74 +261,65 @@ sûr est une NVRAM réglée par le jeu lui-même, au menu de service, et captur�
   `-nvram_directory nvram%CAB_ID%`, une NVRAM par cabine, choisie par son nom.
 - **Flycast** attribue le numéro de cabine d'après l'ordre de connexion au
   serveur : rien à préparer par cabine.
-- **linuxloader et windowsloader** : leurs lanceurs link
-  (`RunLinuxLoaderLinkGame.cmd`, `RunWindowsLoaderLinkGame.cmd`) lisent
-  l'identité et les adresses à chaque lancement, comme MAME, pour deux bornes
-  seulement (voir *Passer de deux à quatre bornes*).
+- **linuxloader et windowsloader** : leurs lanceurs link (dans
+  `linuxloader LINK` et `windowsloader LINK`) lisent l'identité, les adresses
+  et la liste des bornes du link (`Utils\set_link.bat`) à chaque lancement.
 
 ### Les identités disponibles
 
-Une ligne par identité dans `Utils\config\valeurs\cabinets.csv` :
-
-| CAB_ID | Adresse | Borne suivante | Index | MAME : port local → suivant |
-|---|---|---|---|---|
-| `_single` | — | — | 0 | — |
-| `_link_cab1` | 192.168.1.4 | 192.168.1.5 | 0 | 15112 → 15113 |
-| `_link_cab2` | 192.168.1.5 | 192.168.1.4 | 1 | 15113 → 15112 |
-| `_link_cab3` | 192.168.1.6 | 192.168.1.7 | 2 | 15114 → 15115 |
-| `_link_cab4` | 192.168.1.7 | 192.168.1.4 | 3 | 15115 → 15112 |
+Une ligne par identité dans `Utils\config\valeurs\cabinets.csv`, de `_single`
+à `_link_cab16` : la cabine k a l'adresse 192.168.1.(3+k) et l'index k-1.
 
 Les bornes forment un **anneau croissant** : chacune émet vers la suivante, la
-dernière vers la première. À deux bornes, cab1 et cab2 se renvoient l'une à
-l'autre.
+dernière vers la première. La taille de l'anneau est celle du link,
+`Build-Config.ps1 -linksize N` (2, 4, 6… 16 ; 2 par défaut) :
 
-### Passer de deux à quatre bornes
+| -linksize 4 | Adresse | Borne suivante | MAME : port local → suivant |
+|---|---|---|---|
+| `_link_cab1` | 192.168.1.4 | 192.168.1.5 | 15112 → 15113 |
+| `_link_cab2` | 192.168.1.5 | 192.168.1.6 | 15113 → 15114 |
+| `_link_cab3` | 192.168.1.6 | 192.168.1.7 | 15114 → 15115 |
+| `_link_cab4` | 192.168.1.7 | 192.168.1.4 | 15115 → 15112 |
 
-Les fichiers des cabines 3 et 4 sont prêts, NVRAM comprises, mais la
-configuration **active** reste à deux. Ce qui existe pour `_link_cab3` et
-`_link_cab4`, et ce qui le lit :
+### Changer la taille du link
 
-| Fichiers des cabines 3 et 4 | Lus par |
-|---|---|
-| `Utils\set_cab_network_link_cab3.bat`, `_cab4.bat` (adresses et ports du tableau ci-dessus) | les lanceurs `Mame LINK` et `Mame Namco LINK`, à chaque lancement |
-| les lignes `_link_cab3` et `_link_cab4` de `Utils\config\valeurs\cabinets.csv` (adresses, index 2 et 3, client Flycast du serveur 192.168.1.4, `ISPUsername` racecab3 / racecab4) | `Build-Config.ps1` : `keisho.ini`, `Supermodel.ini` et `emu.cfg` de Flycast LINK, **obligatoires** (sans elles, `-Cabine _link_cab3` échoue) |
-| `Supermodel LINK\NVRAM_link_cab3\`, `NVRAM_link_cab4\` | `Build-Config.ps1` |
-| `Keisho LINK\saves_link_cab3\`, `saves_link_cab4\` | `Build-Config.ps1` |
-| `Mame LINK\` et `Mame Namco LINK\nvram_link_cab3\`, `nvram_link_cab4\` | les lanceurs link (`-nvram_directory nvram%CAB_ID%`) |
-| `Flycast LINK\data_link_cab3\`, `_cab4\` | rien : modèles à recopier à la main dans le dossier vivant |
+Sur **chaque** borne du link, la même taille et sa propre identité :
 
-Les lanceurs link de **linuxloader** et de **windowsloader** lisent aussi
-`set_cab_network<CAB_ID>.bat`, mais ne savent faire que deux bornes : toute
-cabine autre que `_link_cab1` y est traitée comme la cabine 2.
+```
+powershell -ExecutionPolicy Bypass -File C:\Racecab\Utils\config\Build-Config.ps1 -linksize 4 -cabinet _link_cab3
+```
 
-Pour fermer l'anneau sur quatre, seule la cabine 2 change de suivante :
+Build-Config écrit alors :
+- `Utils\set_link.bat` (`LINK_SIZE`, `LINK_IPS` : les adresses des seules
+  bornes du link, la borne 1 en premier ; Daytona USA 3, K.O. Drive ou Sega
+  Racing Classic y prennent leur nombre de bornes et attendraient une borne
+  absente) ;
+- les `Utils\set_cab_network_link_cab1…N.bat` de l'anneau (MAME) ;
+- les configurations link (Supermodel, Keisho, Flycast, Hikaruloader, qui
+  passe sa carte de communication en `PROGRAM` au-delà de deux bornes) ;
+- les modèles de la cabine, et par-dessus leur surcouche `<modèle>_<N>bornes`
+  quand elle existe : par exemple `Keisho LINK\saves_link_cab1_4bornes`
+  (Super GT 24h et Over Rev en `LINK MAX 4`, qui les bloquerait sur
+  « CHECKING NETWORK NOW » à deux bornes).
 
-1. dans `cabinets.csv`, ligne `_link_cab2` : `IP_SUIVANTE` passe de
-   `192.168.1.4` à `192.168.1.6` ;
-2. dans `Utils\set_cab_network_link_cab2.bat`, pour MAME : `NEXTIP=192.168.1.6`
-   et `NEXTPORT=15114` ;
-3. sur les cabines 1 et 2, remplacer dans `Emulators\Keisho LINK\` le
-   contenu de `saves_link_cab1` et `saves_link_cab2` par celui de
-   `saves_link_cab1_4bornes` et `saves_link_cab2_4bornes` : Super GT 24h et
-   Over Rev y sont en `LINK MAX 4`. À deux bornes, ce réglage les bloque sur
-   « CHECKING NETWORK NOW » ; c'est pourquoi l'image reste en `LINK MAX 2` ;
-4. relancer `Build-Config.ps1 -ForcerNvram` sur les cabines 1 et 2. L'identité
-   ne change pas : sans `-ForcerNvram`, le témoin `_cabine.txt` concorde et les
-   NVRAM ne seraient pas reposées. Les meilleurs temps sont perdus.
+Le témoin `_cabine.txt` porte aussi la taille du link (`_link_cab1 4bornes`) :
+changer de taille repose les modèles link, et leurs meilleurs temps sont perdus.
+Une cabine hors du link (`-cabinet _link_cab3` avec `-linksize 2`) est refusée
+avant toute écriture. Retour à deux bornes : `-linksize 2`.
 
 > Un anneau à quatre est **rompu** dès qu'une des quatre bornes est éteinte.
 > Indy 500, notamment, attend que toutes soient allumées.
 
 ### Préparer un disque à cloner
 
-1. poser l'identité voulue : `-Cabine _link_cab1` ;
+1. poser l'identité voulue : `-cabinet _link_cab1` ;
 2. lancer les jeux et faire leurs réglages au menu de service ;
-3. figer ces réglages dans le modèle : `-EnregistrerModele`.
+3. figer ces réglages dans le modèle : `-savemodel`.
 
-Les autres options : `-PourCabine _link_cabN` prépare les fichiers d'une
-**autre** machine sans réécrire `set_cab_id.bat` de celle-ci ; `-ForcerNvram`
+Les autres options : `-forcabinet _link_cabN` prépare les fichiers d'une
+**autre** machine sans réécrire `set_cab_id.bat` de celle-ci ; `-forcenvram`
 repose les NVRAM même si la cabine n'a pas changé (les meilleurs temps sont
-perdus) ; `-Etat` dit, sans rien écrire, la cabine et la résolution en place
+perdus) ; `-status` dit, sans rien écrire, la cabine et la résolution en place
 et ce que les NVRAM posées disent vraiment de leur mode. Le détail est dans la
 section *Identité de cabine* plus bas.
 
@@ -344,8 +335,8 @@ résolution de Windows, puis met les configurations d'émulateurs en accord.
 ## Changer de résolution
 
 ```
-C:\Racecab\Utils\config\Build-Config.ps1 -Res _1280x960
-C:\Racecab\Utils\config\Build-Config.ps1 -Res _320x240 -WhatIf   (voir sans écrire)
+C:\Racecab\Utils\config\Build-Config.ps1 -resolution _1280x960
+C:\Racecab\Utils\config\Build-Config.ps1 -resolution _320x240 -whatif   (voir sans écrire)
 ```
 
 Omettre `-Res` garde la résolution en place et régénère tout le reste. Les
@@ -664,7 +655,7 @@ set CAB_ID=_link_cab1
 Pour en changer :
 
 ```
-C:\Racecab\Utils\config\Build-Config.ps1 -Cabine _link_cab2
+C:\Racecab\Utils\config\Build-Config.ps1 -cabinet _link_cab2
 ```
 
 Le script réécrit `set_cab_id.bat`, régénère les configurations d'émulateurs
@@ -709,7 +700,7 @@ Pour figer les réglages courants dans le modèle — typiquement avant de clone
 ou après une mise à jour d'émulateur qui change le format des NVRAM :
 
 ```
-C:\Racecab\Utils\config\Build-Config.ps1 -EnregistrerModele
+C:\Racecab\Utils\config\Build-Config.ps1 -savemodel
 ```
 
 Il refuse d'écrire si le témoin du dossier vivant désigne une autre cabine,
@@ -719,14 +710,14 @@ Pour repartir des réglages du modèle alors que la cabine n'a pas changé —
 **les meilleurs temps sont perdus** :
 
 ```
-C:\Racecab\Utils\config\Build-Config.ps1 -ForcerNvram
+C:\Racecab\Utils\config\Build-Config.ps1 -apply -forcenvram
 ```
 
 Et pour voir sans rien écrire ce que les NVRAM posées disent vraiment du mode
 et de l'identité :
 
 ```
-C:\Racecab\Utils\config\Build-Config.ps1 -Etat
+C:\Racecab\Utils\config\Build-Config.ps1 -status
 ```
 
 ## Régler l'identité dans le jeu lui-même

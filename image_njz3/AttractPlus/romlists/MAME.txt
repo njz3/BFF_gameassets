@@ -163,10 +163,6 @@ trally;Thrash Rally (ALM-003 ~ ALH-003);MAME;;1991;Alpha Denshi Co.;;2;0;joystic
 thrilld;Thrill Drive (UDE);MAME;;1998;Konami;Racing *FFB*;1;0;joystick (vertical2-way),paddle,pedal;preliminary;1;raster;;;;;;;;
 thrild2;Thrill Drive 2 (ver EBB);MAME;;2001;Konami;;1;0;paddle,pedal;preliminary;1;raster;kviper;;chd;2;;;;
 thrild3j;Thrill Drive 3 (D44:J:A:A:20050316);MAME;;2005;Konami;;1;0;dial,pedal;preliminary;1;raster;kpython2;;chd;2;;;;
-tms32030;tms32030;MAME;;;;;;;;;;;;;;;;;;
-tms32031;tms32031;MAME;;;;;;;;;;;;;;;;;;
-tms32032;tms32032;MAME;;;;;;;;;;;;;;;;;;
-tms32033;tms32033;MAME;;;;;;;;;;;;;;;;;;
 tokyobus;Tokyo Bus Guide (Japan, Rev A);MAME;;1999;Fortyfive;;2;0;joystick (8-way),joystick (8-way);preliminary;1;raster;naomi;;;6;;;;
 tokyocop;Tokyo Cop (US, dedicated version);MAME;;2003;Gaelco;;0;;;preliminary;0;;;;chd;;;;;
 topspeed;Top Speed (World, rev 1);MAME;;1987;Taito Corporation Japan;;1;0;dial,paddle,pedal;good;1;raster;;;;4;;;;

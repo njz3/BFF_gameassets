@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<struct name="" type="Settings2">
+ <struct name="m_Network" type="Network">
+  <int name="m_uPosition" value="1" />
+ </struct>
+ <struct name="m_IoDevices" type="IoDevices">
+  <struct_array name="m_aAnalogCalibration">
+   <struct name="[0]" type="AnalogCalibration">
+    <string15 name="m_Device" value="Mouse" />
+    <struct name="m_Wheel" type="AnalogAxis">
+     <float name="m_fMin" value="-1.00000000" />
+     <float name="m_fMax" value="1.00000000" />
+     <float name="m_fZeroMin" value="0.00000000" />
+     <float name="m_fZeroMax" value="0.00000000" />
+    </struct>
+    <struct name="m_Throttle" type="AnalogAxis">
+     <float name="m_fMin" value="-1.00000000" />
+     <float name="m_fMax" value="1.00000000" />
+     <float name="m_fZeroMin" value="0.00000000" />
+     <float name="m_fZeroMax" value="0.00000000" />
+    </struct>
+    <float name="m_fFFBIntensity" value="0.75000000" />
+   </struct>
+   <struct name="[1]" type="AnalogCalibration">
+    <string15 name="m_Device" value="Jamma" />
+    <struct name="m_Wheel" type="AnalogAxis">
+     <float name="m_fMin" value="-1.00000000" />
+     <float name="m_fMax" value="1.00000000" />
+     <float name="m_fZeroMin" value="0.00000000" />
+     <float name="m_fZeroMax" value="0.00000000" />
+    </struct>
+    <struct name="m_Throttle" type="AnalogAxis">
+     <float name="m_fMin" value="-1.00000000" />
+     <float name="m_fMax" value="1.00000000" />
+     <float name="m_fZeroMin" value="0.28793931" />
+     <float name="m_fZeroMax" value="0.38793933" />
+    </struct>
+    <float name="m_fFFBIntensity" value="0.75000000" />
+   </struct>
+   <struct name="[2]" type="AnalogCalibration">
+    <string15 name="m_Device" value="Joypad" />
+    <struct name="m_Wheel" type="AnalogAxis">
+     <float name="m_fMin" value="-1.00000000" />
+     <float name="m_fMax" value="1.00000000" />
+     <float name="m_fZeroMin" value="0.00000000" />
+     <float name="m_fZeroMax" value="0.00000000" />
+    </struct>
+    <struct name="m_Throttle" type="AnalogAxis">
+     <float name="m_fMin" value="-1.00000000" />
+     <float name="m_fMax" value="1.00000000" />
+     <float name="m_fZeroMin" value="0.00000000" />
+     <float name="m_fZeroMax" value="0.00000000" />
+    </struct>
+    <float name="m_fFFBIntensity" value="0.75000000" />
+   </struct>
+  </struct_array>
+  <int name="m_bForceCalibration" value="0" />
+ </struct>
+ <struct name="m_CoinBox" type="CoinBox">
+  <int name="m_uCoinCredits" value="60" />
+ </struct>
+ <struct name="m_Stats" type="Stats">
+  <int name="m_uTotalMaintenanceReboots" value="0" />
+  <int name="m_uGameFlags" value="0" />
+  <int name="m_uTotalBoots" value="168" />
+  <int name="m_uTotalWatchdogs" value="0" />
+  <int name="m_uTestMenuStarted" value="22" />
+  <int name="m_uNoIOBaordDetectedOnBoot" value="0" />
+ </struct>
+ <struct name="m_Motion" type="Motion">
+  <int name="m_auFloor[0]" value="0" />
+  <int name="m_auFloor[1]" value="0" />
+  <int name="m_auFloor[2]" value="0" />
+  <int name="m_auCeiling[0]" value="0" />
+  <int name="m_auCeiling[1]" value="0" />
+  <int name="m_auCeiling[2]" value="0" />
+  <int name="m_uIntensity" value="50" />
+  <int name="m_bEnabled" value="1" />
+  <int name="m_uStopButton" value="0" />
+  <int name="m_bForceMotionCalibration" value="1" />
+ </struct>
+ <struct name="m_Debug" type="Debug">
+  <int name="m_bBurnInTest" value="0" />
+  <int name="m_bNetDebugInfo" value="0" />
+ </struct>
+ <int name="m_bFreePlayCopyTwo" value="1" />
+</struct>
+<checksum value="0x0003db4c"/>

@@ -1,0 +1,89 @@
+;======== Game adjustments ========
+; GameAdjustments.Metric=false
+; GameAdjustments.FfbMax=80
+; GameAdjustments.FfbMin=10
+; GameAdjustments.NumRacesToReset=10000
+; GameAdjustments.AdultMode=true
+; GameAdjustments.UnlockAll=false
+; GameAdjustments.CabinetLightsInAttractMode=true
+; GameAdjustments.CabinetLightIntensityAttract=70
+; GameAdjustments.CabinetLightIntensityGame=70
+; GameAdjustments.GameTimeBias=0
+; GameAdjustments.DisplayFreeGame=true
+
+;======== Auto Gas ========
+; GameAdjustments.AutoGas=true
+; GameAdjustments.ActivateAutoGasOnce=false
+; GameAdjustments.IdleSecUntilStartAutoGas=10
+; GameAdjustments.HeldSecUntilStopAutoGas=4
+
+;======== Unlockable Tracks & Trucks ========
+; GameAdjustments.PrizeWheelUnlockedTracks.MMES=true
+; GameAdjustments.PrizeWheelUnlockedTracks.MSWI=true
+; GameAdjustments.PrizeWheelUnlockedTracks.MLOP=true
+; GameAdjustments.PrizeWheelUnlockedTracks.MEGY=true
+; GameAdjustments.PrizeWheelUnlockedTracks.MSTA=true
+; GameAdjustments.PrizeWheelUnlockedTracks.MLOS=true
+; GameAdjustments.PrizeWheelUnlockedTracks.MVOL=true
+; GameAdjustments.PrizeWheelUnlockedTrucks.TYC=true
+; GameAdjustments.PrizeWheelUnlockedTrucks.VOO=true
+; GameAdjustments.ProfileUnlockedTrucks.BON=true
+
+;======== Volume and sound ========
+; Sound.MuteMasterVolume=false
+Sound.MasterVolume=60
+; Sound.SeatRumble=100
+; Sound.MuteAttractVolume=false
+Sound.AttractVolume=90
+
+;======== Gameplay, AI, Scoring ========
+; GamePlay.RaceTime.SecondPlaceMaxSeconds=6
+; GamePlay.RaceTime.CheckpointGracePeriod=2
+; GamePlay.Ai.SkillBased=false
+; GamePlay.Ai.GameDifficultyLevel=8
+; GamePlay.Scoring.UseWeeklyScores=true
+; GamePlay.Scoring.ResetWeeklyScoreDay=1
+
+;======== System settings ========
+; System.Power.Dummy=0
+;======== System Time and Date ========
+; System.TimeAndDate.Year=110
+; System.TimeAndDate.Month=0
+; System.TimeAndDate.Day=0
+; System.TimeAndDate.Hour=0
+; System.TimeAndDate.Min=0
+
+; System.DisableMaintenanceShutdown=false
+; System.MaintenanceRebootPeriod=24
+; System.MaintenanceRebootTime_Hour=2
+; System.MaintenanceRebootTime_AM=true
+; System.LocalTime_AM=true
+; System.TrimProfilesOnBoot=1
+; System.TrimProfilesMax=4000
+; System.StartInBurninMode=false
+
+;======== Multiplayer ========
+; Network.AutoSyncVolume=true
+; Network.AutoSyncOperatorSettings=false
+; Network.AutoSyncScores=true
+; Network.AutoSyncProfiles=true
+; Network.BootNetworkCheckDuration=5
+; Network.RequireIdenticalVersions=true
+
+;======== Pricing ========
+Pricing.IsFreePlay=true
+; Pricing.CoinsPerCredit=4
+; Pricing.CreditsToStart=1
+; Pricing.CreditsToContinue=1
+; Pricing.MaxCredits=30
+; Pricing.CoinsPerBillPulse=1
+; Pricing.FreeRacePercent_Singleplayer=20
+; Pricing.InsertMoneyMessageCode=0
+
+;======== Pricing ========
+; Online.EnableScoreUpload=false
+; Online.EnableAuditUpload=false
+; Online.QrServerRoot=192.168.1.204/qr1/server
+
+
+checksum=0x0003cc8c

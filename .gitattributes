@@ -1,3 +1,5 @@
-# linuxloader link saves are laid byte for byte on the cabinets: no line-ending conversion
-image_njz3/Emulators/linuxloader/saves_link_cab*/** -text
+# linuxloader and windowsloader settings models are laid byte for byte on the cabinets: no line-ending conversion
+image_njz3/Emulators/linuxloader[[:space:]]LINK/saves_link_cab*/** -text
+image_njz3/Emulators/windowsloader[[:space:]]LINK/saves_link_cab*/** -text
 image_njz3/Emulators/linuxloader/saves_single/** -text
+image_njz3/Emulators/windowsloader/saves_single/** -text

@@ -21,17 +21,15 @@
        (*.dat : elles dependent de la machine, le nouvel utilisateur demande
        la sienne) et les temoins de l'assistant d'etalonnage, ce que faisait
        reset_ssd_params.bat ;
-    5. Build-Config -Cabine <cabine> -ForcerNvram : identite de cabine et
+    5. Build-Config -cabinet <cabine> -forcenvram (et -linksize s'il est donne) : identite de cabine et
        NVRAM reposees depuis leurs modeles (Supermodel, Keisho, Flycast,
-       MAME, linuxloader) ;
-    6. recopie les reglages link de windowsloader que Build-Config ne pose pas :
-       saves_link_cabN dans Saves\windowsloader_link_cabN (Sonic, Sega Racing
-       Classic, Virtua RLimit, Chase HQ 2), testmode_link_cabN dans les dossiers
-       des deux Mario Kart DX (PCB-ID) ;
-    7. vide C:\Temp ;
-    8. lance le script de resolution (Set*.bat) : Windows, NVRAM de Virtua
-       Racing au format de l'ecran, Build-Config -Res ;
-    9. Build-Config -Etat, pour verifier.
+       MAME, et les dossiers "linuxloader LINK" et "windowsloader LINK",
+       que leur chargeur lit par --seed-dir saves) ; rien d'autre a
+       recopier : chaque emulateur amorce lui-meme son dossier d'ecriture ;
+    6. vide C:\Temp ;
+    7. lance le script de resolution (Set*.bat) : Windows, NVRAM de Virtua
+       Racing au format de l'ecran, Build-Config -resolution ;
+    8. Build-Config -status, pour verifier.
 
   Les fichiers sont effaces pour de bon, pas mis a la corbeille. Les scripts
   de test et de pilotage de C:\Temp sont archives dans le depot
@@ -51,8 +49,11 @@
 param(
   # Identite de la cabine, sa place dans un link. Une borne seule : _link_cab1.
   [Parameter(Mandatory = $true)]
-  [ValidateSet('_link_cab1', '_link_cab2', '_link_cab3', '_link_cab4')]
+  [ValidatePattern('^_link_cab([1-9]|1[0-6])$')]
   [string]$Cabine,
+  # Nombre de bornes du link (Build-Config -linksize : 2, 4... 16). Omis : celui en place.
+  [ValidateSet(2, 4, 6, 8, 10, 12, 14, 16)]
+  [int]$LinkSize,
   # Script de resolution a lancer en dernier, sans .bat (SetLCD_1920x1080p...).
   # Omis : celui de la resolution en place, s'il est seul a la donner.
   [string]$Video,
@@ -69,7 +70,8 @@ $ErrorActionPreference = 'Stop'
 $UTILS = Join-Path $Racine 'Utils'
 $BUILD = Join-Path $UTILS 'config\Build-Config.ps1'
 $SAVES = Join-Path $Racine 'Saves'
-$numCab = $Cabine.Substring($Cabine.Length - 1)
+$numCab = $Cabine -replace '^_link_cab', ''
+$taille = if ($LinkSize) { @('-linksize', [string]$LinkSize) } else { @() }
 
 function Taille([string]$chemin) {
   $o = (Get-ChildItem -LiteralPath $chemin -Recurse -File -Force -ErrorAction SilentlyContinue | Measure-Object Length -Sum).Sum
@@ -165,15 +167,6 @@ if ($Video) {
   $batVideo = $candidats[0].FullName
 }
 
-# Reglages link de windowsloader pour cette cabine
-$WL = Join-Path $Racine 'Emulators\windowsloader'
-$wlSaves = Join-Path $WL "saves$Cabine"
-$wlTest = Join-Path $WL "testmode$Cabine"
-$MKDX = @(
-  @{ Modele = 'MKDX118'; Jeu = 'Mario Kart Arcade GP DX V1.18 - Namco ES3' },
-  @{ Modele = 'MKDX';    Jeu = 'Mario Kart Arcade GP DX (V1.10 - Mod FR 1h) - Namco ES3' }
-)
-
 # ------------------------------------------------------------ 2. le plan
 $taches = @(Get-ScheduledTask -ErrorAction SilentlyContinue | Where-Object {
     ($_.Actions | ForEach-Object { "$($_.Execute) $($_.Arguments)" }) -match [regex]::Escape($Temp.TrimEnd('\') + '\') })
@@ -206,18 +199,11 @@ Write-Host ("  {0,-48} {1}" -f "journaux des jeux TeknoParrot ($($journaux.Count
 foreach ($f in $licences) { Write-Host "  licence BFF $($f.Name) (propre a cette machine)" }
 foreach ($f in $temoinsAssistant) { Write-Host "  $f" }
 Write-Host "`nReposer :"
-Write-Host "  Build-Config -Cabine $Cabine -ForcerNvram"
-if (Test-Path -LiteralPath $wlSaves) { Write-Host "  $wlSaves -> $SAVES\windowsloader$Cabine" }
-else { Write-Warning "pas de modele $wlSaves : Sonic, Sega Racing Classic, Virtua RLimit et Chase HQ 2 repartiront de reglages d'usine en link" }
-foreach ($m in $MKDX) {
-  $src = Join-Path $wlTest $m.Modele
-  if (Test-Path -LiteralPath $src) { Write-Host "  $src -> Games\$($m.Jeu)" }
-  else { Write-Warning "pas de modele $src : $($m.Jeu) garde le PCB-ID en place" }
-}
+Write-Host "  Build-Config -cabinet $Cabine -forcenvram$(if ($LinkSize) { " -linksize $LinkSize" })"
 Write-Host "  $(Split-Path -Leaf $batVideo) (resolution)"
 
 if ($WhatIf) {
-  LancerBuild @('-Cabine', $Cabine, '-ForcerNvram', '-WhatIf')
+  LancerBuild (@('-cabinet', $Cabine, '-forcenvram', '-whatif') + $taille)
   Write-Host "`n-WhatIf : rien n'a ete change."
   return
 }
@@ -260,29 +246,13 @@ foreach ($f in @($licences | ForEach-Object FullName) + $temoinsAssistant) {
 }
 
 # ------------------------------------------------------------ 5. cabine et NVRAM
-LancerBuild @('-Cabine', $Cabine, '-ForcerNvram')
+LancerBuild (@('-cabinet', $Cabine, '-forcenvram') + $taille)
 
-# ------------------------------------------------------------ 6. windowsloader link
-if (Test-Path -LiteralPath $wlSaves) {
-  $dest = Join-Path $SAVES "windowsloader$Cabine"
-  New-Item -ItemType Directory -Force -Path $dest | Out-Null
-  Copy-Item -Path (Join-Path $wlSaves '*') -Destination $dest -Recurse -Force
-  Write-Host "reglages link windowsloader poses dans $dest"
-}
-foreach ($m in $MKDX) {
-  $src = Join-Path $wlTest $m.Modele
-  $jeu = Join-Path $Racine "Games\$($m.Jeu)"
-  if (-not (Test-Path -LiteralPath $src)) { continue }
-  if (-not (Test-Path -LiteralPath $jeu)) { Write-Warning "jeu absent : $jeu"; continue }
-  Copy-Item -Path (Join-Path $src '*') -Destination $jeu -Recurse -Force
-  Write-Host "PCB-ID de la cabine $numCab pose dans $($m.Jeu)"
-}
-
-# ------------------------------------------------------------ 7. C:\Temp
+# ------------------------------------------------------------ 6. C:\Temp
 Vider $Temp
 Write-Host "$Temp vide"
 
-# ------------------------------------------------------------ 8. resolution
+# ------------------------------------------------------------ 7. resolution
 Write-Host "`n--- $(Split-Path -Leaf $batVideo)"
 Push-Location $UTILS
 try {
@@ -290,8 +260,8 @@ try {
   if ($LASTEXITCODE -ne 0) { Write-Warning "$(Split-Path -Leaf $batVideo) a rendu le code $LASTEXITCODE" }
 } finally { Pop-Location }
 
-# ------------------------------------------------------------ 9. verification
-LancerBuild @('-Etat')
+# ------------------------------------------------------------ 8. verification
+LancerBuild @('-status')
 
 Write-Host @"
 

@@ -1,8 +1,6 @@
-:: Our local IP address
+:: GENERE par Utils\config\Build-Config.ps1 (-Bornes) : ne pas modifier a la main.
+:: Borne 1 d un link a 2 bornes : elle emet vers la borne 2.
 SET LOCALIP=192.168.1.4
-:: Next machine IP address
 SET NEXTIP=192.168.1.5
-:: Our local incoming port
 SET LOCALPORT=15112
-:: Outgoing connection port
 SET NEXTPORT=15113

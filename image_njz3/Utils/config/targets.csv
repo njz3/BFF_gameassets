@@ -14,6 +14,11 @@
 #                 dossier d ecriture (TARGET relative a WRITEDIR_ROOT) :
 #                 effacees si elles different de la SOURCE, a placer apres
 #                 la cible qui regenere cette SOURCE
+#        SAVES   un FOLDER range par jeu dont le dossier vivant est le
+#                 dossier d ecriture lui-meme (TARGET relative a
+#                 WRITEDIR_ROOT, {{CAB}} permis) : ses fichiers reposes par-
+#                 dessus (rien d autre n est efface) quand la cabine change,
+#                 quand son temoin manque ou par -ForcerNvram
 # OPTIONAL : yes = si la source manque, on previent et on passe, au lieu
 #        d echouer. A reserver aux cas ou l absence est legitime.
 # WRITEDIR : pour un FOLDER, le dossier d ecriture (relatif a WRITEDIR_ROOT,
@@ -49,9 +54,15 @@ Emulators\Mame LINK\ini\vr.ini;Emulators\Mame\ini\vr.ini.template;_single;TEMPLA
 # ini. linuxloader lit la copie de son ini faite dans son dossier d ecriture
 # (Saves\linuxloader_<identite>) : la cible STALE efface celles qui ne sont
 # plus a jour, il la refait depuis l original au lancement suivant.
+# Le link des deux chargeurs a son dossier, comme Mame LINK et Supermodel
+# LINK : "linuxloader LINK" et "windowsloader LINK" (25/11/2026), le meme
+# gabarit pour le solo et le link.
 Emulators\linuxloader\linuxloader.ini;Emulators\linuxloader\linuxloader.ini.template;_single;TEMPLATE;
-linuxloader_*\linuxloader.ini;Emulators\linuxloader\linuxloader.ini;_single;STALE;
+Emulators\linuxloader LINK\linuxloader.ini;Emulators\linuxloader\linuxloader.ini.template;__CAB__;TEMPLATE;
+linuxloader_single\linuxloader.ini;Emulators\linuxloader\linuxloader.ini;_single;STALE;
+linuxloader_link_cab*\linuxloader.ini;Emulators\linuxloader LINK\linuxloader.ini;_single;STALE;
 Emulators\windowsloader\windowsloader.ini;Emulators\windowsloader\windowsloader.ini.template;_single;TEMPLATE;
+Emulators\windowsloader LINK\windowsloader.ini;Emulators\windowsloader\windowsloader.ini.template;__CAB__;TEMPLATE;
 # hikaruloader (Nascar, Star Wars Racer Arcade, 03/11/2026) : un seul dossier pour le solo et le
 # link. L ini du solo, a cote de l exe, est la graine que hikaruloader recopie dans
 # Saves\hikaruloader_single ; celui du link, pour la cabine de cette machine (section [Network]),
@@ -74,7 +85,8 @@ flycast_single\emu.cfg;Emulators\Flycast\emu.cfg;_single;STALE;
 flycast_link_cab*\emu.cfg;Emulators\Flycast LINK\emu.cfg;_single;STALE;
 mame_single\mame.ini;Emulators\Mame\mame.ini;_single;STALE;
 mame_link_cab*\mame.ini;Emulators\Mame LINK\mame.ini;_single;STALE;
-windowsloader_*\windowsloader.ini;Emulators\windowsloader\windowsloader.ini;_single;STALE;
+windowsloader_single\windowsloader.ini;Emulators\windowsloader\windowsloader.ini;_single;STALE;
+windowsloader_link_cab*\windowsloader.ini;Emulators\windowsloader LINK\windowsloader.ini;_single;STALE;
 hikaruloader_single\hikaruloader.ini;Emulators\Hikaruloader\hikaruloader.ini;_single;STALE;
 hikaruloader_link_cab*\hikaruloader.ini;Emulators\Hikaruloader\link\hikaruloader.ini;_single;STALE;
 # Les NVRAM (FOLDER). Le dossier vivant est ce que l emulateur recopie dans
@@ -91,10 +103,17 @@ Emulators\Keisho\saves;Emulators\Keisho\saves_single;_single;FOLDER;;keisho_sing
 Emulators\Keisho LINK\saves;Emulators\Keisho LINK\saves{{CAB}};__CAB__;FOLDER;;keisho{{CAB}}
 Emulators\Flycast\data;Emulators\Flycast\data_single;_single;FOLDER;;flycast_single
 Emulators\Flycast LINK\data;Emulators\Flycast LINK\data{{CAB}};__CAB__;FOLDER;;flycast{{CAB}}
-# linuxloader prend sinon les NVRAM d un jeu dans le dossier du jeu, commun au
-# solo et au link : le lanceur link lui donne ce dossier en place, range par
-# jeu comme son dossier d ecriture, pour amorcer celles de la cabine.
-Emulators\linuxloader\saves;Emulators\linuxloader\saves{{CAB}};__CAB__;FOLDER;;linuxloader{{CAB}};yes
+# linuxloader et windowsloader lisent les NVRAM et les reglages d un jeu dans
+# leur dossier d ecriture, a defaut dans le dossier du jeu, commun au solo et
+# aux cabines. Leurs modeles (partie gratuite, etalonnage ; en link, le numero
+# de cabine, MAIN/SUB, PCB-ID, reseau) sont donc poses dans le dossier
+# d ecriture de chaque variante (type SAVES), dans son arborescence
+# (<jeu>\...) : saves_single dans le dossier de l emulateur pour le solo,
+# saves_link_cabN dans son dossier LINK pour la cabine de cette machine.
+linuxloader_single;Emulators\linuxloader\saves_single;_single;SAVES;
+windowsloader_single;Emulators\windowsloader\saves_single;_single;SAVES;
+linuxloader{{CAB}};Emulators\linuxloader LINK\saves{{CAB}};__CAB__;SAVES;yes
+windowsloader{{CAB}};Emulators\windowsloader LINK\saves{{CAB}};__CAB__;SAVES;yes
 # Les NVRAM de MAME, rangees par jeu. MAME (njz3 FFB edition) ecrit dans son
 # dossier d ecriture (-writedir des lanceurs) et y relit d abord ; a defaut,
 # il lit le dossier en place, qui sert donc d amorce. Le lanceur link lit le

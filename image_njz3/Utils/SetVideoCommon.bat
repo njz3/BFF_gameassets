@@ -17,7 +17,7 @@ if defined WRITEDIR_ROOT if exist "%WRITEDIR_ROOT%\mame_single\nvram\vr\" RMDIR 
 :: quelle variante, et sous quelle identite de cabine.
 :: Build-Config ne touche PAS aux dossiers NVRAM sur un changement de
 :: resolution : ils ne sont reposes que lorsque la cabine change.
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File "C:\Racecab\Utils\config\Build-Config.ps1" -Res %RES_EXT%
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File "C:\Racecab\Utils\config\Build-Config.ps1" -resolution %RES_EXT%
 IF ERRORLEVEL 1 ECHO *** Build-Config a echoue : configuration incomplete ***
 
 :: Dolphin NGC

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<struct name="" type="Settings">
+ <struct name="m_Game" type="Game">
+  <int name="m_bMetric" value="0" />
+  <int name="m_nStartingTimeAdjustment" value="0" />
+  <int name="m_nTimeExpiredGracePeriod" value="2000" />
+  <int name="m_nSecondPlaceGracePeriod" value="10000" />
+  <int name="m_bEnableAttractLights" value="1" />
+  <int name="m_bEnableSpeedometerMessages" value="1" />
+  <int name="m_bEnableMaintenanceReboots" value="1" />
+  <int name="m_uStartingBoatLevel" value="5" />
+  <int name="m_uAiDifficultyLevel" value="0" />
+  <int name="m_uBoostLampMode" value="0" />
+ </struct>
+ <struct name="m_Pricing" type="Pricing">
+  <int name="m_bFreePlay" value="1" />
+  <int name="m_nCreditsToStart" value="1" />
+  <int name="m_nCoinsPerCredit" value="1" />
+  <int name="m_nCoinsPerBill" value="1" />
+  <int name="m_nCreditsToContinue" value="1" />
+  <int name="m_nMaxCredits" value="60" />
+  <int name="m_uInsertMoneyMessageId" value="0" />
+ </struct>
+ <struct name="m_Network" type="Network">
+  <int name="m_bUseAlternateNetId" value="0" />
+  <int name="m_uPort" value="9000" />
+ </struct>
+ <struct name="m_Debug" type="Debug">
+  <int name="m_nFinishLineDistance" value="0" />
+  <int name="m_bStartFromLevelStartAndGlobals" value="0" />
+ </struct>
+ <struct name="m_IoDevices" type="IoDevices">
+  <struct name="m_ForceFeedback" type="ForceFeedback">
+   <int name="m_bEnabled" value="1" />
+   <int name="m_uStrength" value="100" />
+  </struct>
+ </struct>
+ <struct name="m_Sound" type="Sound">
+  <int name="m_nMasterVolumeSlider" value="20" />
+  <int name="m_nGameVolumeSlider" value="16" />
+  <int name="m_nAttractVolumeSlider" value="20" />
+  <int name="m_nSeatRumbleSlider" value="20" />
+  <int name="m_bMuteGameVolume" value="0" />
+  <int name="m_bMuteAttractVolume" value="0" />
+ </struct>
+ <int name="m_uWriteCount" value="1162" />
+</struct>
+<checksum value="0x000245f9"/>

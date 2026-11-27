@@ -1,0 +1,114 @@
+;======== Multiplayer ========
+Network.MachineId=1
+; Network.BasePort=9000
+
+;======== Pricing ========
+Coins.SavedCoins=5
+; Coins.SavedServiceCredits=0
+
+;======== I/O calibration ========
+; Calibration.JammaThrottle.Min=10
+; Calibration.JammaThrottle.Max=245
+; Calibration.JammaThrottle.DeadMin=126
+; Calibration.JammaThrottle.DeadMax=129
+; Calibration.JammaThrottle.NeedToCalibrate=true
+; Calibration.JammaWheel.Min=10
+; Calibration.JammaWheel.Max=245
+; Calibration.JammaWheel.DeadMin=126
+; Calibration.JammaWheel.DeadMax=129
+; Calibration.JammaWheel.NeedToCalibrate=true
+; Calibration.JammaGas.Min=10
+; Calibration.JammaGas.Max=245
+; Calibration.JammaGas.DeadMin=126
+; Calibration.JammaGas.DeadMax=129
+; Calibration.JammaGas.NeedToCalibrate=true
+; Calibration.JammaBone.Min=10
+; Calibration.JammaBone.Max=245
+; Calibration.JammaBone.DeadMin=126
+; Calibration.JammaBone.DeadMax=129
+; Calibration.JammaBone.NeedToCalibrate=true
+; Calibration.Jamma_CrankFilterTicks=4
+; Calibration.PedalDownCount=4
+
+;======== Statistics for boot-up and runtime ========
+; Stats.TotalMaintenanceReboots=0
+; Stats.MaintenanceRebootInProgress=false
+; Stats.GameFlags=0x00000000
+Stats.TotalBoots=118
+; Stats.TotalWatchdogs=0
+; Stats.WatchdogTimeStamp=
+Stats.TestMenuStarted=3
+Stats.NoIOBaordDetectedOnBoot=15
+; Stats.SlowFrameRateReboot=0
+; Stats.SlowFrameRateTimeStamp=
+; Stats.LostDeviceReboot=0
+; Stats.LostDeviceTimeStamp=
+; Stats.LostVSyncReboot=0
+; Stats.LostVSyncTimeStamp=
+; Stats.RaceTooLongReboot=0
+; Stats.RaceTooLongTimeStamp=
+; Stats.CrashEIP=0x00000000
+; Stats.CrashException=0x00000000
+; Stats.CrashAddress=0x00000000
+; Stats.CrashTimeStamp=
+; Stats.CrashCount=0
+; Stats.CrashGameCode=-1
+; Stats.CrashTimestamp0=0
+; Stats.CrashTimestamp1=0
+
+;======== Developer burn-in tests ========
+; BurnInTest.SinglePlayerBurnIn=false
+; BurnInTest.MultiPlayerAutoJoin=false
+
+; Cabinet.H2OCabinet=false
+; Cabinet.H2OCabinetAsGas=false
+
+;======== Developer Override. Ignored in GOLD builds. ========
+;======== Unlocked Levels: -1=Default, 0=Always Unlocked, 1=Prize Wheel Unlocked, 2=Profile Unlocked ========
+; Unlockables.Levels[0].UnlockedType=-1
+; Unlockables.Levels[1].UnlockedType=-1
+; Unlockables.Levels[2].UnlockedType=-1
+; Unlockables.Levels[3].UnlockedType=-1
+; Unlockables.Levels[4].UnlockedType=-1
+; Unlockables.Levels[5].UnlockedType=-1
+; Unlockables.Levels[6].UnlockedType=-1
+; Unlockables.Levels[7].UnlockedType=-1
+; Unlockables.Levels[8].UnlockedType=-1
+; Unlockables.Levels[9].UnlockedType=-1
+; Unlockables.Levels[10].UnlockedType=-1
+; Unlockables.Levels[11].UnlockedType=-1
+; Unlockables.Levels[12].UnlockedType=-1
+; Unlockables.Levels[13].UnlockedType=-1
+; Unlockables.Levels[14].UnlockedType=-1
+; Unlockables.Levels[15].UnlockedType=-1
+
+;======== Developer Override. Ignored in GOLD builds. ========
+;======== Unlocked Trucks: -1=Default, 0=Always Unlocked, 1=Prize Wheel Unlocked, 2=Profile Unlocked ========
+; Unlockables.Trucks[0].UnlockedType=-1
+; Unlockables.Trucks[1].UnlockedType=-1
+; Unlockables.Trucks[2].UnlockedType=-1
+; Unlockables.Trucks[3].UnlockedType=-1
+; Unlockables.Trucks[4].UnlockedType=-1
+; Unlockables.Trucks[5].UnlockedType=-1
+; Unlockables.Trucks[6].UnlockedType=-1
+; Unlockables.Trucks[7].UnlockedType=-1
+; Unlockables.Trucks[8].UnlockedType=-1
+; Unlockables.Trucks[9].UnlockedType=-1
+; Unlockables.Trucks[10].UnlockedType=-1
+; Unlockables.Trucks[11].UnlockedType=-1
+; Unlockables.Trucks[12].UnlockedType=-1
+; Unlockables.Trucks[13].UnlockedType=-1
+; Unlockables.Trucks[14].UnlockedType=-1
+; Unlockables.Trucks[15].UnlockedType=-1
+
+;======== Pricing ========
+Pricing.IsFreePlay_Copy=true
+
+Game.FreeRaceHistory32=0x00000420
+; Game.PreloadAssets=true
+; Game.RebootOnSlowFrameRate=true
+; Game.RebootOnLostDevice=true
+; Game.RebootOnLostVSync=true
+; Game.RebootOnRaceTooLong=true
+
+checksum=0x0004f71e

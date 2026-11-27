@@ -1,0 +1,95 @@
+;======== Multiplayer ========
+; Network.MachineId=-1
+; Network.AuditsFilenamePrefix=1
+; Network.EnableLinking=true
+; Network.BasePort=9000
+
+;======== Pricing ========
+Coins.SavedCoins=38
+; Coins.SavedServiceCredits=0
+
+;======== I/O calibration ========
+; Calibration.JammaThrottle.Min=10
+; Calibration.JammaThrottle.Max=245
+; Calibration.JammaThrottle.DeadMin=126
+; Calibration.JammaThrottle.DeadMax=129
+; Calibration.JammaThrottle.NeedToCalibrate2=true
+Calibration.JammaWheel.Min=0
+Calibration.JammaWheel.Max=4080
+Calibration.JammaWheel.DeadMin=2040
+Calibration.JammaWheel.DeadMax=2040
+Calibration.JammaWheel.NeedToCalibrate2=false
+Calibration.JammaGas.Min=0
+Calibration.JammaGas.Max=4080
+Calibration.JammaGas.DeadMin=2040
+Calibration.JammaGas.DeadMax=2040
+Calibration.JammaGas.NeedToCalibrate2=false
+; Calibration.JammaBone.Min=10
+; Calibration.JammaBone.Max=245
+; Calibration.JammaBone.DeadMin=126
+; Calibration.JammaBone.DeadMax=129
+; Calibration.JammaBone.NeedToCalibrate2=true
+; Calibration.Jamma_CrankFilterTicks=4
+; Calibration.PedalDownCount=4
+
+;======== Boot statistics ========
+; Boot.TotalMaintenanceReboots=0
+; Boot.MaintenanceRebootInProgress=false
+; Boot.TotalNonprogressionReboots=0
+; Boot.NonprogressionRebootInProgress=false
+; Boot.GameFlags=0x00000000
+Boot.BootCount=114
+; Boot.TotalWatchdogs=0
+; Boot.WatchdogTimeStamp=
+Boot.TestMenuCount=3
+; Boot.SlowFrameRateReboot=0
+; Boot.SlowFrameRateTimeStamp=
+; Boot.LostDeviceReboot=0
+; Boot.LostDeviceTimeStamp=
+; Boot.LostVSyncReboot=0
+; Boot.LostVSyncTimeStamp=
+; Boot.RaceTooLongReboot=0
+; Boot.RaceTooLongTimeStamp=
+; Boot.Crash.CrashEIP=0x00000000
+; Boot.Crash.CrashException=0x00000000
+; Boot.Crash.CrashAddress=0x00000000
+; Boot.Crash.CrashCount=0
+; Boot.Crash.CrashRefFcn=0x00000000
+; Boot.Crash.CrashEraMinutes=0
+; Boot.Crash.BootCountAtLastCrashReport=0
+
+; Boot.WatchdogEraMinutes=0
+; Boot.BootCountAtLastWatchdog=0
+; Boot.GraphicsCorruptionCount=0
+; Boot.GraphicsCorruptionBootCount=0
+; Boot.GraphicsCorruptionTime=0
+Boot.NoIOBoardCount=9
+Boot.NoIOBoardBootCount=36
+Boot.NoIOBoardTime=4175265
+;======== Statistics for boot-up and runtime ***Deprecated*** ========
+; Stats_Deprecated.TestMenuStarted=0
+; Stats_Deprecated.SlowFrameRateReboot=0
+; Stats_Deprecated.SlowFrameRateTimeStamp=
+; Stats_Deprecated.LostDeviceReboot=0
+; Stats_Deprecated.LostDeviceTimeStamp=
+; Stats_Deprecated.LostVSyncReboot=0
+; Stats_Deprecated.LostVSyncTimeStamp=
+; Stats_Deprecated.RaceTooLongReboot=0
+; Stats_Deprecated.RaceTooLongTimeStamp=
+
+;======== Developer burn-in tests ========
+; BurnInTest.SinglePlayerBurnIn=false
+; BurnInTest.MultiPlayerAutoJoin=false
+
+;======== Pricing ========
+Pricing.IsFreePlay_Copy=true
+
+Game.FreeRaceHistory32=0x00051800
+; Game.PreloadAssets=true
+; Game.RebootOnSlowFrameRate=true
+; Game.RebootOnLostDevice=true
+; Game.RebootOnLostVSync=true
+; Game.RebootOnRaceTooLong=true
+Game.GameCountSinceScoreReset=64
+
+checksum=0x0003d315
