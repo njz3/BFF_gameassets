@@ -96,6 +96,12 @@ if /I "%ROM%"=="SnoCross"                set "GAME=C:\rawart Winter X Games Snoc
 if /I "%ROM%"=="CrazySpeed"              set "GAME=C:\Racecab\Games\CrazySpeed\release\Client_r.exe"
 :: Road Fighters 3D : jgt.dll, windowsloader passe par wl_avsboot.exe
 if /I "%ROM%"=="RF3D"                    set "GAME=C:\Racecab\Games\Road Fighters 3D - Konami PC Based\jgt.dll"
+:: Thrill Drive 4 : le moteur du volant se calibre a chaque demarrage (40 s environ, sans force)
+if /I "%ROM%"=="TD4"                     set "GAME=C:\Racecab\Games\Crazy Streets - Thrill Drive 4 - Konami PC Based\td4.exe"
+:: Global VR : la course seule, sans le menu de la borne d origine ; une course par lancement
+if /I "%ROM%"=="NFSU"                    set "GAME=C:\Racecab\Games\Need for Speed Underground - Global VR PC Based\Underground\UndergroundGVR.exe"
+if /I "%ROM%"=="NASCARTR"                set "GAME=C:\Racecab\Games\NASCAR Team Racing - Global VR PC Based\NASCAR\Game\NASCAR_GVR.exe"
+if /I "%ROM%"=="NASCAR"                  set "GAME=C:\Racecab\Games\NASCAR Racing - Global VR PC Based\NASCAR\Game\NASCAR_GVR.exe"
 
 if not defined GAME (
     echo Jeu inconnu : "%ROM%"
