@@ -48,7 +48,7 @@
     "Board": 1,
     "UpRawInputIndex": 8,
     "DownRawInputIndex": 9,
-    "NeutralDelay_ms": 200,
+    "NeutralDelay_ms": 100,
     "Maintain_ms": 1000
   },
   {

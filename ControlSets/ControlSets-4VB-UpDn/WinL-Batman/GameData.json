@@ -2,7 +2,7 @@
   "GameName": "Batman",
   "Description": "Batman",
   "ExecType": 4,
-  "OutputType": 2,
+  "OutputType": 3,
   "ProcessName": "conhost|cmd",
   "MainWindowTitle": "*[Batman]-WindowsLoader*",
   "PriorityLevel": 0,

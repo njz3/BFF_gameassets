@@ -14,6 +14,1077 @@
 
                                  CHANGE LOG
 
+Commit f181d56 on 2026-12-06 by njz3
+
+    Sound: the platforms' levels matched in the code
+
+    Measured in agent mode (SoundVolume and MusicVolume 100, a stereo output, a
+    probe on the mixed output): the Model 1 sound board (Model 1, Model 2 
+    original), Model 2's single SCSP (2A/2B/2C) and System 32 play on the front 
+    channels only, which a stereo output averages with the silent rear: half 
+    their level. Model 3 games that play on one pair (Scud Race in a race, ECA) 
+    were halved too. In-game peaks ran from 12 % (Over Rev) to 60 % (Le Mans 24) 
+    of full scale; Sega Rally about 3 x below Daytona USA, as Keisho's author 
+    found.
+
+    - The front-only boards play their stereo on the rear channels too, with a
+     level of their own: Model 1's sound board x 0.9, Model 2's SCSP x 2.2
+     (CSoundBoard::SetOutputLevel), System 32 x 2.4.
+    - Model 3: x 1.7 when front and rear are folded into a stereo or mono output
+     (a 4-channel output keeps them apart).
+    - The games still well below: Sega Rally 2 x 1.6, Sega Rally Championship
+     x 1.25, Over Rev x 1.45 (Audio.cpp's SetAudioGame, which replaces
+     SetAudioPlatform).
+
+    After: in-game peaks of 76-92 % on Daytona USA, Virtua Racing, Sega Rally, 
+    Indy 500, Over Rev, Scud Race, Daytona USA 2, Sega Rally 2, ECA, Le Mans 24 
+    and Rad Rally (Dirt Devils around 65 %, touching 100 %). MasterVolume* and 
+    SoundVolume are left for fine-tuning; a setup at SoundVolume 200 should go 
+    back to 100. README.
+
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+Commit 6b29a8a on 2026-12-06 by njz3
+
+    Games.xml: Virtua Racing's EPR-15111 with its size (required since the merge
+    of upstream 7c490b3)
+
+    Without it Games.xml failed to load the region and Virtua Racing had no 
+    drive board program.
+
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+Commit 8f8a6d0 on 2026-12-06 by njz3
+
+    Merge upstream 7c490b3: Model 3 sound fix, System 32, Model 1 link, New3D
+
+    Upstream master 596f154..7c490b3, among them:
+    - Model 3: the MIDI bytes go to the sound board at once again (550bd30):
+     through the uPD71051 USART merged in 080672b they were lost when a game
+     did not wait for TxRDY (The Lost World silent, ECA lost odd bytes);
+    - Star Wars Trilogy boots without force feedback; Model 1 communication
+     board (linked Virtua Racing, Virtua Formula, Wing War); Model 2/3 boards
+     connect again after the next machine dropped them; Model 2 unconnected A/D
+     channels read FF; axis inversion; a pedal calibrated on its own axis;
+    - New3D: edge anti-aliasing and transparency as the Real3D; Model 1/2
+     blend transparency in linear light; the 3D renderer for Model 3 and
+     Pro-1000 only;
+    - System 32 (its own renderer, sound, link board), DAT file output, unit
+     tests, Games.xml file sizes.
+
+    Conflicts: Main.cpp keeps our video layout (InitRenderers, window resize),
+    -game, --set, the ROM patcher, with upstream's CreateRender3D (no 3D 
+    renderer for Model 1/2/System 32: InitRenderers skips it), -output-dat, 
+    Model 1's net server and System 32 (on the agent's outputs); JoystickBoard 
+    keeps our per-axis board and simulation, with upstream's m_forceFeedback
+    (the board answers without force feedback); New3D keeps our ROM cache 
+    clearing with upstream's frame binding; GameLoader, Model1 (drive board and 
+    comm board save states), Rules.inc, README: both sides; Games.xml: ECA's 
+    EPR-20512 with its size.
+
+    Also: MasterVolumeSystem32 (Audio.cpp, Tab menu, README), and System 32 
+    gives the game to its outputs as Model 1/2/3 do.
+
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+Commit 62d2788 on 2026-12-06 by njz3
+
+    Sound: a master volume per platform (MasterVolumeModel1/2/3, up to 400 %)
+
+    The games' sound was well below the front-end's on the cabinets, even at 
+    SoundVolume and MusicVolume 200, their ceiling: a stereo output also
+    averages the game's front and rear channels, half the level of a game that
+    plays on two of them. MasterVolumeModel1, MasterVolumeModel2 and
+    MasterVolumeModel3
+    (0-400 %, 100 by default) scale the whole mix of the running game's
+    platform, after SoundVolume and MusicVolume; past full scale it clips. Set
+    in
+    [ Global ], for one game in its section or file, or in the Tab menu's Sound 
+    page (the running platform's, at once). README.
+
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+Commit 7c490b3 on 2026-12-04 by Ian
+
+    System 32: sprite list waits on a jump to itself (Air Rescue's title)
+
+    Air Rescue's title flickered (the helicopters and logo on every other pair
+    of frames; steady on the PCB). It alternates two sprite lists:
+
+    - The second one ends in a jump to itself, which the game replaces with
+     a sprite on the next frame. The engine waits there until the CPU
+     changes that entry, then goes on into the same buffer (polled each
+     line); it used to stop, drawing nothing.
+    - It doesn't set the X/Y offsets: they're kept from the last list
+     instead of reset to 0 (the sprites were off screen).
+    - After the wait, the game writes the helicopter's body a line after its
+     rotor. The list now goes on at the engine's drawing speed (a guess,
+     1024 pixels a line), so it reads the new body; drawn at once, it took
+     the last one, a step out with the rotor (a gap under the mast). Lists
+     that don't wait are still drawn at once.
+
+    The list's progress goes in save states (a new block; older states load as
+    not waiting). The other games' attract modes are unchanged.
+
+Commit 5c0d514 on 2026-12-04 by Ian
+
+    System 32: opaque NBG0/1 pen 0 hides the tilemap layers below it
+
+    An opaque zoom layer's (1FF8E bits 8-9) pen 0 now also hides the tilemap
+    layers below it that aren't opaque themselves; the sprites stay in front,
+    and a pixel of value 0 (colour 0, pen 0) stays transparent.
+
+    - SegaSonic's how to play screen ($A00): the background shows in the top
+     left, as on the PCB, instead of palette entry 0 (orange).
+    - SegaSonic's island map ($B00): the water around the island shows
+     through NBG1's pen 0 instead of its debug green.
+    - Rad Rally's course select ($200): NBG1's pen 0 fills the holes in the
+     pictures and hides NBG3's message in the night picture's sky.
+
+    The other games' attract modes are unchanged. Same as MAME PR 17071.
+
+Commit ba1423c on 2026-12-04 by njz3
+
+    Model 1/2: the outputs get the game (its name to their clients)
+
+    Model 3 gave the game to its outputs at start-up; Model 1 and Model 2 did 
+    not, so the network outputs announced "mame_start = " with no name and sent
+    no start-up broadcast: BackForceFeeder decoded Virtua Racing's lamps and
+    outputs with its generic profile instead of the game's. CModel1::Init and
+    CModel2::Init now call SetGame and Attached as CModel3's does.
+
+    Checked with a TCP client on port 8000: 080672b gave "mame_start = " for vr 
+    and daytona, now "mame_start = vr", "daytona" (and "daytona2" as before).
+
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+Commit 7476579 on 2026-12-03 by dukeeeey
+
+    Merge pull request #404 from ToBul/master
+
+    Sega Water Ski region code
+Commit 7e9ab4c on 2026-12-03 by Definitely NOT a software dev. Code will be janky.
+
+    Sega Water Ski region code
+
+Commit a1a721d on 2026-12-03 by Ian
+
+    Model 2: unconnected A/D channels read FF (Rail Chase 2's SEGA logo)
+
+    Rail Chase 2 slides its SEGA logo in after the warning screen by A/D channel
+    4 each frame (8 x its value). Only channels 0-3 (the guns) are connected,
+    and ours read 0 on the rest, so the logo never moved on screen and the
+    screen stayed white. MAME's 315-5649 returns FF for an unconnected channel,
+    as Daytona's and Desert Tank's layouts already set by hand: all channels now
+    default to FF, each layout setting its own.
+
+    Fixes #402.
+
+Commit 5f67144 on 2026-12-02 by Bart Trzynadlowski
+
+    Games.xml: Add System 32 header comment
+
+Commit 0277858 on 2026-12-02 by Ian
+
+    System 32: include <cmath> (gcc doesn't pull it in through <algorithm>)
+
+Commit 37da798 on 2026-12-02 by Ian
+
+    System 32: the bitmap layer's palette select is 9 bits (as the MAME fix)
+
+Commit 9037e8c on 2026-12-02 by Ian
+
+    System 32: Air Rescue's and Stadium Cross's reversed axes keep a centred
+    stick at 80
+
+Commit 4ced727 on 2026-12-02 by Ian
+
+    System 32: the dual-board games' boards each have their own random numbers
+
+    Each real board has its own random number generator at D80000, which MAME
+    models as one machine().rand() for the whole machine. The sub board now runs
+    its own (the same generator, its seed arbitrary), so the boards no longer
+    share a sequence whose order depends on how the emulator interleaves them.
+    The boards' shared RAM starts at zero: its power-on contents are undefined
+    and the games clear what they use (the half-FF fill copied a MAME memset
+    quirk).
+
+Commit 0f5528f on 2026-12-02 by Ian
+
+    System 32: F1 Exhaust Note's shared RAM starts half FF, as MAME
+
+    MAME's init_f1en fills the boards' 4 KB of shared RAM with memset(..., 0xff,
+    0x1000 / 2): 2 KB, the rest 0. Ours was all FF; the shared RAM now matches
+    MAME's frame for frame. (Work RAM still drifts from frame 15: MAME runs one
+    board up to the next timer before the other, so the two boards read the
+    shared random number generator in a different order.)
+
+Commit 00d33b3 on 2026-12-02 by Ian
+
+    System 32: comment the opaque pens' colour offset and blending
+
+    As the MAME port of the opaque layers now says (review of
+    mamedev/mame#17071): an opaque pen 0 keeps the background's colour offset
+    and doesn't blend, and the blend uses the highest priority opaque pen 0,
+    even one above the first layer. No change in output.
+
+Commit 7f42320 on 2026-12-02 by Ian
+
+    System 32: the cabinet link board
+
+    The communication board of Rad Rally and F1 Super Lap (837-9409) and of 
+    Multi 32's OutRunners and Stadium Cross (837-8792), ported from MAME's 
+    s32comm simulation: the board's Z80 isn't run, its ring protocol is 
+    simulated, with the shared memory layouts of the three link EPROMs
+    (14084, 15033 and 15612). The board is mapped at 800000-801003 on every 
+    board, as MAME; only the linked games run the link.
+
+    Without -net the board is linked to itself, as MAME's default, and the games
+    wait for the link at boot as they do in MAME: Rad Rally, F1 Super Lap and
+    OutRunners now match MAME's work RAM for 1600 frames without disabling
+    MAME's link board. With -net the frames go to the next cabinet through the
+    same network link as the Model 1 and 2 boards
+    (-port-in, -port-out, -address-out); System32CommFrameSync in the ini locks
+    the cabinets' frames together.
+
+    Tested with two Rad Rally instances on one PC: they link as 1 of 2 and 2 of
+    2 and race each other. F1 Super Lap, OutRunners and Stadium Cross are
+    untested linked.
+
+Commit 317993d on 2026-12-02 by Ian
+
+    System 32: opaque NBG layers (1FF8E bits 8-11)
+
+    Bits 8-11 of video register 1FF8E make NBG0-3 opaque: their pen 0 pixels are
+    drawn above the backdrop and below everything else, as MAME's open questions
+    suggest (MAME doesn't draw them). Without this Dark Edge's skies have black
+    holes, the sky tiles being cut out around the ships.
+
+    Games that set the bits: Dark Edge ($800), Rad Rally ($800 while driving:
+    the rear-view mirror's mountains), Dragon Ball Z ($400/$C00: the title's
+    purple sky, the attract fight's sky), Title Fight ($C00: the stats screen's
+    black background, the title's bottom edge) and Hard Dunk ($F00, a few
+    pixels). Dark Edge, Dragon Ball Z and Title Fight checked against arcade
+    footage. The other games never set them.
+
+Commit 57107ed on 2026-12-02 by Ian
+
+    System 32: Slip Stream
+
+    Capcom's Brazilian set (950515) and its Hispanic clone, on the analog board
+    without protection: Rad Rally's controls (the wheel and pedals on the A/D
+    converter, the gear change a toggle on P1_A bit 0), no lamps. Work RAM
+    matches MAME for 1600 frames of attract.
+
+Commit c080ad2 on 2026-12-02 by Ian
+
+    System 32: the regional and other clone sets
+
+    All MAME's clones of the System 32 and Multi 32 games we support (30 sets):
+    Air Rescue (World, Japan; clones of our US set), Alien3 (US, Japan), Arabian
+    Fight (US, Japan), Burning Rival (Japan), Dark Edge
+    (Japan), F1 Exhaust Note (US, Japan), F1 Super Lap (Japan, World 
+    unprotected), Jurassic Park (Japan Deluxe Rev A and original, Japan 
+    Conversion), Rad Mobile (US), Rad Rally (US, Japan), SegaSonic
+    (prototype), Spider-Man (US, Japan), Super Visual Football (original), Super
+    Visual Soccer (US), The J.League 1994 (Rev A and original), Hard Dunk
+    (Japan), Stadium Cross (World linkable, US) and Title Fight (US, Japan).
+
+    The entries are generated from MAME's segas32.cpp: each clone's files that
+    differ from its parent's replace the parent's at the same offsets; regions
+    laid out differently are given in full (merge="false"): Title Fight
+    US/Japan's program (x4), Super Visual Soccer's and J.League's sound program
+    (0x40000), the SegaSonic prototype's tiles and sprites.
+
+    Code, as MAME:
+    - the US sets of Golden Axe 2, Arabian Fight and Spider-Man have coins
+     1 and 2 on the 8255's port C (bits 3 and 2)
+    - J.League's protection (jleague_protection_w)
+    - Rad Mobile's outputs for its US set too
+
+Commit 66c3c86 on 2026-12-02 by Ian
+
+    System 32: run the CPUs, interrupts and EEPROM as MAME does
+
+    Compared with MAME instruction by instruction (its debugger trace) and by
+    work RAM each frame, the games now run exactly as in MAME:
+
+    - V60 cycles are no longer lost: a timeslice that ends early (when an
+     IRQ line changes, e.g. an interrupt acknowledge) goes on, an overshoot
+     is paid back, and the CPU stops when a timer is due. Before, ~1000
+     cycles a frame were lost, so delay loops ran slow.
+    - The cycles of each slice are exact (counted in 1/62880 of a cycle):
+     a double sum fell a cycle short every 6 frames, moving vblank by an
+     instruction.
+    - The frame starts at the start of vblank, as MAME's screen does at
+     power on, so the interrupts keep MAME's phase to the CPU; the first
+     vblank comes a frame after power on, and its end only after it.
+    - Timers count from the write (not the start of the slice) in whole
+     cycles, as MAME runs the CPU up to a timer.
+    - The 93C46 (System 32 only; Model 2 and 3 keep the old behaviour)
+     follows MAME's eeprom_serial: busy for MAME's times on the V60's
+     clock (CV60::GetRunCycles()), a start bit ignored while busy, the
+     clock ignored after a command until CS goes low, DO floating high
+     except while waiting for a start bit, the dummy 0 bit before the
+     data, and no streaming into the next word.
+    - The 4-player board's 8255 has output latches (mode 0, as MAME's
+     i8255): Arabian Fight and Burning Rival set port C's upper half to
+     output and read 0 there. Its state is now saved for all 4-player
+     boards (it was only saved with the V25).
+
+    Debugging aid: SUPERMODEL_SYSTEM32_RAM_SUMS=<file> writes each frame's V60
+    PC and the byte sums of each KB of work RAM (frame n is MAME's frame_done()
+    n - 1).
+
+    From blank NVRAM, work RAM matches MAME for 1600 frames of attract in Golden
+    Axe 2, SegaSonic, Rad Mobile, Holosseum, Dark Edge, Rad Rally, Spider-Man,
+    Super Visual Football, Dragon Ball Z, Title Fight, Hard Dunk and OutRunners;
+    Arabian Fight, Burning Rival and F1 Super Lap except for an interrupt an
+    instruction away in a frame or two; Jurassic Park and Alien3 except for
+    their analog inputs (the mouse's position). The dual-board games (F1 Exhaust
+    Note, Air Rescue) still differ in RAM, though their attract looks the same.
+
+Commit ea4425a on 2026-12-02 by Ian
+
+    System 32: Dragon Ball Z: V.R. V.S.
+
+    The Japanese Rev A set on the analog board (nothing on its A/D converter,
+    which reads FF as in MAME) with MAME's protection simulation: a write to
+    A00000-A7FFFF copies the word at 200044 to 2080C8, reads return FFFF.
+    Buttons 1-3 on Punch, Kick and Guard.
+
+Commit e608b34 on 2026-12-01 by Ian
+
+    System 32: Super Visual Football: European Sega Cup
+
+    The Rev A set on the regular board without protection; buttons 1-3 on Punch,
+    Kick and Guard. No code changes needed.
+
+Commit 4fa7f9f on 2026-12-01 by Ian
+
+    System 32: the EEPROM is busy after each write, as in MAME
+
+    A 93C46 takes milliseconds to program a word. Our chip reported ready after
+    five polls, so Spider-Man, which writes all 64 words when it first boots,
+    finished booting ~6 frames early and its attract ran that far ahead of MAME.
+    The 93C46 can now be given a clock and MAME's times
+    (write 1.75 ms, erase 1 ms, write/erase all 8 ms); System 32 uses the Z80
+    cycle count. Model 2 and Model 3 don't set a clock and keep the old 
+    behaviour.
+
+Commit 210487d on 2026-12-01 by Ian
+
+    System 32: Spider-Man: The Videogame
+
+    The World set on the 4-player board without protection (MAME's 
+    sega_system32_4p); buttons 1 and 2 on Punch and Kick. Players 3 and 4 have
+    no inputs yet.
+
+Commit ea6cafd on 2026-12-01 by Ian
+
+    System 32: F1 Super Lap
+
+    The analog board with MAME's simulation of the FD1149 protection board
+    (f1lap_fd1149_vblank: at the start of each vblank, 20F7C6 cleared, and 
+    20EE81 cleared when it's FF, needed to start a game); not for the 
+    unprotected set (f1lapt). The controls: the wheel, accelerator and brake, 
+    gear up and down, overtake on VR1. The start lamp (lamp 0; lamp 1 has no 
+    output). 15612, the cabinet link board's ROM, isn't used.
+
+    MAME emulates the link board, and with it the attract mode is the race 
+    behind the player's car; without it (here), the attract mode is the TV 
+    camera view. With MAME's link board made absent (a read tap returning all 
+    ones at 800000-801FFF), MAME 0.289 shows the same attract mode as ours. 
+    Golden Axe 2 and Jurassic Park dumps are unchanged.
+
+Commit 0a198ef on 2026-12-01 by Ian
+
+    System 32: Rad Rally
+
+    Rad Mobile's analog board (MAME's radr ports, init_radr): the wheel, 
+    accelerator and brake on the A/D converter, with these differences:
+
+    - the gear change (P1_A bit 0) is a toggle in MAME; here Shift Up selects
+     high gear and Shift Down low
+    - MAME's radr_sw2_output: the link's winner lamp as the leader lamp (the
+     entry lamp has no output)
+    - epr-14084 (the cabinet link board) isn't used
+
+    The random numbers come in the same order as MAME 0.289's, but our attract 
+    runs about 230 frames ahead: MAME emulates the link board, and the game 
+    waits for other cabinets at power on, which a cabinet without one doesn't. 
+    The attract course rotation starts one course on. Golden Axe 2 and Jurassic 
+    Park dumps are unchanged.
+
+Commit 73e7941 on 2026-12-01 by Ian
+
+    System 32: Alien3: The Gun
+
+    Jurassic Park's analog board (MAME's sega_system32_analog, alien3 ports): 
+    two guns on the A/D converter, with these differences:
+
+    - each gun's trigger on button 1 (its left trigger) and its second button
+     on button 2 (its right trigger)
+    - coin 1 on bit 3 and coin 2 on bit 2; no start buttons (bit 4: service 2)
+    - the guns' Y 01-FF
+    - the default EEPROM (MAME's region "eeprom")
+
+    There's no output for the guns' recoil (MAME's alien3_sw1_output).
+
+    The attract mode matches MAME 0.289 at frames 300-3000. The demo's player 
+    colours (green or yellow) alternate between demo loops, and the two runs are
+    one loop apart: MAME's palette and EEPROM are the same as ours. Golden Axe 2
+    and Jurassic Park dumps are unchanged.
+
+Commit 8cefdec on 2026-11-30 by Ian
+
+    Games.xml: file sizes for the System 32 games
+
+    GameLoader now requires a size on every <file> (master), so without them 
+    none of the System 32 games loaded after the rebase. The sizes are MAME's
+    (segas32.cpp), and agree with the dumps here.
+
+Commit 94606b3 on 2026-11-30 by Ian
+
+    System 32: filter across sprites that join edge to edge
+
+    Each sprite was filtered on its own, its taps clamped to its own edge, so a 
+    character drawn in pieces (Burning Rival's fighters) showed a line at every 
+    join when upscaled: the filter blended within each piece but not across the 
+    join.
+
+    After each sprite list, find the sprites that join exactly: the same zoom, 
+    flips and shadow, one's bottom edge on another's top (or right on left), 
+    overlapping along it. Each record keeps up to 8 of them (two more ivec4s: 40
+    ints a record). A filter tap past a sprite's edge now takes the pixel of the
+    sprite it joins at that place on screen; with none, the sprite's own edge
+    pixel as before, so sprites that don't join are drawn as they were.
+
+Commit 84215cb on 2026-11-30 by Ian
+
+    System 32: remove SpriteFilter, UpscaleMode covers it
+
+    The sprites were already drawn sharp when UpscaleMode is 0 (nearest), as the
+    tilemap layers; SpriteFilter was a second switch for the sprites alone. 
+    Remove it and its -sprite-filter / -no-sprite-filter options, and the README 
+    entry added in ec29722.
+
+Commit e7f58f2 on 2026-11-30 by Ian
+
+    Docs: -sprite-filter / -no-sprite-filter (System 32)
+
+    Each sprite is filtered on its own, so at some window sizes a thin line can 
+    show where two sprites meet (Burning Rival's fighters). Document the option 
+    that turns the filter off.
+
+Commit b2accf8 on 2026-11-30 by Ian
+
+    System 32: Air Rescue (US)
+
+    Air Rescue runs on two boards like F1 Exhaust Note (MAME's 
+    sega_system32_dual_direct_upd7725), with these differences:
+
+    - the shared RAM starts at 0 (MAME's init_arescue)
+    - the main board's 837-8341 DSP board at A00000: MAME's simulation of it
+     (arescue_dsp_r/w: four words; a read of the third runs command 3 or 6)
+    - each board a flight stick, X (reversed), Y and Z, and two buttons; no
+     start buttons. Player 1: the analog joystick, its triggers, coin 1, and
+     Z as a lever on Throttle Up/Down (or the throttle axis). Player 2: the
+     second analog joystick, coin 2, Z centred
+    - the start lamp (MAME's arescue_sw1_output; there's no output for the
+     back lamp)
+
+    The user's arescue.zip holds the US set (arescueu); all CRCs match MAME. The
+    attract mode matches MAME 0.289 at frames 300-2700 on both screens.
+
+Commit b713e2d on 2026-11-30 by Ian
+
+    System 32: F1 Exhaust Note (two boards)
+
+    F1 Exhaust Note runs on two System 32 boards joined by a sub-board of shared
+    RAM (MAME's sega_system32_dual_direct). The main board now owns a second
+    CSystem32 for the sub board and runs it a slice at a time beside itself:
+
+    - 810000-810FFF: 4 KB of RAM shared by both boards (filled with FF, as
+     MAME's init_f1en); 818000: which board (0 main, 1 sub)
+    - one random number generator for both, as MAME's machine().rand()
+    - the sub board's screen to the right of the main board's (the renderer's
+     two-screen layout), its sound added to the main board's, as MAME's
+     speakers
+    - the sub board shares the main board's sprite ROM, so the renderer
+     uploads it once
+    - save states and NVRAM: the sub board's blocks are named "Sub ..."
+     (C93C46 and CSystem32Video take a block name or prefix)
+    - the Z80 interrupt callback finds its board among two
+
+    Player 1 (main board): wheel, pedals, gear up/down, coin 1, start 1, the 
+    start lamp. Player 2 (sub board): coin 2 and start 2; no wheel or pedals 
+    yet.
+
+    The attract mode matches MAME 0.289 at frames 300-2700 on both screens, 
+    including the text spanning them. Golden Axe 2 and Jurassic Park dumps are
+    unchanged.
+
+Commit f1c625b on 2026-11-30 by Ian
+
+    System 32: Stadium Cross
+
+    Stadium Cross (scross) on the Multi 32: its MultiPCM bank register sets both
+    banks from bits 0-2 (MAME's scross_bank_w). The handlebar
+    (reversed) and throttle on the A/D converter, attack on VR1, wheelie on VR2
+    (active high), brake on the brake pedal; player 2 has no inputs yet. The
+    link board ROM (epr-15033) isn't needed.
+
+    Attract mode runs through on both screens; not compared with MAME, which
+    won't run the set without the link board ROM.
+
+Commit 365cdaa on 2026-11-30 by Ian
+
+    System 32: Hard Dunk
+
+    Hard Dunk (harddunk) on the Multi 32's 6-player board: the 8255 at C00060
+    (MAME's multi32_6player_map). Players 1 and 2 have a joystick and buttons
+    1-4 (Punch, Kick, Guard, Escape); start 2 is on the first I/O chip only.
+    Players 3-6 have no inputs yet.
+
+    Attract mode matches MAME 0.289 on both screens at frames 300-2400.
+
+Commit 228172f on 2026-11-30 by Ian
+
+    System 32: Dark Edge
+
+    Dark Edge (darkedge) on the 4-player board without the V25: MAME's FD1149
+    protection simulation (darkedge_fd1149_vblank, writing work RAM at the start
+    of each vblank; the protection's reads at A00000 already give FFFF). Buttons
+    1 and 2 are on the I/O chip, 3 and 4 on the 8255
+    (Punch, Kick, Guard, Escape); button 5 has no input yet.
+
+    Attract mode follows MAME 0.289 at frames 300-2400, up to about 40 frames
+    ahead of it.
+
+Commit 617a7b6 on 2026-11-30 by Ian
+
+    System 32: Burning Rival
+
+    Burning Rival (brival) on the 4-player board without the V25 (MAME's 
+    sega_system32_4p): the 8255 at C00060, with button 4 on its port B, and 
+    MAME's protection simulation (brival_protection_r: the protection board 
+    writes into work RAM; three words at 20BA00 read as 0). Buttons 1-4 are 
+    Punch, Kick, Guard and Escape; 5 and 6 have no inputs yet.
+
+    Attract mode matches MAME 0.289 at frames 300-2400.
+
+Commit 9b52eb5 on 2026-11-30 by Ian
+
+    System 32: Title Fight
+
+    Title Fight (titlef) on the Multi 32: each boxer has two joysticks, one per
+    glove (MAME's titlef ports); player 1's are the twin joysticks, player 2 has
+    no inputs yet. Start 2 is on the first I/O chip only.
+
+    Attract mode matches MAME 0.289 on both screens at frames 300-1200, except
+    the fight's background: 0.289 hides the crowd layer, while MAME since its
+    per-line clipping fix for titlef (September 2026, which this port already
+    has) shows it, as we do.
+
+Commit 2f8c3e8 on 2026-11-30 by Ian
+
+    System 32: MAME's random number generator
+
+    The random number generator at D80000 now uses MAME's machine().rand() 
+    formula and seed, so the games make the same random choices as in MAME: 
+    SegaSonic's voice after the player select, Title Fight's attract fights. 
+    GA2/JP dumps unchanged.
+
+Commit cac7f71 on 2026-11-30 by Ian
+
+    System 32: Arabian Fight
+
+    Arabian Fight (arabfgt) runs on the 4-player board with the V25 protection
+    CPU, as Golden Axe 2, with its own opcode decryption table
+    (MAME's arf_opcode_table, sega_system32_arf). Players 3 and 4 have no inputs
+    yet.
+
+    Attract mode follows MAME 0.289 at frames 300-2400, running up to about 40
+    frames ahead of it by the end.
+
+Commit 574763e on 2026-11-30 by Ian
+
+    System 32: Holosseum
+
+    Holosseum (holo): a plain System 32 with no tile ROMs, joystick and two 
+    buttons. Its picture is seen through a mirror, so MAME shows it upside down
+    (ORIENTATION_FLIP_Y); VideoFrame gets a flipY that the final passes apply in
+    the full-screen vertex shader.
+
+    Attract mode matches MAME 0.289 at frames 300-2400. GA2/JP dumps unchanged.
+
+Commit 2d56e49 on 2026-11-30 by Ian
+
+    System 32: Rad Mobile
+
+    Rad Mobile (radm) on the analog board: the wheel, accelerator and brake on
+    the A/D converter, the lights and wiper buttons on VR1 and VR2, and the
+    start, lights and wiper lamps (MAME's radm_sw1/sw2_output).
+
+    Graphics ROM regions smaller than their buffers now repeat, as MAME masks
+    the addresses with the region's size: Rad Mobile's 8 MB of sprites read past
+    the end otherwise (drawn as white lines).
+
+    A game can give a default EEPROM image (region eeprom, MAME's big-endian
+    words), used when there is no NVRAM file and on clearing NVRAM. C93C46 gets
+    SetContents for it.
+
+    Attract mode matches MAME 0.289 at frames 300-2400. GA2/JP dumps unchanged.
+
+Commit 8abb1b6 on 2026-11-30 by Ian
+
+    System 32: SegaSonic's trackballs follow the analog axes' movement
+
+    The trackballs turned at a speed set by the analog axes' deflection. A mouse
+    mapped to them (Supermodel's default ini maps the analog joystick to the
+    mouse too) is an absolute position, so they kept turning with no input: the
+    player select drifted between characters.
+
+    Turn them by how much the axes moved since the last frame instead, as MAME's
+    uPD4701 follows its ports: a mouse works as a trackball. The digital
+    directions still turn them at MAME's key delta per frame.
+
+    With coin and start at the same frames, the player select, the coin sound
+    and the music now match MAME 0.289 (RMS within 5%). The voice after the
+    player select is picked with the random number generator, so it differs from
+    MAME's, as expected.
+
+Commit f5dba83 on 2026-11-29 by Ian
+
+    System 32: SegaSonic the Hedgehog
+
+    The trackball board: three uPD4701A counters at C00040-C00057 in place of
+    the A/D converter. Supermodel has no trackball input, so the joysticks turn
+    them (the analog sticks at a speed set by how far they are pushed). Jump is
+    on Punch or the analog trigger.
+
+    SegaSonic rev. C's level loading protection, from MAME
+    (sonic_level_load_protection).
+
+    Attract mode matches MAME 0.289 at frames 300-2400. Player 3 has no inputs
+    yet.
+
+Commit 3832fee on 2026-11-29 by Ian
+
+    System 32: no seams between sprites at non-integer scales
+
+    At a scale like 1013/320 a sprite's edge can fall exactly on a pixel centre.
+    The filtered path then sampled outside the sprite, got half coverage and
+    discarded the pixel, leaving a one-pixel vertical line. Clamp the filter
+    taps (and the nearest sample) to the sprite's own source area.
+
+Commit 987b1c3 on 2026-11-28 by Ian
+
+    make gui a bit wider
+
+Commit 1d4b9fc on 2026-11-28 by Ian
+
+    System 32: System Multi 32, and OutRunners
+
+    The Multi 32 is a stepping of the System 32 platform (Games.xml
+    <stepping>Multi 32</stepping>), from MAME's sega_multi32_analog_state:
+
+    - A V70 at 20 MHz; the Z80 and the YM3438 at 8 MHz; timer 0 at 16 MHz;
+     128 KB of work RAM.
+    - Two screens: a second palette, mixer, 315-5296 I/O chip and display
+     enable. Sprites go to one screen's frame buffers or the other's (bit 11
+     of their fourth word); the sprite bank bits and the external tile bank
+     (two bits per layer) as MAME's Multi 32. The EEPROM is on the second
+     I/O chip; the A/D converter's channels 2 and 3 are banked.
+    - Sound: one YM3438 and a MultiPCM (10 MHz) with its 512 KB sample banks,
+     MAME's gains (0.15, 0.35), each chip's left output to the right
+     speaker and its right output to the left one.
+    - The renderer draws the two screens side by side at 8:3, as large as the
+     window allows (the whole window when stretched), each with its own
+     sprite frame buffers.
+
+    OutRunners (World, US, Japan) matches MAME on both screens from boot to car
+    select after a coin and start, and the per-second sound peaks of each 
+    speaker match. Player 1 drives (DJ/music, << and >> on VR1-3); player 2 has
+    no controls yet. System 32 games are unchanged (Golden Axe 2 and Jurassic
+    Park frame dumps identical).
+
+Commit 0e80964 on 2026-11-28 by Ian
+
+    V60: V70 mode
+
+    The V70 (MAME's v70_device) runs the same instructions with a 32-bit bus.
+    The bus model here stays 16-bit, which is enough for the System Multi 32
+    (its registers are on the same byte lanes either way); only the processor ID
+    differs (PIR 0x7000).
+
+Commit 895a876 on 2026-11-27 by Ian
+
+    Create the 3D renderer only for Model 3 and Pro-1000
+
+    Model 1, Model 2 and System 32 never use it, but it was created and 
+    initialised for every game: its shaders compiled and its frame buffers 
+    allocated at the full output resolution. CreateRender3D() returns none for
+    those systems, and the Init() calls skip it.
+
+Commit 0092896 on 2026-11-27 by Ian
+
+    System 32: its own renderer, CSystem32Render
+
+    The System 32 drawing moves out of CModel1Render into CSystem32Render
+    (Src/Graphics/System32Render.*). Model 1 and Model 2 share a renderer 
+    because their hardware is alike; System 32 is a different board. 
+    CModel1Render is back to master's version. The output is unchanged
+    (GPU and software frame dumps of Golden Axe 2 and Jurassic Park are 
+    identical before and after).
+
+    The sprite layer is no longer filtered when UpscaleMode is nearest, as the
+    tilemap layers.
+
+Commit f34c29c on 2026-11-27 by Ian
+
+    System 32: sound output
+
+    The two YM3438s and the RF5C68 are generated as MAME's sound streams: each
+    chip's samples at its own rate, brought up to date before the Z80 writes to
+    it (and before a YM3438 timer that can key on in CSM mode), then resampled
+    to 44.1 kHz and mixed at the end of each frame with MAME's gains (YM3438
+    0.30 each, RF5C68 0.40). Per-second peaks after a coin match MAME 0.289
+    (Golden Axe 2 within 1%).
+
+    Each frame's audio is 44.1 kHz / RefreshRate samples long, as the other 
+    sound boards, so a 57.524 Hz refresh doesn't run the output dry.
+
+Commit 0844b35 on 2026-11-18 by Ian
+
+    System 32: Jurassic Park, and Golden Axe 2 with the V25 protection CPU
+
+    The Sega System 32 board: V60 main CPU, Z80 sound CPU with two YM3438s and
+    the RF5C68, the 315-5296 I/O chip, the EEPROM and the MSM6253 A/D converter
+    (Jurassic Park's guns).
+
+    Video: the tilemap generator is drawn at its own resolution and upscaled on
+    the GPU, following UpscaleMode. Sprites are drawn again on the GPU at the
+    output resolution, from the commands the sprite engine records, with 
+    optional filtering of zoomed sprites (SpriteFilter, -sprite-filter /
+    -no-sprite-filter). The mixer runs in a shader. System32SoftwareRender mixes
+    everything in software instead, as the reference.
+
+    Golden Axe: The Revenge of Death Adder (ga2, ga2u, ga2j): the NEC V25 
+    protection CPU, ported from MAME's core with its instruction files 
+    unchanged, its encrypted ROM, the MB8421 dual-port RAM it shares with the
+    V60, and the 4-player board's 8255. Players 3 and 4 have no inputs yet. Not
+    yet built or tested.
+
+Commit 792e338 on 2026-12-01 by Ian
+
+    Tests: wait for the audio thread to wake the sound board
+
+    The pause/resume loop may never leave the board resumed when a wake arrives,
+    as on macOS CI, so the burst check failed by chance.
+
+Commit 7062eca on 2026-11-30 by Ian
+
+    Inputs: allow calibrating a pedal on its own axis
+
+    A separate pedal rests at one end of its axis, so calibration steps 2 and 3 
+    both record the released position. The negative range was then zero (or a 
+    few counts of jitter, giving a huge dead zone) and calibration always failed 
+    with "There was a problem calibrating the axis".
+
+    When the off position is at the negative end, calibrate a one-ended axis: 
+    min and off are the released position and the dead zone covers only the 
+    jitter seen while released.
+
+Commit 3a5012e on 2026-11-28 by Bart Trzynadlowski
+
+    Unit tests (#399)
+
+    * Tests: remove Test_BitRegister, Test_Config exits 1 on failure
+
+    Test_BitRegister.cpp tests the BitRegister class, which was deleted in 
+    04f1ed7, so it no longer builds.
+
+    Test_Config printed which tests failed but always exited 0. Now it exits 1
+    if a test fails, so a script or CI job can tell.
+
+    * Makefiles: add a tests target that builds and runs the unit tests
+
+    "make tests" builds Test_Thread and Test_Config in the binary directory and 
+    runs them. It stops at the first test that fails, with a non-zero exit code.
+
+    The tests link the emulator's object files, which are compiled with the same 
+    flags, and nothing more. They don't need SDL, so each platform Makefile
+    gives the libraries that the tests do need in PLATFORM_TEST_LDFLAGS. On
+    Windows,
+    -static makes each test a single .exe that runs without MinGW's DLLs.
+
+    * CI: run the unit tests after each build
+
+    The new step runs "make tests" on Windows, Linux, and macOS with the build's 
+    OPT, so the tests link the object files that the build just made. A failing 
+    test fails the job before the package is made.
+
+    * Tests: move the unit tests to Src/Tests
+
+    Test_Thread.cpp and Test_Config.cpp move from Src/OSD and Src/Util, so the 
+    tests are in one place, apart from the emulator's sources. Src/Tests isn't
+    in SRC_FILES, so Rules.inc adds it to VPATH for the %.cpp rule.
+
+    * Add agent instructions: create unit tests only when asked
+
+    AGENTS.md tells AI coding agents to create unit tests sparingly, and only
+    when a human coder explicitly asks for one, and how to build and run the
+    tests. CLAUDE.md imports it for Claude Code.
+
+    * Tests: check that Games.xml loads without errors
+
+    Test_GamesXML loads Config/Games.xml with the emulator's GameLoader and
+    fails if GameLoader reports any error. That includes a clone that uses a
+    parent's file name for a file with other contents, as vrext did: a merged
+    ROM set keeps a family in one zip file, so the names must be unique in it.
+    Small definitions check that GameLoader still detects that case, also
+    between two clones, and still allows a shared identical file and unrelated
+    games with the same names.
+
+    The test links GameLoader and its unzip code, so the test link flags gain
+    -lz.
+    "make tests" now prints each "Running unit test" message with echo, because 
+    make prints $(info) for the whole recipe before it runs any of it.
+
+    * CI: build and test pull requests into master, keep artifacts for 7 days
+
+    Build and Release now also runs for pull requests into master, so each pull 
+    request builds and runs the unit tests on Windows, Linux, and macOS. The 
+    release job still runs only on master.
+
+    The packages stay attached to the workflow run as artifacts, so that a pull 
+    request's build can be tried before it's merged. They're kept for 7 days 
+    rather than 90: a release keeps its own copies.
+Commit 7941f42 on 2026-11-28 by Bart Trzynadlowski
+
+    DAT file generator (#398)
+
+    * Ignore .claude
+
+    * Games.xml: remove mgtrkbad, the bad dump of Magical Truck Adventure
+
+    EPROMs 18 and 20 of this set were corrupted, and a patch kept attract mode 
+    rendering. magtruck, the redump from September 2022, replaces it. The two
+    sets also use the same names for different files, so they cannot be in one
+    merged ROM set.
+
+    * Games.xml: prefix vrextsat's and vrextps2's files with the set name
+
+    The Virtua Racing Extended builds give their files the names of vr's files, 
+    but the contents are different. File names must be unique in a parent/clone 
+    family, because a merged ROM set keeps the parent and its clones in one zip 
+    file. Supermodel finds files by CRC, thus zip files with the names from the 
+    build continue to load.
+
+    * Games.xml: add the size of each ROM file
+
+    ROM auditing tools need the size of each file in a DAT file. The sizes come 
+    from MAME 0.289's -listxml output, found by CRC32. Files that MAME does not 
+    have:
+
+    - vrextsat, vrextps2: the sizes of vr's files with the same names, because
+     the builds keep vr's layout.
+    - vs298 epr-20917.17: 0x100000. MAME 0.289 has the old bad dump; the redump
+     (MAME commit c35bfdf) has the same size.
+    - pro1000: the sizes from the pro1000.zip set.
+
+    The sizes agree with all 722 matching files in a local ROM collection.
+
+    * GameLoader: check file sizes and file names for DAT files
+
+    ROM auditing tools need each file's size, and a merged ROM set needs file 
+    names that are unique in a parent/clone family. Now the loader checks both, 
+    thus a new Games.xml entry that breaks a DAT file shows errors at startup:
+
+    - The size attribute of <file> is required.
+    - A file in a zip file must have the size that Games.xml gives.
+    - Two different files in a parent/clone family must not have the same name.
+
+    * GameLoader: name the zip file, not the ROM file, in errors
+
+    LoadZipArchive() set ZippedFile::zipfilename to the name of the file in the 
+    zip archive, thus errors gave the ROM file name two times, for example
+    "File 'epr-14870a.7' in 'epr-14870a.7' is not sized in 2-byte chunks."
+
+    * GameLoader: give the ROM sets as lists of files
+
+    A DAT file writer needs each ROM set's files, but the regions of the game 
+    definitions are private. GetROMSetFiles() gives the ROM sets in the order of 
+    the XML file. Each has its files with name, size, and CRC32, one time each.
+    A clone's list includes the files that it uses from its parent, as the
+    loader merges them. HasXMLErrors() tells if the XML file has errors, because
+    the constructor did not keep the result.
+
+    * Add -output-dat to write a DAT file for ROM auditing tools
+
+    -output-dat=<file> writes all ROM sets as a Logiqx XML DAT file and quits. 
+    ROM auditing tools such as ClrMamePro and RomVault use it to check ROM sets 
+    and to rebuild them as merged, split, or non-merged sets. A clone has
+    cloneof and romof attributes, and each file that it shares with its parent
+    has a merge attribute with the parent's file name. If Games.xml has errors,
+    no file is written and the exit code is 1.
+
+    * Games.xml: remove vrextsat and vrextps2
+
+    The Virtua Racing Extended ROM sets are too esoteric to be included in the 
+    mainstream game list. Also, I was not able to obtain the PS2 ISO needed to 
+    build the PS2 version of vrext.
+Commit 85dd58e on 2026-11-27 by dukeeeey
+
+    Merge pull request #397 from toxieainc/vrext
+
+    Update/split vrext to 0.5, which now includes 2 patches: Saturn and PS2
+Commit 134566d on 2026-11-27 by toxieainc
+
+    update/split vrext to 0.5, which now includes 2 patches: Saturn and PS2
+
+    (plus fixes and selectable dry(original)<->rain weather)
+
+Commit 739ef99 on 2026-11-25 by Ian
+
+    Add an option for axis inversion for controls
+
+Commit cd9c9d3 on 2026-11-23 by Ian
+
+    Model3: polys with transparency don't get AA edges. Matches real h/w and
+    fixes some minor graphical bugs.
+
+Commit a91a4c3 on 2026-11-23 by Ian
+
+    Model 3: Star Wars Trilogy boots without force feedback
+
+    The joystick board stays attached when ForceFeedback is off, only the forces
+    aren't sent to the controller (as the ski board in 14a48e5). The game waits
+    at boot (WAIT SETUP THIS FEEDBACK LEVER.) until the board answers, and a
+    disabled board reads FF.
+
+Commit 550bd30 on 2026-11-22 by Ian
+
+    Model 3: fix the sound in lost world
+
+Commit 7a3ccb6 on 2026-11-21 by Ian
+
+    Games.xml: Virtua Racing Extended (vrext)
+
+    The entry from issue #388: Virtua Racing with the Saturn port's seven 
+    courses (github.com/ppeltriaux/virtua-racing-extended, v0.3), built locally 
+    from the vr set and the European Saturn disc. A child of vr: its program, 
+    data, polygon and coprocessor data ROMs replace vr's (same layout, the 
+    default build's CRCs); sound, samples, the TGP program and the tables come 
+    from vr. With the communication board, as vr.
+
+Commit 8247e86 on 2026-11-21 by Ian
+
+    New3D: fix the macOS build (an int narrowed to GLenum in an initializer
+    list)
+
+    GL_COLOR_ATTACHMENT1 and GL_NONE are int macros, and the ternary choosing 
+    between them isn't a constant expression, so it can't be narrowed to GLenum 
+    inside braces: clang rejects it (MSVC lets it through). The second draw 
+    buffer is now assigned after the array is initialised.
+
+Commit eb6acdd on 2026-11-21 by Ian
+
+    New3d: support edge on translucency. 1 bit alpha tested polys now can get
+    smooth edges same as on real h/w. Used in scud a bit.
+
+Commit 58f0cb0 on 2026-11-21 by Ian
+
+    New3D: edge anti-aliasing, as the Real3D
+
+    The Real3D's filter that blends the translucency checkerboard also smooths 
+    polygon edges, from where each edge crosses a pixel. Each opaque pixel of a 
+    quad now writes its polygon's nearest edge within a pixel, as an offset 
+    along x (steep edges) or y (shallow ones), into the second colour buffer
+    (now RGBA8). The geometry shader's corner positions relative to the pixel 
+    give it: fs_in.v[], now also set for the quad path's triangles. The resolve 
+    pass then blends a pixel the edge crosses (under half a pixel away, distance 
+    d) with the neighbour across it by 0.5 - d, and a pixel a neighbour's edge 
+    reaches into (d from half to one pixel) with that neighbour by d - 0.5, 
+    weighted by alpha so an edge against nothing fades into the 2D layer.
+
+    Translucency gets none, as on the Real3D: translucent pixels write no edge, 
+    a pixel the transparency rules changed is left as it is and an edge never 
+    blends with a translucent neighbour (else the surface behind a translucent 
+    polygon showed its edges through it). The triangle path (QuadRendering off, 
+    for slower GPUs) writes no edges.
+
+    Sega Rally 2, the same frame frozen with and without it: only the pixels 
+    along opaque polygon edges differ, the frame's brightness doesn't.
+
+Commit 247c403 on 2026-11-21 by Ian
+
+    New3D: transparency as the Real3D, a checkerboard filtered after drawing
+
+    The Real3D writes a translucent polygon on half of a checkerboard (layer 0 
+    where x+y is even, layer 1 where it is odd), leaving what is behind in the 
+    other half, and its filter blends them. Every polygon is now drawn in one 
+    pass, in the game's order; translucent pixels go on their layer's half with 
+    their alpha and set a flag in a second (R8) colour buffer, so they aren't 
+    mistaken for the fog behind everything. A full-screen pass then looks at
+    each pixel and its four neighbours, all on the other half:
+     - translucent, next to another translucent pixel (layers 0 and 1): the two
+       mixed, opaque
+     - translucent otherwise: over the average of its neighbours
+     - not translucent, 2 or more translucent neighbours (a square the polygon
+       skipped, even at its edge): their average over it
+     - otherwise as drawn (only 1: beside the polygon, so nothing bleeds out)
+
+    The two transparent passes, the depth copy, trans layer 2's frame buffer, 
+    the old composite and its shaders, Mesh::Render() and the Layer enum, and 
+    the shaders' discardAlpha/colourLayer go.
+
+    Sega Rally 2 (dust, snow spray, headlight glow, a race) and Ocean Hunter
+    (intro, HUD) look as before or better; Ocean Hunter's 1 pixel holes at the 
+    edges of translucent polygons, from an earlier version of the filter that 
+    used one fixed neighbour, are gone.
+
+Commit 34ede1c on 2026-11-21 by dukeeeey
+
+    Merge pull request #386 from toxieainc/nx_backports
+
+    Mip level maths with shifts & fewer depth copies for the transparent layers
+Commit d430b94 on 2026-11-21 by dukeeeey
+
+    Merge pull request #387 from toxieainc/m12_linearblend
+
+    Model 1/2: blend translucency in linear light/color space
+Commit d91db8e on 2026-11-21 by Ian
+
+    Cosmetic
+
+Commit 3d1b45b on 2026-11-20 by toxieainc
+
+    Model 1/2: blend translucency in linear light/color space
+    - In blend mode (Transparency = 2), checkerboard and moire polygons now
+    blend in linear light through an sRGB frame texture, as the dots would mix
+    on an arcade CRT
+    - The sRGB format is used only in blend mode; SetTransparency() recreates
+    the frame target when the mode switches to or from blend
+    - The shaders get transparency value 3 only when the renderer's own
+    framebuffer exists. Otherwise blending works as before
+
+Commit 213b095 on 2026-11-20 by toxieainc
+
+    New3D: mip level maths with shifts & fewer depth copies for the transparent
+    layers:
+
+    1. GetTextureSize and GetTexturePosition use >> level instead of dividing by
+    1 << level. Same result, but faster
+
+    2. transparent passes and their depth copy are skipped when a pass has
+    nothing transparent (HasTransparentMeshes()); trans layer 2 gets its own
+    framebuffer that shares the copied depth, so RestoreDepth() and its copy are
+    gone; Also fixes the depth-copy framebuffer's completeness check, which used
+    to check framebuffer 0
+
 Commit 080672b on 2026-11-20 by njz3
 
     Merge upstream 596f154: Model 1/2 lamps, Model 3 IRQ enable, MIDI USART, ski
@@ -91,6 +1162,44 @@ Commit 7df3be2 on 2026-11-20 by njz3
     Games.xml's comment, README, GameNotes, FFBRework.md 2.28.
 
     Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+Commit 0cba1d2 on 2026-11-19 by Ian
+
+    Model 3: the net board connects again if the next machine dropped it
+
+    As Model 1's and Model 2's communication boards: the network server listens 
+    before the emulated machine's link exists, so a machine starting up as the 
+    other one links can refuse its join as an unknown message. The simulated net 
+    board then waited forever, the emulated one sent into a closed connection; 
+    both now connect again.
+
+    Scud Race in two copies started together and 3 or 6 s apart still forms its 
+    ring.
+
+Commit 98b9f52 on 2026-11-19 by Ian
+
+    Model 1: the communication board (linked Virtua Racing, Virtua Formula, Wing
+    War)
+
+    MAME's m1comm with M1COMM_SIMULATION, as Model 2's board: the cabinets make
+    a ring through CNetBoardLink (the Network, PortIn, PortOut and AddressOut 
+    options; Model1CommFrameSync locks their frames), or the board is linked to 
+    itself without the network. The game sets the role (master, slave, relay) in
+    the test menu's LINK ID. It replaces the RAM that stood in for the board's
+    memory at B00000; older save states load it from there.
+
+    Virtua Racing set to master and slave in two copies links (id 1 and 2 of 2) 
+    and both start the same race, 2nd and 1st on the grid. Unlinked (NO LINK) 
+    the games don't enable the board.
+
+Commit 4edcf3d on 2026-11-19 by Ian
+
+    Model 2: the communication board connects again if the next machine dropped
+    it
+
+    The network server listens before the emulated machine's link exists, so a 
+    machine started at the same moment can have its join refused as an unknown 
+    message. The board then waited for the link forever; it now connects again.
 
 Commit 596f154 on 2026-11-19 by Ian
 

@@ -29,7 +29,7 @@
     "RawOutputIdx": 3,
     "Board": 1,
     "MappedRawOutputBit": [
-      4
+      3
     ],
     "MappedGroup": null,
     "SequenceDelay_ms": 2000,

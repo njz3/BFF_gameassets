@@ -42,3 +42,12 @@ REVO_DIR = C:\Racecab\Games\Sega Rally 3 Revo - PC
 ; 20261127-8) ; PICK_TIMEOUT = 0 : il attend Start sans limite de temps.
 [Game.nascar]
 PICK_TIMEOUT = 0
+
+; Sorties reseau (lampes, carte de pilotage) vers BackForceFeeder, port 8000 : les profils WinL- de BFF les
+; lisent en sorties MAME par le reseau (type 3). Choix du proprietaire, 02/12/2026.
+[Outputs]
+OUTPUTS_NETWORK = true
+
+[Input]
+# The keyboard read whatever window is in front (Escape quits a game launched while AttractPlus is in front).
+KEYBOARD_BACKGROUND = true

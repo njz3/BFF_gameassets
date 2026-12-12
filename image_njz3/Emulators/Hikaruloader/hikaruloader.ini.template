@@ -322,6 +322,8 @@ PORT = 8000
 ANNOUNCE_PORT = 8001
 
 [Input]
+; The keyboard read while another window is in front (Escape quits a game launched while AttractPlus is in front).
+BACKGROUND_KEYBOARD = true
 
 # The Controls page numbers a joystick's buttons from 1, as Windows and
 # vJoy do (true), or from 0, as SDL and controls.ini do (false): the file

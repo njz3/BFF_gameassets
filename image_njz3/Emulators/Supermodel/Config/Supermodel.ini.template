@@ -48,7 +48,13 @@ HideCursor = true
 Throttle = false
 ShowFrameRate = true
 InputSystem = "dinput"
+BackgroundKeyboard = true
 ForceFeedback = true
+; Drive board strength DIP switches, 1 (all OFF, as from the factory) to 8. Supermodel's default went from 5
+; to 1 on 14/11/2026 (4a15e20); Model 1 and 2 drive boards add them to every force they work out: 5 as before.
+ForceFeedbackStrength = 5
+; Strength of all the force feedback effects, in percent of what the game asks (0 to 300).
+ForceFeedbackGain = 100
 Outputs = "net"
 ROMDirectory = ../MameRoms/
 
@@ -68,6 +74,9 @@ CRTcolors = 0
 UpscaleMode = {{SUPERMODEL_UPSCALE}}
 SoundVolume=100
 MusicVolume=100
+; The cabinets have two speakers (front left and right): Supermodel folds the games' four channels to stereo itself,
+; with its level compensation, instead of leaving it to Windows.
+NbSoundChannels = 2
 
 ; Refresh rate (milliHertz accuracy). Actual Model 3 refresh rate is 57.524 Hz
 ; but this can cause judder so we use 60 Hz by default.
