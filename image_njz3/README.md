@@ -1,4 +1,4 @@
-Distribution Sega Racer 2022-2024 - njz3
+Distribution Sega Racer 2022-2026 - njz3
 
 FOR ENGLISH TRANSLATION, PLEASE USE https://www.deepl.com/ or https://translate.google.com/
 
@@ -10,36 +10,42 @@ Elle propose un frontend **AttractMode Plus**, avec la plupart des jeux et
 émulateurs pré-configurés pour être jouables immédiatement en mode retour de
 force. Tout ce qui concerne les listes de jeux se passe dans
 `C:\Racecab\AttractPlus`.
-Les dernières versions des émulateurs sont utilisés, en particulier :
+Les dernières versions des émulateurs sont utilisées, en particulier :
 - MAME pour les jeux anciens, ou ceux des générations 90/2000 de Namco ou Taito par exemple.
-- Keisho pour Sega Model 2, MAME proposant les mêmes jeux en seconde liste
-- Supermodel pour Sega Model 3
+- Keisho pour Sega Model 2, et Supermodel pour Sega Model 3 ; chacun propose aussi des jeux de l'autre, en second choix
 - Flycast pour Naomi 1/2 et Atomiswave
-- hikaruloader pour les jeux Gaelco ou Hikaru
-- Dolphin pour les jeux Triforce
-- windowsloader pour les jeux d'arcade Windows, linuxloader pour les jeux Lindbergh, Namco et Gaelco sous Linux
+- hikaruloader pour les jeux Hikaru et Gaelco, et les jeux Naomi en second choix
+- Dolphin, dans sa version Triforce, pour les jeux Triforce
+- linuxloader pour les jeux d'arcade PC sous Linux (Lindbergh, Namco ES1/N2, Gaelco PC)
+- windowsloader pour les jeux d'arcade PC sous Windows (Europa R, Type X, ES3, Ringwide, Ringedge, NU, ALLS, Konami PC, Raw Thrills, Global VR…)
+
+linuxloader et windowsloader, appelés « les deux chargeurs » dans ce document,
+remplacent TeknoParrot dans tous les menus. `Emulators\Teknoparrot-latest` reste
+sur le disque, hors des menus, pour comparer.
 
 Le retour de force est soit natif à la plateforme ou à l'émulateur (Keisho,
-supermodel), soit généré par le FFB plugin de Boomslangnz. Il a été réglé dans
-le BackForceFeeder afin de restituer au plus juste les effets originaux quand
-c'est possible.
-Le mapping des boutons et des axes par défaut est actuellement celui de ma 
+Supermodel, Flycast, hikaruloader, les deux chargeurs), soit généré par le
+plugin FFB (MAME seulement). Il a été réglé dans le BackForceFeeder afin de
+restituer au plus juste les effets originaux quand c'est possible.
+Le mapping des boutons et des axes par défaut est actuellement celui de ma
 borne Le Mans à savoir 1 volant, 2 pédales, 1 Start, 2 view buttons, 1 shifter
 Up/Down.
 Je laisse à chacun le soin de refaire le mapping selon sa borne via mon soft
-BackforceFeeder en suivant le nommage déjà pré-établi pour les boutons de 
-chaque jeu. Il y a des exemples de ControlSets disponibles dans le dossier 
+BackforceFeeder en suivant le nommage déjà pré-établi pour les boutons de
+chaque jeu. Il y a des exemples de ControlSets disponibles dans le dossier
 ```Documents\BackForceFeeder\ControlSets-XXX```
 
-La distribution fonctionne en mode FullHD (1920x1080) sur l'ensemble des jeux. 
-Elle peut aussi fonctionner en 31 kHz en 640x480p, en 24 kHz à l'aide du videoamp en 1024x768i ou 1024x384p, ou
-en 15 kHz avec le videoamp en mode 1280x240p ou 1280x480i (image étirée).
+La distribution fonctionne en mode FullHD (1920x1080) sur l'ensemble des jeux.
+Elle peut aussi fonctionner en 31 kHz en 640x480p, en 24 kHz à l'aide du
+videoamp en 1024x768i ou 1024x384p, ou en 15 kHz avec le videoamp en mode
+1280x240p ou 1280x480i (image étirée). Les jeux qui ne connaissent que le 16/9e
+gardent alors des bandes noires.
 
 
 # Configuration Hardware
 
 > **IMPORTANT**
-> Au premier démarrage, laisser le temps à Windows de démarrer puis installer
+> Au premier démarrage, laissez le temps à Windows de démarrer, puis installez
 > vos drivers.
 
 Si vous pouvez connecter votre PC à internet, faites Windows Update pour
@@ -50,33 +56,37 @@ Le SSD est prévu pour fonctionner sur un PC avec :
 - une carte graphique type Nvidia 1030 ou plus récent (1050Ti recommandé)
 - une souris ou un clavier USB branché en permanence (ceci afin de pouvoir
 utiliser la fonction d'émulation de clavier DInput)
-- soit un moniteur LCD FullHD pour profiter de l'ensemble des jeux, soit un 
+- soit un moniteur LCD FullHD pour profiter de l'ensemble des jeux, soit un
 moniteur CRT supportant le 1024x768 (31kHz ou 24kHz entrelacé) pour pratiquement
-tous les jeux (les jeux 16/9e avec des bandes noires).
-Une edition spécifique 15kHz en 1280x240p ou 1280x480i en mode "stretch" est 
-possible avec moins de jeux (uniquement MAME, model 1/2/3 et Naomi via Flycast).
+tous les jeux (les jeux 16/9e avec des bandes noires). Le 15kHz en 1280x240p ou
+1280x480i en mode "stretch" est possible aussi ; il convient surtout aux jeux
+d'origine 4:3 (MAME, Model 1/2/3, Naomi).
 
 
 # Configuration Windows
 
 ## Reseau
 
-IP: 192.168.1.4 pour cabine 1 (ou 192.168.1.5 ou .6, .7, .. selon la cabine en multi)
-Masque de sous-réseau: 255.255.255.0
-Passerelle : 192.168.1.254 (modifable selon votre réseau LAN en 192.168.1.1)
-DNS : 8.8.8.8 ou 8.8.4.4 (DNS de Google)
-Broadcast address: 192.168.1.255
+- IP: 192.168.1.4 pour cabine 1 (ou 192.168.1.5 ou .6, .7, .. selon la cabine en multi)
+- Masque de sous-réseau: 255.255.255.0
+- Passerelle : 192.168.1.254 (modifiable selon votre réseau LAN en 192.168.1.1)
+- DNS : 8.8.8.8 ou 8.8.4.4 (DNS de Google)
+- Broadcast address: 192.168.1.255
 
 Mettre réseau privé et désactiver le Firewall.
 
-![Configuration réseau](Utils/images/networkconfig.png "Configuration réseau").
+![Configuration réseau](Utils/images/networkconfig.png "Configuration réseau")
+
+Voir aussi `C:\Racecab\Utils\README_Racecab_Network_Config.pdf`. Le script
+`Utils\SetWindowsNetwork_RunAsAdmin.bat`, lancé en administrateur, pose l'adresse
+de la cabine choisie.
 
 ## Softs pré-installés
 
-Le chemin C:\Racecab\Utils est ajouté dans la variable d'environement PATH du système.
+Le chemin C:\Racecab\Utils est ajouté dans la variable d'environnement PATH du système.
 Sont pré-installés :
 - Les redistribuables VC Runtime Visual C++ (x86 et x64) en version 2010 (vcr100), 2012 (vcr110), 2013 (vcr120), 2015-2022 (vcr140).
-- Dans les composants Windows (ajout/suppresion de composants) : DirectX (ajout composants graphiques windows), DirectPlay (ajout legacy componants/DirectPlay), Lecteur Multimedia
+- Dans les composants Windows (ajout/suppression de composants) : DirectX (ajout composants graphiques windows), DirectPlay (ajout legacy componants/DirectPlay), Lecteur Multimedia
 - La font BebasNeue.ttf (certains thèmes s'en servent)
 - Les utilitaires comme VLC, TightVNC, WinMerge, Putty, Teamviewer, Firefox.
 - vJoy 2.2.2.0 (un périphérique, 4 axes dans l'ordre X, Y, Z, Rx, 32 boutons, tous les effets actifs), BFF
@@ -115,26 +125,16 @@ jeu en particulier, supprimez le raccourci `startAttractModePlus.bat` et créez
 
 ## FFB dans les émulateurs
 
-En cas de changement ou de ré-installation de vjoy, re mettre vJoy en volant 
-à retour de force via le plugin FFB dans :
-```
-C:\Racecab\Emulators\Flycast
-C:\Racecab\Emulators\Flycast LINK
-C:\Racecab\Emulators\Mame
-C:\Racecab\Emulators\Mame LINK
-C:\Racecab\Emulators\Supermodel
-C:\Racecab\Emulators\Supermodel LINK
-```
+Seul MAME passe encore par le plugin FFB (`dinput8.dll`, fork njz3), dans
+`C:\Racecab\Emulators\Mame` et `C:\Racecab\Emulators\Mame LINK`. Après un
+changement ou une réinstallation de vJoy, y remettre vJoy en volant à retour de
+force avec `FFBPluginGUI.exe`, puis vérifier qu'un jeu se lance.
 
-Pour les jeux PC (windowsloader et linuxloader), les jeux sont dans
-`C:\Racecab\Games` ; le chemin exact attendu pour chacun est dans
-`Emulators\windowsloader\RunWindowsLoaderGame.cmd` et
-`Emulators\linuxloader\RunLinuxLoaderGame.cmd`, une ligne par jeu. Leur retour
-de force est émis par le chargeur : aucun plugin FFB n'est à installer.
-
-Lancer MAME, vérifier qu'un jeu se lance.
-Lancer windowsloader et linuxloader, vérifier qu'un jeu se lance.
-
+Keisho, Supermodel, Flycast, hikaruloader, linuxloader et windowsloader
+produisent eux-mêmes leur retour de force et retrouvent vJoy tout seuls : aucun
+plugin n'est à installer, ni dans leur dossier ni dans celui des jeux. Un
+ancien plugin laissé dans le dossier d'un jeu doublerait les effets ;
+`Utils\ffbplugin_off.ps1` écarte ceux qui sont connus.
 
 # Les deux scripts de configuration : résolution et cabine
 
@@ -145,7 +145,7 @@ même moteur, `Utils\config\Build-Config.ps1`.
 | | Changement de résolution | Configuration de cabine |
 |---|---|---|
 | C'est une propriété du | moniteur | PC de la borne |
-| Script à lancer | `Utils\SetXXX.bat`, un par mode vidéo | `Build-Config.ps1 -cabinet _link_cabN` |
+| Script à lancer | `Utils\SetXXX.bat`, un par mode vidéo | `Utils\SetCabinet.bat` |
 | Quand | à chaque changement d'écran | une fois, en général au clonage du disque |
 | Ce qu'il écrit | de la **configuration**, uniquement | de la configuration **et** les NVRAM |
 | Où il note ce qui est en place | `C:\Racecab\Configured_for<RES>.txt` | `Utils\set_cab_id.bat`, et `_cabine.txt` dans chaque dossier NVRAM |
@@ -161,21 +161,20 @@ On lance le script du mode vidéo voulu, par exemple
 
 1. `SET RES_EXT=_640x480` — le **suffixe de résolution**. C'est lui qu'on
    retrouve dans le nom de toutes les variantes de fichiers (`GFX_640x480.ini`,
-   `TeknoParrot_640x480.txt`…).
+   `ArcadeLoaders_640x480.txt`…).
 2. `SetResolution.exe -w 640 -h 480 -noprompt` — change la résolution de
    Windows.
-3. Ce qui ne dépend que du format d'écran : la NVRAM de Virtua Racing sous MAME
-   en 4:3 (`vr_4_3`) ou en 16:9 (`vr_16_9`).
+3. Pose la NVRAM de Virtua Racing au format de l'écran, 4:3 (`vr_4_3`) ou 16:9
+   (`vr_16_9`), dans `Mame`, `Mame LINK`, `Keisho` et `Keisho LINK`. C'est le
+   seul jeu dont le format d'image est un réglage de son menu de service.
 4. `CALL SetVideoCommon.bat`, commun à toutes les résolutions, qui :
    - lit `set_cab_id.bat` pour connaître la cabine en place ;
    - recopie par `XCOPY` les variantes des émulateurs restés en dehors du
-     moteur : `mame<RES>.ini` des trois MAME (normal, LINK, Namco LINK),
-     `GFX<RES>.ini` de
-     Dolphin et des deux Triforce ;
+     moteur : `GFX<RES>.ini` de Dolphin et des deux Triforce ;
    - appelle `Build-Config.ps1 -resolution <RES>` pour tout le reste : Keisho,
-     Supermodel, Flycast, les listes de jeux d'AttractMode Plus et les profils
-     TeknoParrot ;
-   - Build-Config laisse enfin le témoin `C:\Racecab\Configured_for<RES>.txt`.
+     Supermodel, Flycast, MAME, Hikaruloader, linuxloader, windowsloader et les
+     listes de jeux d'AttractMode Plus. Build-Config laisse enfin le témoin
+     `C:\Racecab\Configured_for<RES>.txt`.
 
 Ce que fait Build-Config avec `-resolution` : il lit `Utils\config\targets.csv`, une
 ligne par fichier à produire, et traite chaque ligne selon son type.
@@ -183,9 +182,9 @@ ligne par fichier à produire, et traite chaque ligne selon son type.
 | Type | Ce qu'il fait | Exemples |
 |---|---|---|
 | `TEMPLATE` | remplit un `.template` : chaque `{{MOT_CLE}}` reçoit sa valeur | `keisho.ini`, `Supermodel.ini`, `emu.cfg` de Flycast |
-| `VARIANT` | recopie le fichier tout fait dont le nom porte `{{RES}}` ou `{{CAB}}` | `TeknoParrot{{RES}}.txt`, `GFX_<RES>.ini` de Dolphin |
-| `FOLDER` | **rien du tout** sur un changement de résolution | les NVRAM |
-| `XML` | écrit largeur et hauteur *dans* les profils TeknoParrot | les profils de `UserProfiles\` |
+| `VARIANT` | recopie le fichier tout fait dont le nom porte `{{RES}}` ou `{{CAB}}` | `ArcadeLoaders{{RES}}.txt`, `Bike3D{{RES}}.txt` |
+| `LINES` | remplace quelques lignes d'un fichier que son programme réécrit lui-même | `aspect_ratio` d'`attract.cfg` |
+| `FOLDER`, `SAVES` | **rien du tout** sur un changement de résolution | les NVRAM |
 | `STALE` | efface, dans le dossier d'écriture (`WRITEDIR_ROOT`), les copies de réglages qui diffèrent de l'original régénéré : l'émulateur les refait au lancement suivant | `Saves\linuxloader_*\linuxloader.ini` |
 
 Les valeurs viennent de trois tables de `Utils\config\valeurs\`, la plus
@@ -194,8 +193,9 @@ précise l'emportant : `resolutions.csv` (largeur, hauteur, plein écran,
 jeu). Un `{{MOT_CLE}}` resté sans valeur **fait échouer** la génération : mieux
 vaut une erreur qu'une configuration à trous.
 
-**Changer de résolution ne touche jamais aux NVRAM.** Les réglages du menu de
-service et les meilleurs temps survivent à tous les changements d'écran.
+**Changer de résolution ne réinitialise pas les NVRAM.** Les réglages du menu de
+service et les meilleurs temps survivent aux changements d'écran. Seule
+exception : Virtua Racing, voir le point 3.
 
 Pour voir ce qui serait fait sans rien écrire :
 
@@ -209,6 +209,11 @@ copié d'un voisin. Sans variante, la cible échoue, sauf si elle est marquée
 `OPTIONAL` dans `targets.csv`.
 
 ## La configuration de cabine, pas à pas
+
+Le plus simple est un double-clic sur `Utils\SetCabinet.bat` : il montre la
+cabine en place, demande le numéro de la borne et le nombre de bornes du link,
+montre ce qui serait fait, puis demande confirmation. Il appelle Build-Config,
+qu'on peut aussi lancer soi-même :
 
 ```
 powershell -ExecutionPolicy Bypass -File C:\Racecab\Utils\config\Build-Config.ps1 -cabinet _link_cab2
@@ -225,8 +230,11 @@ powershell -ExecutionPolicy Bypass -File C:\Racecab\Utils\config\Build-Config.ps
 3. **Il repose les NVRAM**, et c'est le seul moment où il le fait. Pour chaque
    cible `FOLDER`, il compare le témoin `_cabine.txt` du dossier vivant à la
    nouvelle cabine. S'ils diffèrent, il recopie le dossier modèle
-   (`NVRAM_link_cab2` pour Supermodel, `saves_link_cab2` pour Keisho) dans le
-   dossier vivant, puis réécrit le témoin.
+   (`NVRAM_link_cab2` pour Supermodel, `saves_link_cab2` pour Keisho,
+   `nvram_link_cab2` pour MAME) dans le dossier vivant, puis réécrit le témoin.
+   Il vide en même temps le sous-dossier correspondant de `C:\Racecab\Saves`,
+   que l'émulateur refait au lancement suivant. Les modèles des deux chargeurs
+   (cibles `SAVES`) sont posés directement dans `Saves`.
 
 Pourquoi des dossiers modèles plutôt qu'un réglage : le mode link et le numéro
 de cabine sont **dans la NVRAM du jeu**, protégés par une somme de contrôle.
@@ -235,13 +243,10 @@ sûr est une NVRAM réglée par le jeu lui-même, au menu de service, et captur�
 
 ### Ce qui suit la cabine sans passer par Build-Config
 
-- **Les lanceurs MAME link** (`Mame LINK`, `Mame Namco LINK`) lisent
-  l'identité **à chaque lancement** : `CALL set_cab_id.bat`, puis
+- **Le lanceur MAME link** (`Mame LINK\RunMAMELinkGame.cmd`) lit l'identité
+  **à chaque lancement** : `CALL set_cab_id.bat`, puis
   `CALL set_cab_network%CAB_ID%.bat`, qui donne `LOCALIP`, `NEXTIP`,
-  `LOCALPORT` et `NEXTPORT`. Ils prennent ensuite
-  `-nvram_directory nvram%CAB_ID%`, une NVRAM par cabine, choisie par son nom.
-- **Flycast** attribue le numéro de cabine d'après l'ordre de connexion au
-  serveur : rien à préparer par cabine.
+  `LOCALPORT` et `NEXTPORT`. Ses NVRAM, elles, sont posées par Build-Config.
 - **linuxloader et windowsloader** : leurs lanceurs link (dans
   `linuxloader LINK` et `windowsloader LINK`) lisent l'identité, les adresses
   et la liste des bornes du link (`Utils\set_link.bat`) à chaque lancement.
@@ -250,6 +255,15 @@ sûr est une NVRAM réglée par le jeu lui-même, au menu de service, et captur�
 
 Une ligne par identité dans `Utils\config\valeurs\cabinets.csv`, de `_single`
 à `_link_cab16` : la cabine k a l'adresse 192.168.1.(3+k) et l'index k-1.
+
+> **Une borne seule prend `_link_cab1`.** L'identité n'est que la place de la
+> borne dans un link : les lanceurs solo ne la lisent pas, et toutes les bornes
+> jouent en solo. `_single` est la ligne des dossiers solo ; elle n'a pas de
+> modèles link, et Build-Config la refuse comme identité d'une borne.
+
+Les réglages de link sont prêts pour les cabines 1 et 2 de tous les jeux, et
+pour les cabines 3 et 4 de Keisho, Supermodel, Flycast, MAME et linuxloader.
+Au-delà, le numéro de cabine se règle au menu de service du jeu.
 
 Les bornes forment un **anneau croissant** : chacune émet vers la suivante, la
 dernière vers la première. La taille de l'anneau est celle du link,
@@ -293,12 +307,26 @@ avant toute écriture. Retour à deux bornes : `-linksize 2`.
 
 ### Préparer un disque à cloner
 
-1. poser l'identité voulue : `-cabinet _link_cab1` ;
-2. lancer les jeux et faire leurs réglages au menu de service ;
-3. figer ces réglages dans le modèle : `-savemodel`.
+**Avant de cloner**, si des réglages ont été faits dans les menus de service,
+les figer dans les modèles avec `Build-Config.ps1 -savemodel`. Les parties
+jouent dans `C:\Racecab\Saves` : recopier d'abord le fichier réglé de
+`Saves\<émulateur>_<identité>\<jeu>\` vers le dossier en place de l'émulateur.
 
-Les autres options : `-forcabinet _link_cabN` prépare les fichiers d'une
-**autre** machine sans réécrire `set_cab_id.bat` de celle-ci ; `-forcenvram`
+**Sur le disque cloné**, dans une console ouverte en administrateur :
+
+```
+C:\Racecab\Utils\reset_ssd_params.bat -Cabine _link_cab1 -Video SetLCD_1920x1080p -WhatIf
+C:\Racecab\Utils\reset_ssd_params.bat -Cabine _link_cab1 -Video SetLCD_1920x1080p
+```
+
+Il ferme AttractMode Plus et BFF et dit ce qu'il va effacer (`-WhatIf` s'arrête
+là). Après confirmation, il vide `Saves`, les statistiques, les journaux et la
+licence BFF de l'ancienne machine, repose les NVRAM depuis les modèles et lance
+le script de résolution. Restent à faire à la main : l'adresse réseau, la licence
+et le calibrage de BFF.
+
+Les autres options de Build-Config : `-forcabinet _link_cabN` prépare les
+fichiers d'une **autre** machine sans réécrire `set_cab_id.bat` de celle-ci ; `-forcenvram`
 repose les NVRAM même si la cabine n'a pas changé (les meilleurs temps sont
 perdus) ; `-status` dit, sans rien écrire, la cabine et la résolution en place
 et ce que les NVRAM posées disent vraiment de leur mode. Le détail est dans la
@@ -315,36 +343,40 @@ résolution de Windows, puis met les configurations d'émulateurs en accord.
 
 ## Changer de résolution
 
-```
-C:\Racecab\Utils\config\Build-Config.ps1 -resolution _1280x960
-C:\Racecab\Utils\config\Build-Config.ps1 -resolution _320x240 -whatif   (voir sans écrire)
-```
+Lancer le script du mode voulu, par exemple `Utils\SetCRT31_1280x960i.bat` : il
+enchaîne le changement de résolution de Windows et l'appel à Build-Config.
 
-Omettre `-Res` garde la résolution en place et régénère tout le reste. Les
-scripts `Utils\SetXXX.bat` enchaînent le changement Windows et cet appel.
+Pour ne refaire que les configurations, sans changer la résolution de Windows :
+
+```
+Build-Config.ps1 -resolution _1280x960           (poser une résolution)
+Build-Config.ps1 -resolution _320x240 -whatif    (voir sans écrire)
+Build-Config.ps1 -apply                          (régénérer avec ce qui est en place)
+```
 
 `Build-Config.ps1` lit `Utils\config\targets.csv` — quelle source produit quel
 fichier — et les tables de `Utils\config\valeurs\` (`resolutions.csv`,
-`cabinets.csv`, `teknoparrot.csv`). Dans le nom de la **source**, `{{RES}}` et
+`cabinets.csv`, `games.csv`). Dans le nom de la **source**, `{{RES}}` et
 `{{CAB}}` disent de quels axes la cible dépend : c'est ce qui permet de
 changer de moniteur sans rien toucher à ce qui dépend de la cabine.
 
-Cinq types de cible :
+Six types de cible (un septième, `XML`, ne sert qu'à `Teknoparrot-latest`) :
 
 | Type | Ce que c'est | Exemple |
 |---|---|---|
 | `TEMPLATE` | un `.template` à mots-clés `{{AINSI}}` → le fichier produit | `keisho.ini`, `Supermodel.ini`, `emu.cfg` de Flycast |
-| `VARIANT` | un fichier déjà écrit, choisi par son nom → recopié | `TeknoParrot{{RES}}.txt` |
+| `VARIANT` | un fichier déjà écrit, choisi par son nom → recopié | `ArcadeLoaders{{RES}}.txt` |
 | `FOLDER` | un dossier modèle → recopié dans le dossier vivant | les NVRAM, **et seulement au changement de cabine** |
-| `XML` | la résolution écrite *dans* les profils TeknoParrot | les 100 profils de `UserProfiles\` |
+| `LINES` | quelques lignes d'un fichier que son programme réécrit lui-même → remplacées, le reste gardé | `aspect_ratio` d'`attract.cfg` |
+| `SAVES` | un `FOLDER` rangé par jeu, posé directement dans le dossier d'écriture au changement de cabine | `Saves\linuxloader_*`, `Saves\windowsloader_*` |
 | `STALE` | les copies de réglages du dossier d'écriture → effacées si elles diffèrent de l'original | `linuxloader.ini`, `emu.cfg`, `Supermodel.ini`, `keisho.ini`, `mame.ini`, `windowsloader.ini` |
 
-Les mots-clés sont en anglais depuis le 28/10/2026 ; colonnes de `targets.csv` :
+Les colonnes de `targets.csv` sont
 `TARGET;SOURCE;CAB;TYPE;OPTIONAL;WRITEDIR;TREE`. Pour une cible `FOLDER`,
 `WRITEDIR` nomme le sous-dossier du dossier d'écriture (`Saves\<émulateur><CAB_ID>`)
 que l'émulateur a amorcé depuis ce dossier vivant : il est vidé quand des NVRAM
 sont posées, et l'émulateur le refait au lancement suivant. `TREE = yes` recopie
-un modèle rangé par jeu avec ses sous-dossiers (linuxloader).
+un modèle rangé par jeu avec ses sous-dossiers (MAME).
 
 Une cible marquée `OPTIONAL` prévient au lieu d'échouer
 si sa source manque. Un mot-clé resté sans valeur fait échouer la génération
@@ -352,11 +384,12 @@ plutôt que de déposer une configuration à trous.
 
 ### Les listes de jeux suivent la résolution
 
-Les listes `romlists\ArcadeLoaders<RES>.txt` et `Bike3D<RES>.txt` ont une
-variante par résolution. Pour y cacher un jeu sans le retirer, **commentez** sa
-ligne avec un `#` : le fichier garde sa structure. Aucun jeu n'est caché
-aujourd'hui, linuxloader et windowsloader tenant les basses résolutions (les
-jeux 16/9e gardent des bandes noires en 4:3).
+Les listes `romlists\ArcadeLoaders<RES>.txt` (jeux PC) et `Bike3D<RES>.txt`
+(motos) ont une variante par résolution, que Build-Config recopie sur
+`ArcadeLoaders.txt` et `Bike3D.txt`. Pour cacher un jeu à une résolution,
+**commentez** sa ligne avec un `#` dans la variante. Aucun jeu n'est caché
+aujourd'hui : les deux chargeurs tiennent toutes les résolutions de l'image, les
+jeux 16/9e gardant des bandes noires sur un écran 4:3.
 
 ### Super-résolution : plein écran sans bordure, étiré
 
@@ -372,11 +405,11 @@ déjà être dans la bonne résolution au lancement : c'est le rôle des
 | Émulateur | Réglage en super-résolution | Où |
 |---|---|---|
 | linuxloader | `DISPLAY_MODE = BORDERLESS_STRETCH` | `linuxloader.ini`, gabarit, colonne `MODE_FENETRE` ; Build-Config efface les copies périmées de `Saves\linuxloader_*` (cible `STALE`), que linuxloader lit à la place de l'original |
-| windowsloader | `DISPLAY_MODE = BORDERLESS_STRETCH` | `windowsloader.ini`, gabarit, colonne `MODE_FENETRE` (pas de dossier d'écriture : il lit l'ini de son dossier) |
+| windowsloader | `DISPLAY_MODE = BORDERLESS_STRETCH` | `windowsloader.ini`, gabarit, colonne `MODE_FENETRE` ; copies périmées de `Saves\windowsloader_*` effacées de même |
 | Keisho | `display_stretch = true` (avec `borderless_fullscreen = true`) | `keisho.ini`, gabarit, colonne `ETIRER` |
-| Supermodel | `FullScreen`, `BorderlessFullScreen`, `Stretch` à `true` | `Supermodel.ini`, gabarit, colonne `ETIRER` |
+| Supermodel | `Stretch = true` (toujours sans bordure) | `Supermodel.ini`, gabarit, colonne `ETIRER` |
 | Flycast | `window:fullscreen=yes` (déjà sans bordure) et `rend.StretchToFill = yes` | `emu.cfg`, gabarit, colonne `FLYCAST_ETIRER` |
-| MAME | `keepaspect 0` (déjà étiré par `unevenstretch`) | `mame.ini`, gabarits (`Mame\mame.ini.template` pour Mame et Mame LINK, `Mame Namco LINK\mame.ini.template`), colonnes `ASPECT` et `MAME_*` |
+| MAME | `keepaspect 0` (déjà étiré par `unevenstretch`) | `mame.ini`, gabarit `Mame\mame.ini.template` (pour Mame et Mame LINK), colonnes `ASPECT` et `MAME_*` |
 
 > **Keisho : `display_stretch`, pas `aspect_mode = stretch`.** `aspect_mode`
 > ne garde que 4:3 ou 16:9 ; l'ancienne valeur `stretch` est encore lue, mais un
@@ -385,29 +418,16 @@ déjà être dans la bonne résolution au lancement : c'est le rôle des
 > d'image** : c'est l'écran large expérimental, qui élargit la 3D. À garder
 > seulement si l'on veut cet écran large.
 
-> **Flycast : `rend.StretchToFill`, pas un pourcentage.** L'image a d'abord
-> utilisé `rend.ScreenStretching` (400 en 1280x240, 200 en 1024x384), à
-> recalculer pour chaque résolution. `StretchToFill` étire à la fenêtre quelle
-> qu'elle soit ; `ScreenStretching` est alors ignoré et laissé à 100.
+> **Flycast : `rend.StretchToFill`, pas un pourcentage.** `StretchToFill` étire à
+> la fenêtre quelle qu'elle soit ; `rend.ScreenStretching`, qu'il faudrait
+> recalculer pour chaque résolution, est alors ignoré et laissé à 100.
 
-**Ajouter une super-résolution** : sa ligne dans `resolutions.csv` avec
-`BORDERLESS_STRETCH` et `true` dans les deux dernières colonnes, un
-`SetXXX.bat`, les colonnes `FLYCAST_*`, `SUPERMODEL_*` et `MAME_*` (celles
-de 1280x240), et les variantes clonées de 1280x240 : les `GFX_<RES>.ini` de Dolphin et des Triforce, et les listes `TeknoParrot` et
-`Bike3D`.
+**Ajouter une super-résolution** : recopier la ligne `_1280x240` de
+`resolutions.csv` en changeant le nom, la largeur et la hauteur ; copier un
+`SetXXX.bat` ; et cloner les variantes de 1280x240 : les `GFX_<RES>.ini` de
+Dolphin et des Triforce, et les listes `ArcadeLoaders` et `Bike3D`.
 
-### La résolution dans les profils TeknoParrot
-
-Le type `XML` règle la résolution directement dans les profils, d'après la
-table `valeurs\teknoparrot.csv`. Il faut une table parce que **les noms de
-champs ont six graphies** selon le jeu (`ResolutionWidth`,
-`Custom Resolution Width`, `Resolution Width`, `Screen Width`, `CustomWidth`,
-`Width`), et parce que des champs comme `ShadowMapWidth` ou `SpecularWidth`
-portent eux aussi des valeurs de résolution : les écraser casserait le rendu.
-`CustomResolution` est mis à `1` dès qu'il existe. Une copie `.origine` est
-gardée au premier passage.
-
-![Scripts de changement de config vidéo](Utils/images/scriptsconfigvideo.png "Scripts de changement de config vidéo").
+![Scripts de changement de config vidéo](Utils/images/scriptsconfigvideo.png "Scripts de changement de config vidéo")
 
 Liste des résolutions:
 
@@ -420,7 +440,7 @@ Tous les jeux fonctionnent en Full HD.
 - CRT 1280x960p/i (moniteur PC ou Videoamp 31 kHz entrelacé sur VGA natif)
 - CRT 1024x768p/i (moniteur PC ou Videoamp 24 kHz entrelacé sur VGA natif)
 
-Tous les jeux ; ceux qui ne connaissent que le 16/9e ont des bandes noires.
+Tous les jeux ; en 4:3, ceux qui ne connaissent que le 16/9e ont des bandes noires.
 
 
 - CRT 640x480p (Videoamp 31 kHz progressif)
@@ -436,13 +456,14 @@ Tous les jeux ; ceux qui ne connaissent que le 16/9e ont des bandes noires.
 > kHz. Chaque ligne correspond à un script du dossier `Utils` : s'il n'y a pas
 > de script, la résolution n'est pas prévue par l'image.
 
-Seuls les jeux : MAME, Model 2 (Keisho), Model 3 (Supermodel) et Naomi
-(Flycast) fonctionnent.
+Tous les jeux restent au menu, mais ces modes conviennent surtout aux jeux
+d'origine 4:3 (MAME, Model 1/2/3, Naomi, Hikaru) : un jeu PC prévu pour la HD y
+garde des bandes noires et ses textes y sont petits.
 
 ## Super-résolution d'une fenêtre : SuperResScaler
 
-`C:\Racecab\Utils\superres` contient **SuperResScaler** 0.2.0 (source :
-github.com/njz3/superres_scaler, commit `dec217e`). Il agrandit à l'écran la
+`C:\Racecab\Utils\superres` contient **SuperResScaler** 0.4.6 (source :
+github.com/njz3/superres_scaler). Il agrandit à l'écran la
 **fenêtre** d'un jeu ou d'un émulateur, à travers un shader, pour l'afficher sur
 un CRT en super-résolution (1920x240, 2560x240…) alors que le jeu, lui, tourne
 dans sa résolution d'origine.
@@ -475,21 +496,19 @@ dans sa résolution d'origine.
   chaque modification dans l'interface. Sous UWF : soit exclure
   `settings.json` pour pouvoir créer des profils sur la borne, soit écrire les
   profils dans le `settings.json` de l'image **avant** d'activer le filtre
-  (exemple dans son `README.md`, section Réglages). Le fichier livré n'a aucun
+  (exemple dans le `README.md` de son dépôt, section Réglages). Le fichier livré n'a aucun
   profil.
 
-> Pas encore éprouvé sur la borne : la bascule réelle de résolution et le
-> rendu sur la carte NVIDIA (mis au point sur un Intel UHD).
 
 ## Utiliser des basses résolutions en utilisant le GPU Scaling sur le VideoAmp
 
-Exemple : sortir du 512x384p en utilisant le VideoAmp sur une carte NVidia 
+Exemple : sortir du 512x384p en utilisant le VideoAmp sur une carte NVidia
 1050Ti.
 1. Configurer le VideoAmp avec 2 résolutions : la (P)referred en 1024x384p,
 la suivante en supplémentaire 512x384p avec exactement le même timing vertical
 (même valeur en vertical dans la modeline).
-2. Brancher le VideoAmp qui va etre détecter comme écran 1024x384p
-3. Aller dans le NVidia "Control Panel", ou Intel ou AMD, et dans la page 
+2. Brancher le VideoAmp qui va être détecté comme écran 1024x384p
+3. Aller dans le NVidia "Control Panel", ou Intel ou AMD, et dans la page
 "Régler la taille et la position", activer le plein écran ou le mode Stretch.
 4. Dans les propriétés d'affichage de Windows, sélectionner la résolution
 512x384p, et vous aurez automatiquement un plein écran avec scaling par GPU.
@@ -499,8 +518,8 @@ la suivante en supplémentaire 512x384p avec exactement le même timing vertical
 
 ## Un lanceur générique par émulateur, et non un .bat par jeu
 
-L'image est passée d'un fichier `.bat` par jeu à **un lanceur générique par
-émulateur**, qui reçoit le nom de la ROM en argument :
+Chaque émulateur a **un seul lanceur générique**, qui reçoit le nom du jeu en
+argument. Lancé sans argument, par un double-clic, il liste les jeux possibles.
 
 | Dossier | Solo | Link |
 |---|---|---|
@@ -508,11 +527,9 @@ L'image est passée d'un fichier `.bat` par jeu à **un lanceur générique par
 | `Supermodel` / `Supermodel LINK` | `RunSupermodelGame.cmd` | `RunSupermodelLinkGame.cmd` |
 | `Flycast` / `Flycast LINK` | `RunFlycastGame.cmd` | `RunFlycastLinkGame.cmd` |
 | `Mame` / `Mame LINK` | `RunMAMEGame.cmd` | `RunMAMELinkGame.cmd` |
-| `Mame Namco LINK` | — | `RunMAMENamcoLinkGame.cmd` |
-| `windowsloader` / `windowsloader LINK` | `RunWindowsLoaderGame.cmd` | `RunWindowsLoaderLinkGame.cmd` |
+| `Hikaruloader` | `RunHikaruloaderGame.cmd` | `RunHikaruloaderLinkGame.cmd` (même dossier) |
 | `linuxloader` / `linuxloader LINK` | `RunLinuxLoaderGame.cmd` | `RunLinuxLoaderLinkGame.cmd` |
-| `Hikaruloader` | `RunHikaruloaderGame.cmd` | `RunHikaruloaderLinkGame.cmd` |
-| `Teknoparrot-latest` (hors menus, pour comparer) | `RunTeknoParrotGame.cmd` | `RunTeknoParrotLinkGame.cmd` |
+| `windowsloader` / `windowsloader LINK` | `RunWindowsLoaderGame.cmd` | `RunWindowsLoaderLinkGame.cmd` |
 | `Dolphin`, `Triforce` | `RunDolphinGame.cmd`, `RunTriforceGame.cmd` | — |
 
 AttractPlus les appelle toujours de la même façon, définie dans
@@ -520,96 +537,73 @@ AttractPlus les appelle toujours de la même façon, définie dans
 
 ```
 executable   cmd.exe
-args         /c start "[name]" /WAIT Run<Ému>LinkGame.cmd [name]
+args         /c start "[name]" /WAIT Run<Ému>Game.cmd [name]
 workdir      C:/Racecab/Emulators/<dossier>
 ```
 
-Les anciens `.bat` par jeu restent présents pour les cas particuliers et pour
-un lancement à la main, mais ce ne sont plus eux qu'AttractPlus utilise.
+Les listes Raw ont leur lanceur `Run<Ému>RawGame.cmd` (et `Run<Ému>RawLinkGame.cmd`
+pour Keisho, Supermodel et Flycast), identique au normal à part le titre. Elles
+existent pour les émulateurs qui envoient à BFF, par le réseau, les commandes
+brutes de la carte de pilotage émulée : Keisho, Supermodel, Flycast, Hikaruloader
+et linuxloader.
+
+## Le dossier d'écriture : `C:\Racecab\Saves`
+
+Keisho, Supermodel, Flycast, MAME, Hikaruloader et les deux chargeurs reçoivent
+de leur lanceur un **dossier d'écriture**, à part du dossier de l'émulateur et de
+celui des jeux :
+
+```
+C:\Racecab\Saves\<émulateur>_single       en solo
+C:\Racecab\Saves\<émulateur>_link_cabN    en link, N étant la cabine de la borne
+```
+
+Au premier lancement, l'émulateur y recopie ses réglages et ses NVRAM ; ensuite,
+**ce sont ces copies qui servent**. Les meilleurs temps, les réglages des menus de
+service, les sauvegardes et les journaux sont donc là. La racine est dans
+`Utils\set_writedir.bat` (`WRITEDIR_ROOT=C:\Racecab\Saves`).
+
+Deux conséquences :
+
+- **modifier un réglage** dans le dossier de l'émulateur ne suffit pas : changer
+  le gabarit et relancer Build-Config, qui efface les copies périmées (cibles
+  `STALE`). Un fichier sans gabarit, comme `controls.ini`, est à recopier aussi
+  dans `Saves` ;
+- **sous filtre d'écriture (UWF)**, `C:\Racecab\Saves` est la seule exclusion
+  que demandent ces émulateurs : `uwfmgr file add-exclusion C:\Racecab\Saves`.
 
 ## Le titre de la fenêtre : toujours entre crochets
 
-Tout lanceur pose `TITLE [%ROM%]` (ou `TITLE [%~n0]` pour un `.bat` de jeu).
+Tout lanceur pose `TITLE [%ROM%]-<Émulateur>`, et `TITLE [%ROM%_raw]-<Émulateur>`
+pour un lanceur Raw. Les étiquettes d'émulateur sont
+`Flycast`, `Hikaruloader`, `Keisho`, `LinuxLoader`, `MAME`, `Supermodel`,
+`WindowsLoader`, `Triforce` et `Dolphin`, les mêmes en solo et en link. Exemples :
+`[daytona]-Keisho`, `[daytona]-MAME`, `[srally2_raw]-Supermodel`.
+
+Le nom de l'émulateur est nécessaire parce que plusieurs noms de jeu sont lancés
+par plusieurs émulateurs : `daytona` par Keisho, MAME et Supermodel, `initd` par
+Flycast, Hikaruloader et MAME. Avec `[rom]` seul, BFF ne pourrait pas les séparer.
 
 > **Les crochets ne sont pas décoratifs.** C'est à eux que le BackForceFeeder
 > reconnaît le jeu pour choisir son profil, et ils évitent qu'un `[id5]` soit
 > pris pour le `[id58]` d'un autre jeu. Un lanceur qui écrit `TITLE %ROM%`
-> sans crochets empêche BFF d'identifier le jeu — c'est un défaut qui a été
-> trouvé sur une cabine entière en octobre 2026.
+> sans crochets empêche BFF d'identifier le jeu.
 
-Corollaire : **ne jamais utiliser `START`** pour lancer l'émulateur depuis le
-lanceur. La console doit vivre aussi longtemps que le jeu, pour qu'AttractPlus
+Corollaire : **le lanceur doit attendre la fin du jeu**, donc ne pas lancer
+l'émulateur par `START` sans surveiller ensuite sa fin, comme le fait celui de
+Flycast. La console doit vivre aussi longtemps que le jeu, pour qu'AttractPlus
 continue de l'attendre et que BFF garde le titre qu'il lit.
 
 ## Comment le lanceur sait s'il est en solo ou en link
 
-Deux mécanismes, selon l'émulateur.
-
-**Par le dossier** — Keisho, Supermodel, Flycast, MAME : le dossier
-`<Ému>` porte la configuration et les NVRAM solo, le dossier `<Ému> LINK` les
+**Par le dossier** — Keisho, Supermodel, Flycast, MAME, linuxloader,
+windowsloader : le dossier `<Ému>` porte la configuration et les NVRAM solo, le dossier `<Ému> LINK` les
 siennes pour le link. Le joueur choisit en prenant la liste Single ou la liste
 Multi dans AttractPlus, ce qui appelle l'un ou l'autre lanceur. **On peut donc
 jouer en solo comme en link depuis n'importe quelle cabine, à tout moment.**
 
-**Par le suffixe `_link`** — TeknoParrot : solo et link partagent le même
-dossier et le même exécutable. AttractPlus donne au lanceur l'`AltRomname`
-du jeu, et c'est le suffixe qui tranche :
-
-```bat
-set ROM=%~n1
-if /I "%ROM:~-5%"=="_link" (
-    CALL "%~dp0RunTeknoParrotLinkGame.cmd" %ROM%
-    EXIT
-)
-set CAB_ID=_single
-```
-
-En link, `CALL set_cab_id.bat` donne `CAB_ID` = `_link_cab1` ou `_link_cab2`.
-
-> **Piège.** Comme le lanceur link reçoit un ROM terminé par `_link`,
-> `set GAME=%ROM%.xml` y vaut `<jeu>_link.xml` — un profil qui n'existe pas.
-> **Chaque jeu link doit donc avoir une étiquette `:prep_<rom>_link` qui nomme
-> le vrai profil**, par exemple `set GAME=or2spdlx.xml`. Sans elle,
-> TeknoParrotUi s'ouvre sur sa liste de jeux et ne lance rien, *sans aucun
-> message d'erreur*. Deux jeux ont été trouvés dans cet état en octobre 2026
-> (Outrun 2 SP DX et Mario Kart DX).
-
-## Les NVRAM que l'émulateur écrit toujours au même endroit
-
-TeknoParrot écrit l'eprom et la sram de chaque jeu dans
-`%APPDATA%\TeknoParrot`, toujours sous le même nom (`SBxx_e2prom.bin`,
-`SBxx_sram.bin`) : **il ne sait pas distinguer le solo du link.**
-
-La solution est un **lien dur recréé à chaque lancement**, par la routine
-`:lier_appdata` présente dans les deux lanceurs TeknoParrot. Elle traite tout
-`*_e2prom.bin` et `*_sram.bin` sans table de correspondance jeu ↔ code `SBxx`,
-donc un jeu ajouté plus tard est couvert sans rien changer :
-
-```bat
-:lier_appdata
-set "TPDATA=%APPDATA%\TeknoParrot"
-if not exist "%TPDATA%" goto :eof
-for /f "delims=" %%f in ('dir /b "%TPDATA%\*_e2prom.bin" "%TPDATA%\*_sram.bin" 2^>nul') do (
-    call :lier_un "%TPDATA%\%%f" "%TPDATA%\%%~nf%CAB_ID%%%~xf"
-)
-goto :eof
-
-:lier_un
-if not exist %2 copy /Y %1 %2 >nul
-del /F /Q %1 >nul 2>&1
-mklink /H %1 %2 >nul 2>&1
-if not exist %1 copy /Y %2 %1 >nul
-goto :eof
-```
-
-Le jeu écrit alors directement dans la bonne variante : rien à recopier en
-sortie, donc rien à perdre si la borne est coupée brutalement. La variante est
-amorcée depuis le fichier vivant si elle n'existe pas, et un échec de `mklink`
-laisse une copie — jamais de fichier perdu.
-
-> Un lien dur ne survit pas à une copie au niveau fichier (robocopy, xcopy) :
-> après clonage il redevient un fichier indépendant. Sans importance ici,
-> **parce que le lien est refait à chaque lancement**.
+Hikaruloader est le seul à garder un seul dossier : son lanceur link y prend
+`link\hikaruloader.ini`, la configuration de la cabine.
 
 
 # Identité de cabine : solo, link cabine 1, link cabine 2
@@ -635,7 +629,7 @@ L'identité de cette machine est dans `C:\Racecab\Utils\set_cab_id.bat` :
 set CAB_ID=_link_cab1
 ```
 
-Pour en changer :
+Pour en changer, `Utils\SetCabinet.bat`, ou :
 
 ```
 C:\Racecab\Utils\config\Build-Config.ps1 -cabinet _link_cab2
@@ -646,20 +640,21 @@ et **repose les NVRAM de la nouvelle cabine**. Les identités disponibles sont
 les lignes de `Utils\config\valeurs\cabinets.csv` :
 
 ```
-CAB;LINK_ACTIF;IP_LOCALE;MASQUE;IP_SUIVANTE;PORT_LOCAL;PORT_SUIVANT;INDEX_CABINET;FORCE_FFB;FLYCAST_SERVEUR_LOCAL;FLYCAST_SERVEUR;FLYCAST_NOM
-_single;false;;;;1970;1970;0;100;false;;racecab1
-_link_cab1;true;192.168.1.4;255.255.255.0;192.168.1.5;1970;1970;0;30;true;;racecab1
-_link_cab2;true;192.168.1.5;255.255.255.0;192.168.1.4;1970;1970;1;30;false;192.168.1.4;racecab2
-_link_cab3;true;192.168.1.6;255.255.255.0;192.168.1.7;1970;1970;2;30;false;192.168.1.4;racecab3
-_link_cab4;true;192.168.1.7;255.255.255.0;192.168.1.4;1970;1970;3;30;false;192.168.1.4;racecab4
+CAB;LINK_ACTIF;IP_LOCALE;MASQUE;IP_SUIVANTE;PORT_LOCAL;PORT_SUIVANT;INDEX_CABINET;FORCE_FFB;FLYCAST_SERVEUR_LOCAL;FLYCAST_SERVEUR;FLYCAST_NOM;HIKARU_LINK;HIKARU_SUIVANTE
+_single;false;;;;1970;1970;0;150;false;;racecab1;NO_LINK;127.0.0.1
+_link_cab1;true;192.168.1.4;255.255.255.0;192.168.1.5;1970;1970;0;150;true;;racecab1;MASTER;192.168.1.5
+_link_cab2;true;192.168.1.5;255.255.255.0;192.168.1.4;1970;1970;1;150;false;192.168.1.4;racecab2;SLAVE;192.168.1.4
 ```
+
+`IP_SUIVANTE` et `HIKARU_SUIVANTE` sont recalculées par Build-Config d'après la
+taille du link.
 
 Les trois colonnes `FLYCAST_*` règlent le link de Flycast (voir *Jeux Naomi —
 Flycast*) : cab1 est le serveur, les autres s'y connectent.
 
 En link les cabines forment un anneau croissant ; à deux bornes, le
-suivant de l'une est l'autre. Voir *Passer de deux à quatre bornes* plus
-haut pour fermer l'anneau sur quatre.
+suivant de l'une est l'autre. Voir *Changer la taille du link* plus haut pour
+fermer l'anneau sur quatre bornes ou plus.
 
 > **L'identité ne se déduit jamais de l'adresse IP.** L'image part chez
 > d'autres personnes, sur d'autres réseaux. Seul `set_cab_id.bat` fait foi.
@@ -670,8 +665,8 @@ Une cible de type `FOLDER` dans `targets.csv` associe un dossier vivant à un
 dossier modèle par cabine, par exemple :
 
 ```
-Emulators\Supermodel\NVRAM;Emulators\Supermodel\NVRAM_single;_single;DOSSIER;
-Emulators\Supermodel LINK\NVRAM;Emulators\Supermodel LINK\NVRAM{{CAB}};__CAB__;DOSSIER;
+Emulators\Supermodel\NVRAM;Emulators\Supermodel\NVRAM_single;_single;FOLDER;
+Emulators\Supermodel LINK\NVRAM;Emulators\Supermodel LINK\NVRAM{{CAB}};__CAB__;FOLDER;
 ```
 
 Le dossier vivant porte un témoin `_cabine.txt` qui dit pour quelle cabine il
@@ -715,38 +710,39 @@ cabine au menu de service. Voir les sections par émulateur plus bas.
 
 ## Stockage du jeu
 
-Mettre le jeu dans un dossier sous `C:\Racecab\Games` (si natif windows ou 
-teknoparrot) ou directement dans `C:\Racecab\Emulators\XXX\roms` pour une
-rom ou jeu émulé par XXX.
+Mettre le jeu dans un dossier sous `C:\Racecab\Games` (jeu PC, Windows ou
+Linux) ou directement dans `C:\Racecab\Emulators\MameRoms` pour une
+ROM (dossier commun à MAME, Keisho, Supermodel, Flycast et Hikaruloader). Un jeu
+PC demande aussi sa ligne dans `RunWindowsLoaderGame.cmd` ou
+`RunLinuxLoaderGame.cmd`, puis dans la liste `ArcadeLoaders`.
 
 
-## Batch de lancement
+## Le lanceur
 
-> **À lire d'abord : la section « Les lanceurs ».** Les émulateurs de l'image
-> ont désormais un lanceur générique par émulateur, qui reçoit le nom de la
-> ROM en argument. Un `.bat` par jeu ne reste nécessaire que pour un cas
-> vraiment particulier, ou pour un jeu natif Windows lancé directement.
+Il n'y a pas de `.bat` à écrire par jeu : voir *Les lanceurs* plus haut.
 
-Comme pratiquement chaque jeu a une configuration propre pour le FFB ou les
-boutons, il est conseillé de faire un fichier .bat pour chaque jeu, qui sera
-placé dans le dossier du jeu ou de l'émulateur qui va le lancer.
+- **ROM** (MAME, Keisho, Supermodel, Flycast, Hikaruloader) : rien à faire,
+  l'argument du lanceur est le nom du jeu.
+- **Jeu PC** : ajouter une ligne au lanceur du chargeur, sur le modèle des
+  autres : le nom court du jeu, puis le chemin complet de son programme.
 
-Nommer votre fichier .bat de manière unique et identifiable facilement. Si 
-possible, prendre un nom sans espace et qui correspont à un nom de rom unique.
-Par exemple : "daytonas.bat" dans le dossier de `C:\Racecab\Emulators\Keisho`
-(rom "daytonas" pour le jeu Daytona Saturn Ads).
+```bat
+if /I "%ROM%"=="SR3"   set "GAME=C:\Racecab\Games\Sega Rally 3 - SEGA Europa R - Original\Rally\Rally.exe"
+```
 
-Au besoin, placez les arguments dont vous avez besoin dans le .bat.
-Des utilitaires dans `C:\Racecab\Utils` vous permettent de faire des actions de
-bases, comme lancer un emulateur, appuyer sur une touche, tuer un process,
-changer de résolution, etc.
-En particulier, je recommande de mettre la fenetre en mode "minimized" dès le
-lancement et de donner un titre de fenetre (via la commande `TITLE`) qui soit
-unique pour le jeu, afin que le BackForceFeeder puisse identifier quel jeu est
-lancé.
+Choisir un nom court, sans espace ni accent, et unique dans l'image : c'est aussi
+celui de la romlist, des visuels et du titre que lit BFF.
+`windowsloader.exe --list-games` liste les programmes pris en charge.
 
-Vérifier à la main que le jeu se lance via votre .bat.
+Vérifier à la main que le jeu se lance :
 
+```
+C:\Racecab\Emulators\windowsloader\RunWindowsLoaderGame.cmd SR3
+```
+
+Pour un cas vraiment particulier, un lanceur à part reste possible : il doit
+poser un titre unique entre crochets, attendre la fin du jeu et finir par `EXIT`
+(voir l'annexe A).
 
 ## Configuration AttractMode Plus
 
@@ -767,7 +763,7 @@ Les visuels des menus d'affichage, eux, sont dans
 `C:\Racecab\AttractPlus\menu-art`.
 
 Ajouter ensuite une ligne dans la liste du jeu, par exemple
-`C:\Racecab\AttractPlus\romlists\Model3Supermodel.txt`. Le format est un CSV à
+`C:\Racecab\AttractPlus\romlists\Supermodel.txt`. Le format est un CSV à
 **21 colonnes séparées par des points-virgules**, dont l'en-tête est rappelé
 en première ligne du fichier :
 
@@ -781,8 +777,8 @@ aussi à nommer les visuels), `Title` (ce qui s'affiche) et `Emulator` (le nom
 d'un fichier de `C:\Racecab\AttractPlus\emulators`). La colonne 14,
 `AltRomname`, sert aux jeux lancés par un script dédié.
 
-> **Note :** chaque liste existe en `.txt` et en `.csv`, avec un contenu
-> identique. Modifiez les deux, ou copiez l'un sur l'autre.
+> **Note :** AttractMode Plus ne lit que le `.txt`. Certaines listes ont aussi un
+> `.csv` au contenu identique, pour un tableur : modifiez alors les deux.
 
 Le choix de l'émulateur se fait dans la troisième colonne : c'est le nom
 d'un fichier de `C:\Racecab\AttractPlus\emulators`, qui décrit à son tour
@@ -816,26 +812,26 @@ vide** : si vous supprimez une liste, supprimez aussi son bloc.
 
 ## Configuration BackForceFeeder
 
-Ajouter un nouveau control set en duplicant un existant.
+Ajouter un nouveau control set en dupliquant un existant, de préférence un jeu du
+même émulateur. Le début du nom dit l'émulateur : `MAME-`, `Keisho-`,
+`Supermodel-`, `Flycast-`, `HL-` (hikaruloader), `LinL-` (linuxloader), `WinL-`
+(windowsloader).
 
-Pour automatiquement détecter le jeu dans le BFF, préciser soit le nom de 
-l'exécutable et le titre de la fenetre principale, soit dans le fichier .bat 
-ajouter un TITLE avec un titre unique ou le nom du fichier .bat. Dans ce cas,
-dans le BFF, indiquer `conhost|cmd` dans l'exe, et en nom de fenetre ce que 
-vous avez mis en TITLE de votre .bat (en général nom du fichier .bat).
+Le BFF reconnaît le jeu au titre de la console de son lanceur. Dans la détection
+du control set, indiquer `conhost|cmd` comme programme et `*[nom]-<Émulateur>*`
+comme titre de fenêtre, par exemple `*[SR3]-WindowsLoader*`.
 
-Lancer le jeu via le .bat et verifier que le BFF bascule vers le control set
-(vous devez avoir coché l'autodetection dans App&Hardware pour que cela marche).
-
+Lancer le jeu et vérifier que le BFF bascule vers le control set (vous devez
+avoir coché l'autodetection dans App&Hardware pour que cela marche).
 
 # Pour ajouter un jeu MULTI
 
 Procéder exactement comme en 1P, mais dans les listes et avec les émulateurs
 du mode link, dont le nom se termine par `Multi`.
 
-Penser à faire un lanceur différent si besoin pour distinguer le 1P du MULTI :
-par convention, `Run<Ému>Game.cmd` en solo et `Run<Ému>LinkGame.cmd` en link,
-dans le dossier `<Ému> LINK` de l'émulateur.
+Le lanceur link est `Run<Ému>LinkGame.cmd`, dans le dossier `<Ému> LINK` de
+l'émulateur (dans `Hikaruloader` pour Hikaruloader). Un jeu PC demande aussi sa
+ligne dans ce lanceur.
 
 En résumé :
 
@@ -844,18 +840,22 @@ En résumé :
 en solo.
 
 2) Ajouter la ligne du jeu dans la liste MULTI correspondante, par exemple
-`C:\Racecab\AttractPlus\romlists\SupermodelMulti.txt` (et son `.csv`), en
+`C:\Racecab\AttractPlus\romlists\SupermodelMulti.txt`, en
 mettant dans la colonne `Emulator` le nom de l'émulateur link, par exemple
 `SupermodelMulti`.
 
 3) Vérifier que l'affichage correspondant existe dans
 `C:\Racecab\AttractPlus\config\displays.cfg`.
 
-4) Si besoin, configurer le BFF pour détecter votre lanceur ou votre jeu et
-configurer les contrôles, les lampes ou le retour de force.
+4) Rien à ajouter dans le BFF si le jeu existe en solo : le titre de la console
+est le même en link, donc le control set aussi.
+
+5) Faire au menu de service les réglages de link du jeu (numéro de cabine, maître
+ou esclave) sur chaque borne, puis les figer dans les modèles (voir *Préparer un
+disque à cloner*).
 
 > **Note :** l'identité de cabine (cabine 1, cabine 2, …) ne se choisit pas
-> dans la liste mais dans `C:\Racecab\Utils\set_cab_id.bat`, et le joueur
+> dans la liste mais avec `C:\Racecab\Utils\SetCabinet.bat`, et le joueur
 > choisit solo ou link en prenant la liste Single ou la liste Multi.
 
 
@@ -865,15 +865,22 @@ L'ordre d'affichage est celui des lignes dans la romlist : pour réordonner,
 déplacez les lignes dans le fichier ; pour cacher un jeu, mettez un `#` en
 début de ligne.
 
-Les listes sont dans `C:\Racecab\AttractPlus\romlists`, une par affichage —
-`Model3Supermodel.txt`, `Naomi.txt`, `MAME3D.txt`, `ArcadeLoaders.txt`, les listes par émulateur (`Keisho.txt`, `Supermodel.txt`, `Flycast.txt`, `Hikaruloader.txt`, menu `Emulators.txt`), et leur
-équivalent `...Multi.txt` pour le mode link. Chaque liste existe aussi en
-`.csv`, au contenu identique : **modifiez les deux**.
+Les listes sont dans `C:\Racecab\AttractPlus\romlists`, une par affichage :
+`Keisho.txt`, `Supermodel.txt`, `Flycast.txt`, `Hikaruloader.txt`, `MAME3D.txt`,
+`MAME2D.txt`, `ArcadeLoaders.txt` (les jeux PC des deux chargeurs), `Other.txt`,
+`Bike3D.txt`, `Bike2D.txt`, et leur équivalent `...Multi.txt` pour le mode link.
 
-Faites une sauvegarde avant d'éditer. Les listes `Bike3D_<résolution>.txt` et
-`ArcadeLoaders_<résolution>.txt` sont des variantes par résolution, utilisées
-quand le moniteur ne permet pas tous les jeux : si vous ajoutez un jeu, pensez
-à le faire dans la variante correspondant à vos résolutions.
+| Menu | Entrées |
+|---|---|
+| Main | Single, Multi, Bike Main, arrêt et redémarrage du PC |
+| Single | Sega Model 1-2-3 (Keisho, Supermodel), Sega Naomi (Flycast, Hikaru loader), Arcade PC loaders, MAME 3D, MAME 2D, Other, Raw versions |
+| Multi | Sega Model 1-2-3, Naomi, Arcade PC loaders multi, MAME, Other, Raw Multi |
+| Bike Main | les motos, en solo et en multi ; elles ne sont pas dans les menus des voitures |
+
+Faites une sauvegarde avant d'éditer. `Bike3D.txt` et `ArcadeLoaders.txt` sont
+réécrites à chaque changement de résolution depuis leurs variantes
+`Bike3D_<résolution>.txt` et `ArcadeLoaders_<résolution>.txt` : faites vos
+changements **aussi dans les variantes**, sinon ils seront perdus.
 
 
 # Configuration du BackForceFeeder
@@ -881,7 +888,8 @@ quand le moniteur ne permet pas tous les jeux : si vous ajoutez un jeu, pensez
 Le logiciel BackForceFeeder est pré-installé et possède une configuration par
 défaut pour la plupart des jeux en mode shifter Up/Down et 2x View Buttons.
 
-Le logiciel nécessite un fichier `licence.dat` pour être activé, qui est fourni
+Le logiciel nécessite un fichier de licence (`license-XXXXXX.dat`), propre à
+chaque PC, pour être activé. Il est fourni
 sur demande par email à `bff.register@gmail.com` en indiquant votre ID de
 machine et en joignant un don paypal à la même adresse email (un minimum de 20€
 par machine est demandé).
@@ -900,17 +908,18 @@ fonctionne, il faut d'abord le fermer pour pouvoir modifier les fichiers.
 
 ## Configuration de vos boutons/axes
 
-Pour configurer les contrôles pour votre propre panel/cablage, le mieux est 
+Pour configurer les contrôles pour votre propre panel/cablage, le mieux est
 de ne changer que le mapping des boutons par type d'émulateur (MAME, Keisho,
-Supermodel, TP), puis d'utiliser la page "Explorer" de ControlSet pour 
-copier-coller uniquement le mapping des entrées brutes, et/ou le calibrage 
+Supermodel, chargeurs), puis d'utiliser la page "Explorer" de ControlSet pour
+copier-coller uniquement le mapping des entrées brutes, et/ou le calibrage
 des axes vers plusieurs ControlSets simultanément.
 
 Des ensembles de jeux de paramètres ont été créés pour différents panels.
 Le dossier `C:\Users\Racecab\Documents\BackForceFeeder\` contient plusieurs
 sous dossiers dont le nom commence par `ControlSets-XXX`.
-Après avoir éteint le BackForceFeeder, vous pouvez effacer le dossier ControlSets-XXX`
-et le remplacer par un autre dossier qui correspond à votre panel.
+Après avoir fermé le BackForceFeeder, vous pouvez remplacer le dossier
+`ControlSets` par une copie du dossier `ControlSets-XXX` qui correspond à votre
+panel.
 Vous pouvez ensuite relancer le BackForceFeeder et faire le calibrage des axes
 sur l'ensemble de paramètres `Default` et le dupliquer sur tous les autres ensemble
 de paramètres.
@@ -920,9 +929,9 @@ de paramètres.
 
 ## Correspondance des boutons et des axes
 
-Tous les émulateurs de l'image partagent la même convention, relevée dans
-leurs propres configurations (les `cfg` par jeu de MAME, `Supermodel.ini`,
-`keisho.ini`, les `mappings` de Flycast) :
+Tous les émulateurs et les deux chargeurs partagent la même convention (les
+`cfg` par jeu de MAME, `Supermodel.ini`, `keisho.ini`, les `mappings` de Flycast,
+les `controls.ini` des chargeurs) :
 
 | Entrée vJoy | Rôle |
 |:--|:--|
@@ -930,51 +939,41 @@ leurs propres configurations (les `cfg` par jeu de MAME, `Supermodel.ini`,
 | bouton 2 | **test** |
 | bouton 3 | **service** |
 | bouton 4 | **départ** (start) |
-| boutons 5 à 8 | vitesses, vues, selon le jeu |
+| boutons 5 à 8 | vues 1 à 4, ou autres boutons du jeu (frein à main, nitro…) |
+| bouton 9 | rapport supérieur (levier vers le haut) |
+| bouton 10 | rapport inférieur (levier vers le bas) |
+| boutons 11 à 16 | autres boutons du jeu (musique sur le 12…) |
+| bouton 17 | point mort |
+| bouton 18 | marche arrière |
+| boutons 19 à 24 | rapports 1 à 6 d'une grille en H |
 | axe X | volant, 0,5 au centre |
 | axe Y | accélérateur, 0,5 au repos, 0 à fond |
 | axe Z | frein, 0,5 au repos, 0 à fond |
 
-> **ATTENTION :** les boutons 2 et 3 ouvrent le menu de réglage du jeu. Un
-> script de test automatique ne doit jamais les presser.
+Les boutons vJoy se comptent à partir de 1, comme dans le BFF. Les `controls.ini`
+des chargeurs les comptent à partir de 0 : le bouton 1 y est `JOY0_BUTTON_0`.
 
-## Un jeu qui plante bloque tous les suivants
+> **ATTENTION :** les boutons 2 et 3 ouvrent le menu de réglage du jeu.
 
-Quand un jeu plante, Windows ouvre une boîte d'erreur qui appartient au
-processus système `csrss`. Tant qu'elle n'est pas acquittée :
+## Un jeu qui plante peut bloquer les suivants
 
-- le processus du jeu **reste vivant et bloqué** dessus, et peut garder la
-  main sur l'affichage — y compris en laissant le bureau dans la résolution
-  du jeu ;
-- **les erreurs suivantes font la queue derrière** : les jeux lancés ensuite
-  échouent sans rien afficher d'exploitable, souvent avec un
-  `D3DERR_DEVICELOST` (`0x88760868`).
+Quand un jeu plante, Windows ouvre une boîte d'erreur au premier plan. Tant
+qu'elle n'est pas fermée, le jeu peut rester en mémoire et garder la main sur
+l'affichage ; les jeux lancés ensuite échouent alors sans message visible.
 
-Sur une borne laissée seule, un seul plantage non acquitté suffit donc à faire
-tomber tout ce qui suit, sans message visible. **KO Drive le fait de façon
-reproductible** à la fin de chaque partie.
-
-Le remède, s'il y a plusieurs boîtes, est de les acquitter une par une : la
-touche **Entrée** valide les boîtes de DLL (`FFBBlaster.dll` et consorts), la
-touche **Échap** ferme les « Erreur d'application ». Puis vérifier qu'il ne
-reste pas de processus de jeu, et remettre la résolution avec le script
-`Utils\SetLCD_1920x1080p.bat`.
+Fermez les boîtes une par une (bouton OK), vérifiez qu'il ne reste pas de
+processus de jeu, et remettez au besoin la résolution avec le script `SetXXX.bat`
+de votre écran. Le journal de l'émulateur, dans `C:\Racecab\Saves`, dit souvent
+ce qui s'est passé.
 
 ## Jeux Model 2 — Keisho
 
-### `link_cabinet_index` ne sert à rien
+### `link_cabinet_index` ne règle pas le link
 
-Le fichier `keisho.ini` contient un champ `link_cabinet_index`. **Il n'a
-aucun effet sur le link.** Vérifié dans le code (`src/main.cpp`,
-`configure_cabinet_link`) : il n'est lu qu'à deux endroits, le champ
-« Cabinet number » de l'interface graphique et une ligne de journal INFO. Il
-n'atteint ni la COMM board ni la ROM. Le mettre à 2 pour la cabine 2 ne change
-que cette ligne de journal — l'essai a été fait sur la borne, l'écran du jeu
-affichait toujours `CAR NUMBER 1`.
-
-> La convention retenue dans `cabinets.csv` est donc celle que le code
-> documente : **0-based**, soit `0` en solo, `0` pour la cabine 1 et `1` pour
-> la cabine 2. Ce n'est qu'un marqueur de journal.
+Le champ `link_cabinet_index` de `keisho.ini` n'est qu'un marqueur : il apparaît
+dans l'interface graphique et dans le journal, et n'atteint ni la carte de
+communication ni le jeu. Build-Config y écrit `0` pour la cabine 1, `1` pour la
+cabine 2.
 
 ### D'où vient réellement MASTER / SLAVE
 
@@ -988,7 +987,7 @@ et le jeu reste indéfiniment sur `NETWORK CHECKING`.
 
 ### Régler la cabine 2 en esclave (menu de service)
 
-À faire **une fois par cabine et par jeu**, sur la cabine 2 :
+C'est déjà fait dans les modèles de l'image. Pour un nouveau jeu, sur la cabine 2 :
 
 1. Lancer le jeu depuis le dossier `Keisho LINK`.
 2. Bouton **TEST** (bouton 2 du panneau) → `TEST MODE`.
@@ -1007,7 +1006,7 @@ Les touches du menu sont rappelées en bas de l'écran : `GREEN` curseur haut,
 
 ### La NVRAM porte le nom du SET CHARGÉ, pas celui du raccourci
 
-`saves\<set>.nv` et `saves\<set>.eeprom`. La liste Multi lance `daytonas`
+`<set>.nv` et `<set>.eeprom`. La liste Multi lance par exemple `daytonas`
 (Daytona USA Saturn Ads), donc le fichier est `daytonas.nv` — et **pas**
 `daytona.nv`, qui appartient à un autre set. Se tromper de fichier fait croire
 à une configuration en place alors que le jeu démarre aux valeurs d'usine.
@@ -1023,7 +1022,7 @@ fermé**, et vérifier après coup si le réglage compte.
 ### Le dossier de ROMs : `rom_dir`, et rien d'autre
 
 **C'est `rom_dir` de `keisho.ini` qui décide**, et il vaut `..\MameRoms`.
-Le `rompath` déclaré dans `AttractPlus\emulators\Sm2.cfg` ne sert qu'au
+Le `rompath` déclaré dans `AttractPlus\emulators\Keisho.cfg` ne sert qu'au
 balayage des listes de jeux par AttractPlus : **il n'a aucun effet au
 lancement**, puisque le lanceur passe seulement `--game <rom>` et laisse
 l'émulateur résoudre le chemin.
@@ -1039,28 +1038,13 @@ Deux conséquences utiles :
   révision en moins ne gênent pas. Inutile donc de conclure d'une liste de
   noms qu'un romset est incomplet : seul le log le dit.
 
-### Jeux qui ne démarrent pas
+### Diagnostiquer un jeu qui ne démarre pas
 
-`manxtt` et `manxttc` (Manx TT SuperBike) : il manque réellement
-`epr-18643*.7` (région `cpu4`, CRC32 `0x7166fca7`) dans l'archive. Le log
-est sans ambiguïté :
-
-```
-[ERROR] missing required ROM: 'epr-18643.7' (CRC32 0x7166fca7), region 'cpu4'
-[ERROR] 'manxttc' cannot be loaded: 1 required ROM file(s) missing
-```
-
-Il faut un romset MAME plus récent qui contienne ce dump. Rien à corriger
-dans l'émulateur ni dans la configuration.
-
-> **Comment diagnostiquer un jeu qui ne démarre pas** : lancer
-> `keisho.exe --game <rom> --log-level debug` depuis le dossier de
-> l'émulateur et lire la sortie. Keisho **n'ouvre jamais de boîte de
-> dialogue** : il écrit des lignes `[ERROR] …` et quitte avec le code 1.
-> Une boîte « Fatal Error » visible à l'écran vient donc d'autre chose —
-> méfiance en particulier avec les boîtes d'erreur Windows orphelines, qui
-> appartiennent à `csrss`, survivent au processus qui les a provoquées et
-> restent affichées par-dessus les jeux suivants.
+Lancer `keisho.exe --game <rom> --log-level debug` depuis le dossier de
+l'émulateur et lire la sortie. Keisho **n'ouvre jamais de boîte de dialogue** :
+il écrit des lignes `[ERROR] …` (ROM manquante, avec son CRC32 et sa région) et
+quitte avec le code 1. Une boîte « Fatal Error » visible à l'écran vient donc
+d'autre chose, en général d'un jeu lancé avant.
 
 ## Jeux Model 3 — Supermodel
 
@@ -1074,30 +1058,21 @@ séquence ou directement un shifter H4 via le decodeur du BFF.
 
 Comme Keisho et Flycast, Supermodel n'a qu'un gabarit,
 `Supermodel\Config\Supermodel.ini.template`, partagé par `Supermodel`
-(identité `_single`) et `Supermodel LINK` (cabine de la machine). **Tout** y
-est, plus rien ne passe en ligne de commande : les lanceurs écrivent
-seulement `supermodel.exe %GAME%`.
+(identité `_single`) et `Supermodel LINK` (cabine de la machine). Tous les
+réglages y sont ; les lanceurs ne passent que le dossier d'écriture et le jeu :
+`supermodel.exe -write-dir="…" ../MameRoms/<jeu>.zip -game=<jeu>`.
 
-| Clés de `[ Global ]` | Valeur | Ancienne option |
-|---|---|---|
-| `Network`, `PortIn`, `PortOut`, `AddressOut` | `cabinets.csv` : `LINK_ACTIF`, `PORT_LOCAL`, `PORT_SUIVANT`, `IP_SUIVANTE` | — |
-| `XResolution`, `YResolution` | `resolutions.csv` : `LARGEUR`, `HAUTEUR` | `-res=L,H` |
-| `FullScreen`, `BorderlessFullScreen`, `Stretch` | `resolutions.csv` : `ETIRER` (super-résolution) | `-borderless-fullscreen -stretch` |
-| `WideScreen`, `WideBackground` | `resolutions.csv` : `SUPERMODEL_LARGE` (16:9) | `-wide-screen -wide-bg` |
-| `UpscaleMode` | `resolutions.csv` : `SUPERMODEL_UPSCALE` (2 en 16:9, 0 sinon) | `-upscalemode=2` |
-| `Throttle = false`, `ShowFrameRate = true`, `InputSystem = "dinput"`, `ForceFeedback = true`, `Outputs = "net"` | fixes | `-no-throttle -show-fps -input-system=dinput -force-feedback -outputs=net` |
+| Clés de `[ Global ]` | Valeur |
+|---|---|
+| `Network`, `PortIn`, `PortOut`, `AddressOut` | `cabinets.csv` : `LINK_ACTIF`, `PORT_LOCAL`, `PORT_SUIVANT`, `IP_SUIVANTE` |
+| `XResolution`, `YResolution` | `resolutions.csv` : `LARGEUR`, `HAUTEUR` |
+| `Stretch` | `resolutions.csv` : `ETIRER` (super-résolution) |
+| `WideScreen`, `WideBackground` | `resolutions.csv` : `SUPERMODEL_LARGE` (16:9) |
+| `UpscaleMode` | `resolutions.csv` : `SUPERMODEL_UPSCALE` (2 en 16:9, 0 sinon) |
+| `FullScreen`, `BorderlessFullScreen`, `InputSystem`, `ForceFeedback`, `Outputs = "net"` (port 8000, vers BFF) | fixes |
 
-Vérifié le 27/10/2026 : pour les 12 résolutions et les 5 identités, la
-configuration effective est la même qu'avec les anciennes options ; sans
-aucune option, Supermodel démarre en 1920x1080 et ouvre le port 8000 vers BFF.
-Hors super-résolution, `FullScreen` reste à `false` comme avant (aucune option
-ne le mettait).
-
-Le `Supermodel.ini` du solo est donc lui aussi réécrit par Build-Config (avant
-le 27/10/2026, il était fixe) : un réglage enregistré par le menu Tab de
-Supermodel ne survit pas au passage suivant de Build-Config, il faut le
-reporter dans le gabarit. Le dossier d'écriture (`seed_writedir.ps1`) part
-lui aussi de ce gabarit ; il n'y a plus de `Supermodel_link_cabN.ini`.
+Un réglage enregistré par le menu Tab de Supermodel ne survit pas au passage
+suivant de Build-Config : le reporter dans le gabarit.
 
 ### Carte réseau SIMULÉE, jamais émulée
 
@@ -1110,37 +1085,22 @@ boguée et ne s'apparie pas. Chaque instance écoute sur `PortIn` et se connecte
 
 Une **somme de contrôle** protège l'enregistrement de réglages dans la NVRAM :
 modifier un seul octet, même un zéro de bourrage sans aucun sens, fait
-retomber le jeu aux valeurs d'usine (cabine 1, maître, solo) en recalculant la
-somme. Vérifié sur `scudplus` et sur `srally2`.
+retomber le jeu aux valeurs d'usine (cabine 1, maître, solo).
 
 La bascule de mode et d'ID se fait donc **en choisissant le dossier de NVRAM**
 (`NVRAM_link_cab1`, `NVRAM_link_cab2`, `NVRAM_single`), jamais en écrivant
 dans les fichiers. La table `Utils\config\nvram-link-offsets.csv` documente où
 sont ces champs, **en lecture seule**.
 
-Attention, **le dossier `NVRAM` en place de `Supermodel LINK` ne correspond à
-aucune des trois variantes enregistrées.** Relevé le 21/10/2026 :
-
-| Comparaison | Fichiers qui diffèrent |
-|---|---|
-| `NVRAM` vs `NVRAM_link_cab1` | 6 |
-| `NVRAM` vs `NVRAM_link_cab2` | 10 |
-| `NVRAM` vs `NVRAM_single` | 11 |
-
-Les six qui ont dérivé sont exactement les jeux à mode link : `daytona2`,
-`harleya`, `lemans24`, `scud`, `scudplus`, `srally2`. Les dates le confirment,
-le `NVRAM` en place est du 24/05/2024 et les variantes du 14/03/2024 : des
-parties ont été jouées en link et ont réécrit la NVRAM sur place, sans que la
-variante correspondante soit rafraîchie. C'est committé tel quel.
-
-Conséquence : **ne jamais prendre `NVRAM` comme source.** Toute recopie part
-des dossiers de variantes. Dans `Emulators\Supermodel`, le mode single, il n'y
-a que `NVRAM` et `NVRAM_single`, et les deux sont identiques.
+**Ne jamais prendre `NVRAM` comme source** : les parties y réécrivent leurs
+réglages et leurs temps. Toute recopie part des dossiers de variantes
+(`NVRAM_single`, `NVRAM_link_cabN`), que Build-Config pose dans `NVRAM`.
 
 ### La NVRAM porte le nom du set chargé
 
-Un zip mergé ou un lanceur visant le parent fait charger un autre set que
-celui qu'on croit : `scud.zip` charge `scudau`, `harley.zip` charge `harleya`.
+Un zip à plusieurs jeux charge le set qui porte son nom : `scud.zip` charge
+`scud`. Une exception : `harley.zip` ne contient que `harleya`, sa NVRAM est donc
+`harleya.nv`.
 Seul `Supermodel.log` dit la vérité. Configurer le mauvais set revient à ne
 rien configurer.
 
@@ -1152,169 +1112,42 @@ perd les changements du menu de service.
 ### L'écran de synchronisation passe AVANT le menu de service
 
 Pour configurer un jeu link, il faut le démarrer en solo : sinon il attend son
-partenaire et l'on n'atteint jamais le menu.
+partenaire et l'on n'atteint jamais le menu. Recopier ensuite la NVRAM réglée
+dans le modèle de la cabine, `Supermodel LINK\NVRAM_link_cabN`.
 
-### Un compteur de FFB a zero ne veut pas dire « pas de retour de force »
+### Le dossier d'écriture (`-write-dir`)
 
-Les lanceurs utilisent `-input-system=dinput -force-feedback`, donc un retour
-de force DirectInput sur le peripherique vJoy. Mais **compter les paquets
-mesure a quel point la force VARIE, pas si le canal fonctionne.**
-
-Keisho ne renvoie la force que si elle change d'au moins 256/32767, soit
-0,8 % (`worth_sending` dans `input.cpp`). Supermodel se comporte de meme. Or
-toute la force depend de la position du volant : ressort de panneau, ressorts
-et freins de la drive board. **Volant immobile, la force est constante, donc
-aucun paquet n'est emis meme quand tout marche parfaitement.**
-
-Consequence pour toute mesure automatisee : il faut faire **bouger l'axe X**
-pendant la fenetre de mesure, sinon on ne mesure rien. Et il faut verifier par
-une capture d'ecran que la partie a reellement demarre.
-
-Ordres de grandeur mesures sur borne, sur 20 secondes avec balayage du volant :
-
-| Situation | Paquets |
-|---|---|
-| jeu en demo, ou volant immobile | 0 a quelques-uns |
-| en course, volant qui balaye | 50 a 2 000 |
-| maximum theorique (une mise a jour par image a 57,5 Hz) | environ 1 150 |
-
-Une note anterieure affirmait ici que **Le Mans 24 roulait sans emettre aucun
-paquet DirectInput**. C'etait faux, et c'etait un defaut du harnais de mesure
-et non du jeu : avec balayage du volant il en emet **353**. Deux autres erreurs
-du meme genre ont ete corrigees le 22/10/2026 — Over Rev, Touring Car et Super
-GT 24h donnaient zero parce qu'ils restaient bloques sur leur ecran de choix de
-mode, qui se pilote AU VOLANT (« STEERING WHEEL TO SELECT / GASPEDAL TO
-DECIDE » s'affiche a l'ecran) ; avec le balayage ils donnent 98 a 122.
-
-### Le dossier d'écriture unique (`-write-dir`)
-
-Pour les bornes sous UWF, la release du 21/10/2026 (`git-5792b52`) accepte
-`-write-dir=<chemin>` sur la ligne de commande, ou la clé `WriteDirectory`
-dans la section `[Global]` du `Supermodel.ini` d'origine — la ligne de
-commande gagne. Rien n'est alors écrit dans le dossier de l'émulateur, ni dans
-celui des ROMs, ni dans `%APPDATA%` ou `%TEMP%` :
+Les lanceurs passent `-write-dir=C:\Racecab\Saves\supermodel_single`, ou
+`supermodel_link_cabN` en link, dès que `Utils\set_writedir.bat` donne une racine
+(`WRITEDIR_ROOT`, actif sur l'image). Rien n'est alors écrit dans le dossier de
+l'émulateur, ni dans celui des ROMs, ni dans `%APPDATA%` ou `%TEMP%` :
 
 - les réglages dans `<WRITE_DIR>\Config\Supermodel.ini` ;
 - les fichiers de chaque jeu dans `<WRITE_DIR>\<romset>\`, avec `NVRAM\`,
   `Saves\` pour les états, les captures et les vidages de débogage ;
 - le journal dans `<WRITE_DIR>\Supermodel.log`.
 
-**Il faut TROIS dossiers, pas deux.** La NVRAM **et** le `Supermodel.ini`
-portent tous les deux l'identité de cabine — `NVRAM_link_cab1` et
-`NVRAM_link_cab2` diffèrent sur chaque fichier, et les deux `.ini` diffèrent
-par `AddressOut`. Comme le write-dir contient désormais les deux, il doit
-porter les deux axes :
+Il y a un dossier par identité, parce que la NVRAM **et** le `Supermodel.ini`
+portent tous les deux l'identité de cabine.
 
-```
-C:\Racecab\Saves\supermodel_single
-C:\Racecab\Saves\supermodel_link_cab1
-C:\Racecab\Saves\supermodel_link_cab2
-```
+**Le dossier d'écriture gagne.** Il est lu en premier : dès que
+`<WRITE_DIR>\<romset>\NVRAM\<romset>.nv` existe, la NVRAM en place dans le dossier
+de l'émulateur n'a plus d'effet sur ce jeu. C'est pourquoi Build-Config vide le
+sous-dossier de `Saves` quand il pose des NVRAM, et y efface le `Supermodel.ini`
+périmé (cible `STALE`). Au lancement suivant, Supermodel l'amorce lui-même depuis
+son dossier. Le sous-dossier porte le nom du set **chargé**.
 
-C'est la même convention que les lanceurs `Mame LINK`, qui font déjà
-`-nvram_directory nvram%CAB_ID%`.
+#### Lire le journal pour savoir ce qui a servi
 
-#### L'amorçage est obligatoire
-
-Au premier lancement, Supermodel recopie de lui-même le
-`Config\Supermodel.ini` du dossier de l'émulateur et lit la NVRAM dans le
-dossier `NVRAM` en place. **On ne s'appuie pas sur cette recopie**, pour deux
-raisons :
-
-1. Le `Config\Supermodel.ini` en place est celui d'une seule identité, celle
-   de la machine. Les write-dir partiraient du même `.ini` et toutes les
-   cabines auraient la même adresse réseau.
-2. Le `NVRAM` en place n'est pas fiable comme source, voir plus haut.
-
-`Utils\seed_writedir.ps1` amorce donc un dossier par ligne de `cabinets.csv`
-(single, cab1 à cab4), depuis les modèles de NVRAM et un `Supermodel.ini`
-produit pour cette identité à partir du gabarit
-`Supermodel\Config\Supermodel.ini.template`, avec les mêmes tables que
-Build-Config (la résolution est celle en place). Il n'y a plus de
-`Supermodel_link_cabN.ini` (retirés le 27/10/2026). Un write-dir amorcé garde
-la résolution du moment : après un changement de résolution, le réamorcer
-(`-Force`, qui réécrit aussi ses NVRAM).
-
-```bat
-powershell -ExecutionPolicy Bypass -File C:\Racecab\Utils\seed_writedir.ps1 -WhatIf
-powershell -ExecutionPolicy Bypass -File C:\Racecab\Utils\seed_writedir.ps1
-powershell -ExecutionPolicy Bypass -File C:\Racecab\Utils\seed_writedir.ps1 -Verifier
-```
-
-`-Verifier` affiche, pour chacun, la ligne `AddressOut` du `.ini`, le
-nombre de NVRAM et l'écart par rapport à la variante source. Un second passage
-sans `-Force` ne réécrit rien. `Games.xml` et `Music.xml` ne sont pas copiés :
-Supermodel les lit dans le write-dir s'ils y sont, sinon à leur emplacement
-d'origine, et mieux vaut ne pas les dupliquer.
-
-#### L'interrupteur
-
-`Utils\set_writedir.bat` porte `WRITEDIR_ROOT`, **vide par défaut**. Tant
-qu'il est vide, rien ne change : chaque émulateur écrit dans son dossier et la
-bascule reste assurée par l'échange de dossiers de Build-Config. Les lanceurs
-Supermodel ne passent pas encore `-write-dir=` : à leur ajouter (après
-`%GAME%`) le jour où on l'active ; il n'y a plus de `supermodel_options.bat`.
-
-Pour activer :
-
-```bat
-set WRITEDIR_ROOT=C:\Racecab\Saves
-```
-
-puis déclarer l'exclusion UWF, qui doit rester la seule du disque :
-
-```bat
-uwfmgr file add-exclusion C:\Racecab\Saves
-```
-
-#### Le write-dir gagne, il ne cohabite pas
-
-Point important, vérifié dans le code par la session qui maintient le fork :
-**le write-dir est lu en premier.** Dès que `<WRITE_DIR>\<romset>\NVRAM\<romset>.nv`
-existe, l'échange de dossiers de Build-Config n'a plus **aucun** effet sur la
-NVRAM de ce jeu. Même chose pour le `.ini` dès que
-`<WRITE_DIR>\Config\Supermodel.ini` existe.
-
-Les deux mécanismes peuvent donc rester en place côte à côte, mais ils ne sont
-pas tous les deux actifs : l'un masque l'autre, silencieusement. Tant que
-l'interrupteur n'est pas renseigné, en revanche, l'exe se comporte exactement
-comme avant.
-
-#### Lire le journal pour savoir lequel a servi
-
-Avec un write-dir, **le journal n'est plus celui de l'émulateur** mais
-`<WRITE_DIR>\Supermodel.log` ; celui du dossier de l'émulateur reste l'ancien,
-figé. Trois lignes disent tout :
-
-| Ligne | Ce qu'elle dit |
+| Ligne de `<WRITE_DIR>\Supermodel.log` | Ce qu'elle dit |
 |---|---|
-| `Write directory: ... (settings: ...)` | en tête : l'interrupteur est bien pris, et quel `.ini` sert |
-| `Loaded NVRAM from '...'` | **chemin absolu avec des `/`** → la NVRAM vient du write-dir ; **chemin relatif** (`NVRAM/daytona2.nv`) → elle vient du dossier habituel |
-| `Saved NVRAM to '...'` | où elle a été écrite à la sortie ; avec un write-dir, toujours lui |
+| `Write directory: ... (settings: ...)` | en tête : le dossier d'écriture est bien pris, et quel `.ini` sert |
+| `Loaded NVRAM from '...'` | **chemin absolu avec des `/`** → la NVRAM vient du dossier d'écriture ; **chemin relatif** (`NVRAM/daytona2.nv`) → elle vient du dossier de l'émulateur |
+| `Saved NVRAM to '...'` | où elle a été écrite à la sortie |
 
 Attention au cas muet : **si aucun fichier n'est trouvé, aucune ligne n'est
-écrite** — le message d'erreur est commenté dans le code d'origine — et le jeu
-démarre sur une NVRAM vierge, donc cabine 1, maître, solo. Une absence de
-ligne `Loaded NVRAM from` n'est donc pas un détail.
-
-#### Le sous-dossier porte le nom du set CHARGÉ
-
-Le nom du sous-dossier est celui du set réellement chargé, pas celui du zip.
-`scud.zip` chargeant `scudau`, c'est `<WRITE_DIR>\scudau\` qui sert, pas
-`<WRITE_DIR>\scud\`. C'est le même piège que plus haut. L'amorçage crée un
-dossier par fichier `.nv` présent dans la variante, les treize, donc il couvre
-le set qui sera chargé quel qu'il soit.
-
-#### Ne pas installer le `Games.xml` de la release
-
-La release en apporte un qui diffère de celui de l'image : trois entrées de
-plus, aucune en moins. Ces trois-là sont **un seul jeu**, `pro1000` — la carte
-Pro-1000 seule, venue de la fusion amont `ddbc306` — avec ses deux régions
-`cpu_rom` et `init_rom`. Aucun jeu Model 3 ne s'en sert, et le nouvel exe n'en
-a pas besoin pour les jeux de course. On garde donc celui de l'image, d'autant
-que ce fichier décide quel set est chargé, donc quelle NVRAM et quel
-sous-dossier du write-dir servent.
-
+écrite**, et le jeu démarre sur une NVRAM vierge, donc cabine 1, maître, solo.
+Une absence de ligne `Loaded NVRAM from` n'est donc pas un détail.
 
 
 ## Jeux Naomi — Flycast
@@ -1346,19 +1179,16 @@ plusieurs cartes (F355 Twin, F355 Twin 2, Sega Driving Simulator) relancent
 eux-mêmes d'autres Flycast avec leurs seules options, qui ne lisent que
 `emu.cfg`.
 
-**Ligne de commande.** Il n'y a plus de `flycast_options.bat`. Les lanceurs
-`RunFlycast*.cmd` forcent seulement le plein écran, à chaque lancement :
-`flycast.exe -config window:fullscreen=yes %GAME%`. Une valeur passée en
-`-config` n'est jamais enregistrée : un plein écran décoché dans le menu de
+**Ligne de commande.** Les lanceurs `RunFlycast*.cmd` forcent le plein écran à
+chaque lancement et passent le dossier d'écriture :
+`flycast.exe -config window:fullscreen=yes --write-dir "…" <jeu>`. Une valeur
+passée en `-config` n'est jamais enregistrée : un plein écran décoché dans le menu de
 Flycast revient au lancement suivant. La sortie réseau que lit BFF
 (`NetworkOutput = yes`, section `[network]`) est **toujours activée dans
-`emu.cfg`**, par les six gabarits.
+`emu.cfg`**, par son gabarit.
 
 > **Les options avant le jeu.** Flycast prend le premier argument qui n'est
-> pas une option pour le jeu et **ignore tout ce qui suit**. Jusqu'au
-> 27/10/2026, les lanceurs écrivaient `flycast.exe %GAME% %FLYCAST_OPTIONS%`,
-> et aucune option de l'ancien `flycast_options.bat` n'était appliquée ; seuls
-> les `emu.cfg` par résolution faisaient le travail.
+> pas une option pour le jeu et **ignore tout ce qui suit**.
 
 **NVRAM.** Le solo a son modèle, `Flycast\data_single\` (les `.nvmem`,
 `.nvmem2` et `.eeprom`), reposé dans `data\` par Build-Config comme
@@ -1366,137 +1196,64 @@ Flycast revient au lancement suivant. La sortie réseau que lit BFF
 et les cartes VMU de `data\` n'y sont pas et ne sont jamais touchés. Les
 modèles du link sont dans `Flycast LINK\data_link_cab1\` à `data_link_cab4\`.
 
-Les douze jeux de la liste Multi démarrent sur les deux
-cabines ; le retour de force y est présent mais faible (quelques paquets),
-sauf `ftspeed` et `maxspeed` qui n'en produisent pas.
+**Link.** La cabine 1 est le serveur, les autres s'y connectent. Deux cas
+particuliers :
+
+- **Maximum Speed** (Atomiswave) se relie par le câble de combat de la carte :
+  le lanceur link ajoute pour lui `-config network:BattleCable=yes` ;
+- **Initial D 3** ne se relie pas de façon fiable : si les bornes ne démarrent pas
+  presque au même instant, le jeu reste bloqué à la vérification du réseau.
+
+## Jeux Hikaru, Gaelco et Naomi — Hikaruloader
+
+Hikaruloader fait tourner Sega Nascar et Star Wars Racer Arcade (Hikaru) et les
+jeux Gaelco (Smash Drive, ATV Track…), dans les menus Other et Bike Main. Il
+propose aussi les jeux Naomi, en second choix à côté de Flycast.
+
+Le solo et le link partagent le dossier `Hikaruloader`. `hikaruloader.ini` est
+produit par Build-Config depuis son gabarit ; celui du link, propre à la cabine,
+est dans `link\`. Les bornes forment un anneau TCP sur le port 1970, la cabine 1
+étant le maître. Star Wars Racer Arcade veut en plus un numéro de siège différent
+par borne (SEAT NUMBER, au menu de test) : `nvram_link_cab2\` porte celui de la
+cabine 2.
 
 ## Jeux MAME
 
-MAME est le seul à porter proprement l'identité de cabine **sur sa ligne de
-commande**, ce qui en fait le modèle à suivre :
+Le link passe par la ligne de commande, avec les adresses de la cabine lues à
+chaque lancement :
 
 ```bat
 CALL set_cab_id.bat
 CALL set_cab_network%CAB_ID%.bat
-mame.exe %GAME% -nvram_directory nvram%CAB_ID% ^
+mame.exe %GAME% -writedir C:\Racecab\Saves\mame_link_cabN ^
   -comm_localport %LOCALPORT% -comm_remoteport %NEXTPORT% ^
   -comm_localhost %LOCALIP% -comm_remotehost %NEXTIP%
 ```
 
-Les NVRAM sont donc dans `nvram_link_cab1\` et `nvram_link_cab2\`, choisies au
-lancement — rien à recopier. Les ports sont **croisés** (15112/15113) par
-`set_cab_network_link_cab*.bat`, à la différence de Supermodel qui utilise le
-même port des deux côtés ; les deux émulateurs ne tournant jamais en même
-temps, il n'y a pas de conflit.
+Build-Config pose `nvram_link_cabN` dans `Mame LINK\nvram` au changement de
+cabine, comme pour Keisho. MAME écrit dans `Saves\mame_link_cabN` et relit
+d'abord ce dossier ; à défaut, il lit `Mame LINK\nvram`. Les ports sont
+**croisés** (15112/15113) par `set_cab_network_link_cab*.bat`, à la différence de
+Supermodel qui utilise le même port des deux côtés ; les deux émulateurs ne
+tournant jamais en même temps, il n'y a pas de conflit.
 
-Retour de force massif sur `vr`, `orunners`, `acedrive`, `victlap`. Aucun sur
-`raverace`, `ridgerac`, `ridgera2`, `vformula`, `f1lap`, `radr`, `scross`.
+Power Drift Link, Midnight Run, Winding Heat et GTI Club ont leur numéro de borne
+dans un interrupteur DIP, donc dans leur `cfg` et non dans leur NVRAM :
+Build-Config pose celui de la cabine depuis `cfg_link_cabN`.
 
-## Jeux Teknoparrot
+## Jeux PC : dossiers et matériel particuliers
 
-> Les menus n'utilisent plus TeknoParrot : windowsloader et linuxloader l'ont
-> remplacé. `Emulators\Teknoparrot-latest` reste en place pour comparer ; ce qui
-> suit ne concerne que lui.
-
-### Le mode link tient entièrement au suffixe `_link`
-
-Solo et link partagent le même dossier et le même exécutable : **seul
-l'`AltRomname` terminé par `_link` les distingue**, et le lanceur solo passe
-alors la main au lanceur link. Voir « Les lanceurs » plus haut, en particulier
-le piège de l'étiquette `:prep_<rom>_link` qui doit nommer le vrai profil —
-sans elle TeknoParrotUi s'ouvre sur sa liste de jeux sans rien lancer et sans
-message d'erreur.
-
-Un jeu link a en général aussi des variantes de configuration par cabine, du
-type `UserProfiles\WMMT5_link_cab1.xml`, posées par lien dur au lancement.
-
-### Les entrées Sega Rally 3 de la liste Multi sont en réalité du solo
-
-Les huit entrées `SR3*` de `TeknoParrotMulti.txt` appellent
-`RunTeknoParrotGame.cmd SR3…` **sans** le suffixe `_link`. Elles partent donc
-en configuration `_single`, et leurs profils ne contiennent aucun champ réseau
-ni variante par cabine. En l'état ce sont des doublons des entrées solo.
-
-### Définitions d'émulateur mortes
-
-`AttractPlus\emulators\TeknoParrot.cfg` et `TeknoParrotCmd.cfg` visent un
-dossier `Emulators\Teknoparrot` qui n'existe pas. Aucune liste ne les
-référence — seules les versions datées (`TeknoParrot2025-04`,
-`TeknoParrot2026-06`, et leurs variantes `Cmd`) sont utilisées.
-
-### Ford Racing plante sur une borne et pas sur l'autre : le plugin FFB
-
-Mesuré le 21/10/2026, quatre lancements par borne. Sur Racecab1 le jeu
-plante **à tous les coups** (point d'arrêt `0x00468032`, `crash.log` dans
-`FordRacing\` et `GameShell\`) ; sur Racecab2 il ne plante **jamais**.
-
-La cause est le **plugin FFB**, c'est-à-dire le `dinput8.dll` placé dans le
-dossier du jeu — le FFB Arcade Plugin, injecté par détournement de DLL. En
-activant `Logging=1` dans `FFBPlugin.ini`, le journal `FFBlog.txt` dit tout :
-
-| | Racecab1 | Racecab2 |
-|---|---|---|
-| `Joystick: 0 / Name:` | `(null)`, GUID `0000…` | `vJoy Device`, GUID `0300000034120000adbe…` |
-| `Haptic joystick found` | absent | présent |
-
-Le GUID attendu par `FFBPlugin.ini` est celui de vJoy (`1234`/`BEAD` en
-petit-boutien). Sur Racecab1 le plugin ne l'obtient pas, **et poursuit quand
-même** : il désactive les effets, règle le gain et crée ses effets de base
-sur un périphérique non identifié. Les registres du plantage (`EAX`, `ECX`,
-`EDI`, `ESI` à zéro) sont cohérents avec un pointeur nul.
-
-**Preuve par le retrait** : en écartant `dinput8.dll`, le jeu tourne sans
-planter (2 lancements sur 2). C'est le contournement si la borne doit
-absolument proposer ce jeu — au prix du retour de force.
-
-> **Ce qui n'est PAS en cause**, vérifié point par point : la résolution
-> (identique, `640x480` dans `GameSettings.ini`, et le profil TeknoParrot de
-> ce jeu n'a aucun champ de résolution) ; l'identité de cabine (le seul écart
-> entre les deux installations sur 1635 fichiers est `CabinetPostion`, 1 et
-> 2 — et Racecab2 a planté elle aussi par le passé) ; BFF (même résultat
-> qu'il tourne ou non) ; le pilote vJoy, son descripteur HID, les entrées de
-> registre du périphérique, le `PATH`, l'unique `SDL2.dll` — tous identiques.
-> Windows lui-même lit le nom sans problème sur les deux bornes
-> (`HidD_GetProductString` renvoie `vJoy - Virtual Joystick`).
-
-**Reste inexpliqué** : pourquoi l'énumération SDL *à l'intérieur du plugin*
-échoue sur Racecab1 alors que tout le reste est identique. Le diagnostic
-s'arrête là ; aller plus loin demanderait d'instrumenter SDL.
-
-> Au passage, le profil `FR.xml` porte `CabinetID = 1` sur **les deux**
-> bornes — même défaut que celui corrigé pour or2spdlx.
-
-### Mode fenêtré : un outil de diagnostic, pas une configuration de borne
-
-Chaque profil de `UserProfiles\<jeu>.xml` contient un champ `Windowed`. À `0`
-le jeu prend l'écran en plein écran exclusif, à `1` il tourne dans une
-fenêtre.
-
-> **En borne, tous les profils doivent rester à `0`.** Le plein écran est la
-> configuration de production ; le mode fenêtré ne sert qu'à diagnostiquer à
-> distance, et doit être remis à `0` aussitôt après.
-
-L'intérêt du fenêtré pour un diagnostic est réel : un jeu en plein écran
-exclusif **n'apparaît pas dans une capture d'écran**, ce qui rend tout
-contrôle à distance aveugle, alors qu'en fenêtre la capture redevient une
-preuve et le jeu porte un vrai titre de fenêtre. C'est ainsi qu'ont été
-établis les relevés des essais de l'image.
-
-Cinq profils n'ont pas ce champ (Cars, Daytona3, Daytona3NSE, SWDC, Showdown)
-et restent pilotés par leur propre configuration.
-
-### Outrun2 et autres jeux Lindberg
-
-Prévoir de copier les fichiers EPROM single/multi dans `C:\Users\Racecab\AppData\Roaming\TeknoParrot`
+Les jeux PC sont lancés par linuxloader et windowsloader (plus bas). Ceux-ci
+demandent un emplacement ou un matériel précis.
 
 ### Raw Thrills PC Based
 
-La plupart des jeux Raw Thrills necessite d'etre a la racine de `C:\` dans un
-repertoire commencant par `rawart`. Les deplacer ailleurs provoque, selon le
-jeu, une erreur de CRC ou une image qui scintille. Les sept dossiers concernes,
-avec leur nom exact tel qu'il est sur le disque :
+La plupart des jeux Raw Thrills doivent rester à la racine de `C:\`, dans un
+dossier dont le nom commence par `rawart`. Les déplacer ailleurs provoque, selon
+le jeu, une erreur de CRC ou une image qui scintille. Les sept dossiers
+concernés, avec leur nom exact :
 
-| Dossier a la racine de `C:` | Jeu | Taille |
+| Dossier à la racine de `C:` | Jeu | Taille |
 |---|---|---|
 | `rawart FnF` | Fast & Furious | 636 Mo |
 | `rawart FnFDrift` | Fast & Furious Drift | 1 320 Mo |
@@ -1506,93 +1263,44 @@ avec leur nom exact tel qu'il est sur le disque :
 | `rawart NickToons` | Nicktoons Nitro | 623 Mo |
 | `rawart Winter X Games Snocross - Raw Thrills PC Based` | Winter X Games Snocross | 4 236 Mo |
 
-Attention aux noms : ce sont bien `rawart FnFSuperbikes` et
-`rawart FnFSuperbikes2`, pas `rawart SuperBikes`. Et le dossier Snocross porte
-le suffixe `- Raw Thrills PC Based` complet. Snocross scintille s'il est
-ailleurs, les deux SuperBikes sortent une erreur de CRC.
+Dans chacun, le programme du jeu s'appelle `sdaemon.exe` : ce n'est pas un
+programme commun, chaque jeu a le sien.
 
-Dans chacun de ces dossiers, l'executable s'appelle `sdaemon.exe`. Ce n'est pas
-un demon commun a la gamme : c'est le binaire du jeu lui-meme, simplement
-renomme de la meme facon partout. Les empreintes et les tailles different
-completement d'un jeu a l'autre (1,4 Mo pour SuperBikes, 142 Mo pour
-SuperBikes 2).
+Batman, Cars (Disney Pixar), Dirty Drivin' et H2 Overdrive tiennent dans le
+dossier `Games` normal. Cruis'n Blast aussi ; c'est un jeu Linux, lancé par
+linuxloader.
 
-Quatre autres jeux Raw Thrills tiennent dans le dossier `Games` normal et ne
-demandent pas la racine : Batman, Cars (Disney Pixar), Dirty Drivin et
-H2 Overdrive. Les deux Cruis'n Blast (1.25 et 2.31) sont a part : 2.31 est un
-binaire Linux pur (ELF), 1.25 est mixte.
+Ces dossiers n'ont pas besoin d'exclusion UWF : windowsloader redirige ce que
+les jeux écrivent vers `C:\Racecab\Saves`.
 
-Consequence pour UWF : ces sept dossiers etant a la racine de `C:`, ils ne
-peuvent pas etre couverts par le dossier d'ecriture unique `C:\Racecab\Saves`.
-Il faudra des exclusions UWF ciblees, a etablir par releve des fichiers qu'ils
-reecrivent reellement en partie.
+### GRID
 
-### GRID, un huitieme jeu a la racine — mais une contrainte minuscule
+GRID vit dans `C:\Sega\Grid` (environ 7 Go). Le dossier `C:\Sega` contient
+aussi `shell` et `ShellData`, la coquille de lancement Sega, que le jeu lit par
+leur chemin absolu : qui copie GRID doit prendre les trois.
 
-GRID n'est ni dans `Games` ni dans un dossier `rawart` : il vit dans
-**`C:\Sega\Grid`**, 19 860 fichiers et 7 152 Mo. Le dossier `C:\Sega` contient
-aussi `shell` (87 fichiers, 9 Mo) et `ShellData` (5 fichiers), la coquille de
-lancement Sega. Qui copie ou deplace GRID doit prendre les trois, pas le seul
-sous-dossier `Grid`.
+### Sega Racing Classic
 
-**Mais contrairement aux sept `rawart`, GRID n'a pas besoin d'etre a la racine.**
-Verifie le 22/10/2026 par la session windowsloader : avec `C:\Sega` redirige
-vers une copie placee ailleurs, le jeu va de la demo jusqu'en course. La
-contrainte se reduit a **deux chemins absolus que le jeu lit et cree** :
+Dans `C:\Sega Racing Classic`, chemin absolu. Son mode test demande le pilote de
+clé DK2 (`dk2win3264_8.22.26.exe`).
 
-```
-C:\Sega\shell
-C:\Sega\ShellData
-```
+### Daytona USA 3 en link : la webcam
 
-Pour UWF, l'exclusion ne porte donc que sur ces deux dossiers — 92 fichiers et
-9 Mo — et non sur les 7 Go du jeu, qui peuvent vivre dans `Games` comme les
-autres.
-
-A confirmer avant de s'y fier : ce resultat a ete obtenu **sous windowsloader**,
-qui redirige les chemins. Sur la borne, GRID est lance par OpenParrot sans
-redirection ; il reste a verifier qu'il accepte de tourner depuis
-`C:\Racecab\Games\` avec seulement `C:\Sega\shell` et `C:\Sega\ShellData`
-laisses en place.
-
-### Daytona USA Championship 3 (TP)
-
-Le jeu ne fonctionnera en multi __*que si une webcam FullHD USB compatible avec le jeu*__ est branchée.
-Certaines webcam Logitech sont compatibles.
-
-Il est important de respecter une adresse IP en 192.168.1.X dont le dernier
-chiffre X est en dessous de 10 (exemple: X=4, X=5, X=6, X=7).
-Fichiers à modifier : 
-- ShellData\ShellData.ini : dans [Network], mettre Enabled=1, CabinetID=1 (ou 2, 3, 4), NumCabinets=2 (ou 4)
-- Shell\Game.ini : dans [Network], mettre CabinetDomain=192.168.1 et CabinetBaseAddr=X (avec X=4 ou 5, 6, 7 selon votre IP)
-
-Pour le Service menu (shell): 
-- déplacer le jeu à la racine C:\Sega
-- installer driver DK2
-- désactiver sortie son HDMI et activer sortie son analogique
-- lancer C:\Sega/shell/shell.exe
-- appuyer sur la touche T (pour test), et la touche Y pour service
-
-### Sega Rally 3 - Autres Editions (courses issues de la version PC)
-
-Les Editions Artic, Alpines, etc. utilisent les circuits de la version PC mais
-ne marchent qu'en mode Quick Race (single ou multijoueur) et non en mode 
-championnat. Le mode championnat ne marche qu'avec la version arcade originale.
-
-
+Le link ne fonctionne __*que si une webcam USB compatible*__ est branchée sur
+chaque borne (certaines Logitech conviennent). Les adresses et le numéro de
+cabine viennent du lanceur link : aucun fichier du jeu n'est à modifier.
 
 ## Jeux Linux — linuxloader
 
-Les jeux Lindbergh, Namco ES1/N2 et Gaelco PC tournaient jusqu'ici sous
-TeknoParrot. `linuxloader` les lance directement, sans interface
-intermédiaire, et émule leur matériel (carte d'entrées JVS, carte de
-pilotage, lecteurs de cartes).
+`linuxloader` lance directement les jeux Lindbergh, Namco ES1/N2 et Gaelco PC,
+sans interface intermédiaire, et émule leur matériel (carte d'entrées JVS, carte
+de pilotage, lecteurs de cartes).
 
-Il vit dans `C:\Racecab\Emulators\linuxloader` : `linuxloader.exe`, son
-dossier `ll-deps`, `linuxloader.ini`, `controls.ini`, et les deux lanceurs
-`RunLinuxLoaderGame.cmd` et `RunLinuxLoaderRawGame.cmd`. Côté AttractMode
-Plus, deux définitions d'émulateur, deux listes et deux entrées dans le menu
-Single : « Linux Loader » et « Linux Loader Raw ».
+Il vit dans `C:\Racecab\Emulators\linuxloader` (solo et Raw) et
+`linuxloader LINK` (link) : `linuxloader.exe`, son dossier `ll-deps`,
+`linuxloader.ini`, `controls.ini` et les lanceurs. Dans AttractMode Plus, ses jeux
+sont dans « Arcade PC loaders », « Arcade PC loaders multi » et, pour les versions
+Raw, « Linux loader Raw ».
 
 ### Le chemin du jeu, pas un nom de set
 
@@ -1602,15 +1310,14 @@ fait dans le lanceur, une ligne par jeu, et tous les chemins pointent dans
 `C:\Racecab\Games`. Pour ajouter un jeu, il suffit d'ajouter sa ligne au
 lanceur et son entrée dans la liste.
 
-Les noms sont ceux de **TeknoParrot** quand le jeu y existe aussi
-(`DeadHeat`, `ID4Exp`, `ID5`, `or2spdlx`, `segartv`, `TokyoCop`, `WMMT3`,
-`WMMT3DXP`, `RingRiders`), pour que BFF retrouve le même profil de retour de
-force quel que soit le lanceur utilisé. Un alias court est accepté en plus.
+Les noms courts (`DeadHeat`, `ID4Exp`, `ID5`, `or2spdlx`, `segartv`, `TokyoCop`,
+`WMMT3`, `WMMT3DXP`, `RingRiders`…) sont ceux que les profils BFF reconnaissent
+dans le titre de la console : ne pas les changer.
 
 > **Le titre que BFF lit est celui de la CONSOLE du lanceur**, pas celui de
 > la fenêtre du jeu. Le jeu, lui, impose son propre titre — Sega Race TV
-> affiche « SEGA Race TV [srtv] ». C'est bien `[segartv]`, posé par
-> AttractMode Plus et porté par la console, qui désigne le profil. Dans le
+> affiche « SEGA Race TV [srtv] ». C'est bien `[segartv]`, posé par le
+> lanceur et porté par la console, qui désigne le profil. Dans le
 > détecteur de processus du profil BFF, mettre `conhost|cmd`.
 
 ### Les parenthèses dans un chemin cassent un lanceur .bat
@@ -1631,65 +1338,40 @@ parenthèse ferme le bloc et le lanceur meurt sur « `-` était inattendu »,
 **même quand le fichier existe** : l'erreur est à l'analyse, pas à
 l'exécution. Il faut écrire `echo ... "%GAME%"`, avec les guillemets.
 
-### Les entrées : un axe ne porte que deux liaisons
+### Les commandes : `controls.ini`
 
-`controls.ini` suit la convention des bornes, relevée dans `Supermodel.ini`
-qui compte les boutons à partir de 1 là où SDL compte à partir de 0 :
+`controls.ini` suit la convention de l'image (*Correspondance des boutons et des
+axes*, plus haut) :
 
-| Panneau | vJoy | SDL |
+| Panneau | vJoy | `controls.ini` |
 |---|---|---|
-| pièce | bouton 1 | `JOY0_BUTTON_0` |
-| test | bouton 2 | `JOY0_BUTTON_1` |
-| service | bouton 3 | `JOY0_BUTTON_2` |
-| départ | bouton 4 | `JOY0_BUTTON_3` |
-| vitesses | boutons 9 et 10 | `JOY0_BUTTON_8` et `_9` |
+| pièce, test, service, départ | boutons 1 à 4 | `JOY0_BUTTON_0` à `_3` |
+| vue (`ViewChange`) | bouton 5 | `JOY0_BUTTON_4` |
+| nitro (`Boost`) | bouton 7 | `JOY0_BUTTON_6` |
+| rapport supérieur, inférieur | boutons 9 et 10 | `JOY0_BUTTON_8` et `_9` |
+| musique (`MusicChange`), sirène des Gaelco | bouton 12 | `JOY0_BUTTON_11` |
 | volant | axe X | `JOY0_AXIS_0` |
 | accélérateur | axe Y, vers le minimum | `JOY0_AXIS_1_NEGATIVE_SIDE` |
 | frein | axe Z, vers le minimum | `JOY0_AXIS_2_NEGATIVE_SIDE` |
 
-Deux pièges, mesurés le 24/10/2026 dans l'écran INPUT TEST de Sega Race TV,
-qui affiche les valeurs que le jeu reçoit :
+À savoir avant de le modifier :
 
-1. **Le `controls.ini` par défaut pose Boost, BoostRight, ViewChange et
-   MusicChange sur les boutons 0 à 3**, c'est-à-dire pièce, test, service et
-   départ. Au défaut, insérer une pièce déclenche aussi un boost et appuyer
-   sur départ change la musique. Ces quatre actions restent au clavier.
-2. **Un axe ne porte que deux liaisons** (quatre depuis la version du
-   24/10). Au-delà, les suivantes sont *rejetées* et il ne reste que des
-   seuils tout-ou-rien : le volant lisait `00H` jusqu'au centre puis `ffH`,
-   au lieu de `00/40/80/c0/ff`. Le chargeur le dit sur sa sortie standard
-   (« `Cannot bind more than two actions to axis` »), mais cette sortie
-   n'arrive pas dans une redirection : il faut la lire à l'écran.
+- un jeu de course ne lit que les sections `[Common]` et `[Driving]` ;
+- `_NEGATIVE_SIDE` convient à une pédale au repos au centre de l'axe. Ne pas le
+  confondre avec `_NEGATIVE_HALF`, qui combine deux gâchettes ;
+- ne pas lier le volant ni les pédales au clavier : une action numérique écrit la
+  même voie que l'axe ;
+- un axe ne porte que quelques liaisons, les suivantes sont rejetées ;
+- recopier le fichier modifié dans `C:\Racecab\Saves\linuxloader_single\`.
 
-3. **Pas de liaison clavier pour le volant ni les pédales.** Le
-   `controls.ini` par défaut a `P1_Gas_Digital = KEY_Up`,
-   `P1_Brake_Digital = KEY_Down` et `P1_Steer_Left` / `Right` sur les flèches.
-   Une action numérique écrit la **même voie** que l'axe. Elles sont retirées
-   des deux chargeurs, par prudence : une borne ne se pilote pas au clavier.
-   Elles **n'expliquaient pas** le 0 km/h de Tokyo Cop en poursuite : c'était
-   l'alimentateur de test vjoyd, qui mettait les pédales à fond (corrigé le
-   25/10/2026).
-
-Les boutons au-delà du départ suivent le câblage de `Supermodel.ini` :
-vue sur le bouton 5 (`ViewChange`), nitro sur le 7 (`Boost`, et `Item`
-pour Mario Kart sous windowsloader), musique sur le 12 (`MusicChange`, qui
-est aussi la sirène des jeux Gaelco). Dans le menu de test des Gaelco, la
-vue monte, la musique descend, le départ entre.
-
-> Pour un jeu de course, le chargeur ne lit que `[Common]` et `[Driving]`.
-> `[Digital]` n'est lue que pour les jeux « digital » : y libérer un axe ne
-> change rien à un jeu de course.
-
-`_NEGATIVE_SIDE` est l'équivalent de `JOY1_YAXIS_NEG` de Supermodel : repos
-au centre, pédale vers le minimum. À ne pas confondre avec
-`_NEGATIVE_HALF`, qui sert à combiner deux gâchettes sur une action centrée
-et ne donne rien seul.
+Dans le menu de test des jeux Gaelco, la vue monte, la musique descend, le
+départ entre.
 
 ### Sorties réseau toujours actives
 
-`OUTPUTS_NETWORK = true` en permanence dans `linuxloader.ini`, comme
-`Outputs = "net"` dans le `Supermodel.ini` : le chargeur envoie toujours les octets de
-la carte de pilotage émulée à BFF, en TCP sur le port 8000, en plus des
+`OUTPUTS_NETWORK = true` dans `linuxloader.ini`, comme `Outputs = "net"` dans le
+`Supermodel.ini` : le chargeur envoie toujours les octets de la carte de pilotage
+émulée à BFF, en TCP sur le port 8000, en plus des
 effets ressentis par le volant. C'est **BFF** qui choisit lequel des deux il
 utilise, d'après le profil que lui désigne le titre de la console. Les
 réglages sont donc les mêmes en mode normal et en mode brut, et le seul
@@ -1697,17 +1379,15 @@ réglages sont donc les mêmes en mode normal et en mode brut, et le seul
 
 ### Fenêtre sans bordure
 
-`DISPLAY_MODE = BORDERLESS` dans `linuxloader.ini` (choix du propriétaire) :
-une fenêtre sans bordure à la résolution du bureau. Contrairement au plein
-écran exclusif, elle **ne se réduit pas** quand une autre fenêtre prend le
+`DISPLAY_MODE = BORDERLESS` dans `linuxloader.ini` (`BORDERLESS_STRETCH` en
+super-résolution) : une fenêtre sans bordure à la résolution du bureau.
+Contrairement au plein écran exclusif, elle **ne se réduit pas** quand une autre fenêtre prend le
 focus — un plein écran exclusif réduit, le jeu continue sans recevoir les
-entrées — et elle ne change pas le mode de l'écran. Avec le dossier
-d'écriture actif, c'est la copie de `linuxloader_single` qui fait foi.
+entrées — et elle ne change pas le mode de l'écran.
 
-### Le bouton Test ne quitte plus le jeu
+### Le bouton Test ne quitte pas le jeu
 
-Depuis la version du 24/10, le processus lancé par AttractMode Plus est un
-**superviseur** : il lance le jeu dans un processus enfant, et quand le jeu
+Le processus lancé par AttractMode Plus est un **superviseur** : il lance le jeu dans un processus enfant, et quand le jeu
 quitte sur Test il lance le menu de test, puis relance le jeu. Il ne rend la
 main qu'à la vraie fin. `start /WAIT` attend donc jusqu'au bout, et le
 front-end ne revient pas prématurément. On voit **deux** `linuxloader.exe`
@@ -1715,9 +1395,10 @@ par partie : le superviseur, sans fenêtre, et le jeu.
 
 ### Le menu de réglages est sur Tab
 
-Tab ouvre les réglages et met le jeu en pause ; Tab referme. C'était F10.
-Même touche que Flycast, windowsloader et Supermodel. Pour une borne
-publique, mettre dans `linuxloader.ini`, section `[Launcher]` :
+Tab ouvre les réglages et met le jeu en pause ; Tab referme. C'est la même touche
+que pour Flycast, windowsloader et Supermodel. Pour une borne publique, mettre
+dans le gabarit `linuxloader.ini.template`, section `[Launcher]`, puis relancer
+Build-Config :
 
 ```ini
 SETTINGS_MENU = false
@@ -1727,123 +1408,99 @@ Tab ne fait alors plus rien et la touche va au jeu.
 
 ### Le dossier d'écriture
 
-`linuxloader` a un `WRITE_DIR` dans son ini et un `--write-dir` en ligne de
-commande. Le lanceur passe l'option quand `Utils\set_writedir.bat` donne une
-racine, et range le tout en `<racine>\linuxloader_single`, à la convention de
-l'image. L'ini garde `WRITE_DIR` vide : la bascule reste au même endroit que
-pour les autres émulateurs.
+`C:\Racecab\Saves\linuxloader_single` en solo, `linuxloader_link_cabN` en link.
+Chaque jeu y a son sous-dossier, par exemple `srtv\eeprom.bin` et `sram.bin` pour
+Sega Race TV. Les réglages de départ des jeux sont des modèles,
+`linuxloader\saves_single` et `linuxloader LINK\saves_link_cabN`, posés par
+Build-Config.
 
-> **Une fois le dossier d'écriture actif, c'est lui qui fait foi.** Le
-> chargeur y recopie `linuxloader.ini` et `controls.ini` la première fois,
-> puis ne lit plus que ces copies ; le dossier de l'émulateur et celui du jeu
-> ne sont plus que lus. Modifier `controls.ini` dans
-> `C:\Racecab\Emulators\linuxloader` n'a alors plus aucun effet. Chaque jeu
-> reçoit son sous-dossier : `linuxloader_single\srtv\eeprom.bin` et
-> `sram.bin` pour Sega Race TV.
-
-### État sur les bornes (25/10/2026)
-
-Release `20261025-4`, dossier d'écriture actif. Les seize jeux démarrent et
-arrivent en course, avec retour de force, sauf Nirin (pas de moteur de
-guidon) et R-Tuned (retour de force très faible).
+### À savoir, jeu par jeu
 
 - **Sega Race TV** : laisser `SRTV_IPADDRESS` vide dans `linuxloader.ini`.
   Une adresse qui n'est pas celle du PC fait quitter le jeu vers 42 s, sans
   message.
-- **Dead Heat et Dead Heat Riders** : release `-4` ou plus récente. Les
-  précédentes faisaient afficher par Windows une boîte « Image incorrecte »
-  qui survit au jeu, reste au premier plan et ne se ferme que par un clic.
-- **Après toute modification de `linuxloader.ini` ou de `controls.ini`**,
-  recopier le fichier dans `C:\Racecab\Saves\linuxloader_single\` : le
-  chargeur ne lit plus que cette copie.
 - **R-Tuned** a une boîte manuelle : passer la première au départ (bouton 9).
-- **Nirin** : une partie coûte deux pièces.
+- **Nirin** : une partie coûte deux pièces ; pas de moteur de guidon.
 - **Initial D 4 et 5** : la carte du joueur est lue à travers le dossier
   d'écriture, sans copie manuelle des `.crd`.
 
 ## Jeux Windows — windowsloader
 
-Même idée pour les jeux d'arcade **Windows** — Sega Europa R, Taito Type X,
-Namco ES3, Ringwide/Ringedge, Konami PC, UNIS. `windowsloader` lance le jeu
-lui-même avec son matériel émulé, à la place de TeknoParrot.
+Même idée pour les jeux d'arcade **Windows** : Sega Europa R, Ringwide, Ringedge,
+NU et ALLS, Taito Type X, Namco ES3, Konami PC, UNIS, Raw Thrills, Global VR…
+`windowsloader` lance le jeu lui-même avec son matériel émulé.
 
-Il vit dans `C:\Racecab\Emulators\windowsloader` : quatre binaires à plat
-(`windowsloader.exe`, `windowsloader32.dll`, `windowsloader64.exe`,
-`windowsloader64.dll`), sans dossier de dépendances, et
-`RunWindowsLoaderGame.cmd`. Une définition d'émulateur, une liste et une
-entrée « Windows Loader » dans le menu Single.
+Il vit dans `C:\Racecab\Emulators\windowsloader` (solo) et `windowsloader LINK`
+(link) : `windowsloader.exe`, `windowsloader32.dll`, `windowsloader64.exe`,
+`windowsloader64.dll`, `wl_avsboot.exe`, `lang\`, `controls.ini`,
+`windowsloader.ini` et les lanceurs. Dans AttractMode Plus, ses jeux sont dans
+« Arcade PC loaders » et « Arcade PC loaders multi ».
 
 - **Toujours `windowsloader.exe`**, même pour un jeu 64 bits : il passe la
   main à `windowsloader64.exe` tout seul.
-- **Fenêtre sans bordure** (choix du propriétaire) : le lanceur ne passe pas
-  `--fullscreen`, et `windowsloader.ini`, à côté du lanceur, pose
-  `DISPLAY_MODE = BORDERLESS` dans `[Display]`. Une fenêtre sans bordure ne
+- **Fenêtre sans bordure** : `windowsloader.ini`, produit par Build-Config, pose
+  `DISPLAY_MODE = BORDERLESS` (`BORDERLESS_STRETCH` en super-résolution). Elle ne
   se réduit pas quand elle perd le focus et ne change pas le mode de l'écran.
 - Le jeu est lancé dans son propre dossier ; le dossier courant n'importe
   pas. Le lanceur attend la fin du jeu, donc `start /WAIT` fonctionne.
 - Le menu de service s'ouvre dans le même processus, **sauf** pour Sonic
   (`gametest.exe`), K.O. Drive (`TestMode.exe -t`) et Ford Racing
   (`GameShell.exe`), qui ont un programme de test séparé.
-- Tab ouvre le menu de réglages, comme ailleurs ; il ne peut pas encore être
-  désactivé.
+- **Tab** ouvre le menu de réglages, qui se désactive comme celui de linuxloader
+  (`SETTINGS_MENU = false`) ; **Échap** quitte le jeu.
 
-### Ce qu'il n'a pas, et ce que ça implique
+### Les commandes : `controls.ini`
 
-- **Pas de dossier d'écriture** (`WRITE_DIR` / `--write-dir`). Les réglages
-  s'écrivent à côté de `windowsloader.exe`, le journal dans le dossier
-  courant ou à l'endroit donné par `--log`, et les sauvegardes des jeux dans
-  leur propre dossier (les lecteurs `D:`, `E:` et `Y:` y sont redirigés).
-  **Sous filtre d'écriture (UWF), ces trois emplacements sont à exclure**,
-  au lieu d'un seul pour linuxloader.
-  Exemple : Initial D 6, 7 et 8 écrivent `wl_sram.bin` (la sauvegarde) et
-  `wl_eeprom.bin` (les réglages de la borne) dans leur propre dossier ; sans
-  exclusion, ils repartent des valeurs d'usine à chaque démarrage. Le
-  `picodaemon.exe` qui émule leur lecteur de cartes, lui, n'écrit rien.
-- **Pas de sortie réseau** vers BFF : le retour de force part directement au
-  volant par SDL. Il n'y a donc **pas de menu brut** pour windowsloader, et
-  il n'y en aura pas tant que cette sortie n'existe pas.
+Même convention que linuxloader, avec en plus les quatre boutons de vue (5 à 8)
+et les rapports 1 à 6 d'une grille en H (19 à 24). Une section
+`[Driving.<jeu>]` remplace, pour ce jeu seulement, les lignes de `[Driving]`
+qu'elle reprend.
 
-### Deux jeux ne sont pas dans `C:\Racecab\Games`
+### Le dossier d'écriture
 
-`GRID` vit dans `C:\Sega\Grid` (avec `C:\Sega\shell` et
-`C:\Sega\ShellData`, voir plus haut) et **Sega Racing Classic** dans
-`C:\Sega Racing Classic`. Les deux ne supportent pas d'être déplacés : le
-lanceur pointe donc sur leur chemin absolu.
+Les lanceurs passent `--write-dir C:\Racecab\Saves\windowsloader_single`, ou
+`windowsloader_link_cabN` en link. `windowsloader.ini` et `controls.ini` y sont
+recopiés au premier lancement, et ce sont ces copies qui servent ensuite. Ce que
+chaque jeu écrit (`wl_sram.bin`, `wl_eeprom.bin`, lecteurs `D:`, `E:` et `Y:`) va
+dans `<dossier>\<jeu>\`. Les réglages de départ (partie gratuite, étalonnage,
+numéro de cabine) sont des modèles, `windowsloader\saves_single` et
+`windowsloader LINK\saves_link_cabN`, posés par Build-Config.
 
-### Sega Rally 3 : une entrée par édition
+### Les sorties réseau
 
-Le disque porte neuf dossiers Sega Rally 3 (l'original, l'édition standard
-et sept éditions de circuits), tous avec le même `Rally\Rally.exe`. Chacun a
-son entrée. « Sega Rally 3 Revo - PC » n'en est pas une : c'est le portage
-PC, il n'a pas ce binaire et n'est pas exposé.
+`OUTPUTS_NETWORK = true` (TCP 8000 vers BFF) : lampes, vitesse, rapport… Les
+profils `WinL-*` s'en servent pour les lampes du panneau. Le retour de force, lui,
+part directement au volant : il n'y a pas de liste Raw pour windowsloader.
 
-### État sur les bornes (25/10/2026)
+### À savoir, jeu par jeu
 
-Release `20261025-6`. Les 34 entrées démarrent ; toutes arrivent en course
-avec retour de force, sauf Initial D 6 (erreur 5101 du lecteur de carte, en
-cours d'analyse).
+- **Retour de force à activer dans le jeu** (menu de test, déjà fait sur
+  l'image) : Mario Kart DX 1.18 (« ハンドル反力の使用 » → ON), Mario Kart DX 1.10 (« Reaction force » → ON),
+  Wangan Midnight 5 (ゲーム設定 → ステアリング反力の使用 → ON), Wangan
+  Midnight 5 DX+ (« STEERING POWER » → ON).
+- **Chase HQ 2 et Virtua RLimit demandent un étalonnage** (« PLEASE
+  CALIBRATE »), déjà fait dans les modèles. Chase HQ 2 (`rtb.dat`, `rtc.dat`) :
+  volant motorisé (tenir à gauche, puis à droite, chaque étape dure environ
+  8 s), puis accélérateur et frein. Virtua RLimit (`expdat`, `extdat`) :
+  accélérateur et frein seulement, le curseur se déplace avec les vitesses. Puis
+  « SAVE AND EXIT ».
+- **Deux jeux ne sont pas dans `C:\Racecab\Games`** : GRID et Sega Racing Classic
+  (voir *Jeux PC : dossiers et matériel particuliers*), plus les sept `rawart`.
+- **Mario Kart DX en link** : toutes les bornes doivent lancer la même version du
+  jeu, et chacune avoir un numéro de carte différent, au menu de test (基板ID en
+  1.18, Board ID en 1.10). C'est déjà fait dans les modèles des cabines 1 et 2.
 
-- **Retour de force à activer dans le jeu** (menu de test), fait sur les deux
-  bornes : Mario Kart DX 1.18 (« ハンドル反力の使用 » → ON), Mario Kart DX
-  1.10 (« Reaction force » → ON), Wangan Midnight 5 (ゲーム設定 →
-  ステアリング反力の使用 → ON), Wangan Midnight 5 DX+ (« STEERING POWER » →
-  ON). Pour Wangan 5 et 5 DX+, les fichiers TeknoParrot du dossier du jeu
-  sont écartés (`Utils\ffbplugin_off_manifeste.csv`).
-- **Chase HQ 2 et Virtua RLimit demandent un étalonnage** au premier
-  démarrage (« PLEASE CALIBRATE »), une fois par borne, par le menu de test.
-  Chase HQ 2 (`rtb.dat`, `rtc.dat`) : volant motorisé (tenir à gauche, puis à
-  droite, chaque étape dure environ 8 s), puis accélérateur et frein.
-  Virtua RLimit (`expdat`, `extdat`) : accélérateur et frein seulement, le
-  curseur se déplace avec les vitesses. Puis « SAVE AND EXIT ».
-- **Les cinq Sega Rally 3 modifiés (Artic, Canyon, Master, Safari, Tropical)
-  plantent en Championnat** : le circuit échangé n'apporte pas les points de
-  passage que le Championnat lit. En Course rapide, ils tiennent. En borne
-  publique, garder plutôt l'original, Standard, Alpine et Tropical478.
-- **Wasteland Racers** : « GET READY TO RACE! » reste affiché plus de deux
-  minutes avant la course. Le jeu n'est pas bloqué, il charge la carte ; une
-  correction est en cours dans windowsloader.
 
 # Change log
+
+---
+2026-12-13:
+- windowsloader and linuxloader replace Teknoparrot in every menu (Windows and Linux PC arcade games, single and link). Teknoparrot-latest stays on the disk, out of the menus, for comparison.
+- Keisho replaces the former Model 2 emulator. Hikaruloader replaces Demul (Hikaru, Gaelco, and Naomi as a second choice). The separate MAME for the Namco link is gone: the main MAME does it.
+- AttractMode Plus replaces Hyperspin. New menus: Sega Model 1-2-3, Sega Naomi, Arcade PC loaders, separate bike menus, Raw (drive board) versions.
+- One generic launcher per emulator; they write in `C:\Racecab\Saves` (a single UWF exclusion).
+- One configuration tool, Build-Config.ps1, behind the resolution scripts (SetXXX.bat) and the cabinet script (SetCabinet.bat); links from 2 to 16 cabinets.
+- Every game is in the menus at every resolution.
 
 ---
 2025-08-08:
@@ -1913,29 +1570,21 @@ cours d'analyse).
 2024-01-04:
 - fix disk structure for Raw Thrills Games (rawart)
 
+# Annexe A - Quitter un jeu
 
-
-# Annexe A - Quitter un jeu avec ESC
-
-On quitte un jeu avec la touche ESC : soit par la règle clavier du profil du
+On quitte un jeu avec la touche Échap : soit par la règle clavier du profil du
 jeu dans le BackForceFeeder (maintenir des boutons du panneau), soit avec un
 vrai clavier. Sur une borne en accès public, la règle BFF est désactivée et
-seul un vrai clavier permet de quitter.
-
-Les jeux lancés par windowsloader et linuxloader quittent tous avec ESC, y
-compris ceux que TeknoParrot ne fermait que par Alt+F4 ou par l'arrêt du
-processus (Batman, Outrun 2 SP SDX, Sega Racing Classic, Cars).
+seul un vrai clavier permet de quitter. Tous les émulateurs et chargeurs de
+l'image quittent par Échap.
 
 Un jeu lancé en administrateur ne reçoit pas les touches simulées par le BFF,
-qui ne tourne pas en administrateur : seul un vrai clavier le quitte. Les
-lanceurs de l'image ne lancent donc aucun jeu en administrateur.
+qui ne tourne pas en administrateur : seul un vrai clavier le quitte.
 
 Les jeux multi-cartes de Flycast (F355 Challenge 1 et 2) ouvrent une fenêtre
 par carte : `RunFlycastGame.cmd` ferme toutes les fenêtres de flycast dès que
-l'une d'elles est fermée, si bien qu'un seul ESC suffit.
+l'une d'elles est fermée, si bien qu'un seul Échap suffit.
 
 Les lanceurs (.bat ou .cmd) appelés par AttractMode Plus doivent finir par
 EXIT : AttractMode Plus les lance par `cmd /K`, qui garde la console ouverte
-sinon, et reste alors bloqué sur un écran noir après la fin du jeu (corrigé le
-16/10/2026 pour or2spdlx, WMMT3, WMMT3DX, WMMT5, WMMT5DX et leurs versions
-link).
+sinon, et reste alors bloqué sur un écran noir après la fin du jeu.

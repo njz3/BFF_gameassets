@@ -1,4 +1,4 @@
-Distribution Sega Racer 2022-2024 - njz3
+Distribution Sega Racer 2022-2026 - njz3
 ----------------------------------------
 
 An up-to-date online version of the QUICKSTART and README files are available here:
@@ -20,9 +20,9 @@ DInput keyboard emulation function)
 - either a FullHD LCD monitor to enjoy the full range of games, or a 
 CRT monitor supporting 1024x768.
 - if you're using a VideoAmp board, you can use either the 31kHz or 24kHz 
-interlaced modes for all games (16:9 games get black bars), and a specific 
-15kHz edition in 1280x240p or 1280x480i “stretch” mode is possible with fewer 
-games (only MAME, model 1/2/3 and Naomi via Flycast).
+interlaced modes for all games (16:9 games get black bars). The 15kHz modes
+(1280x240p or 1280x480i, “stretch”) also keep every game in the menus, but they
+mostly suit the original 4:3 games (MAME, Model 1/2/3, Naomi).
 
 ## DISC DRIVE INSTALLATION
 
@@ -116,6 +116,10 @@ support up to 8 or 16 machines in multiplayer mode.
 Also in network configuration, set private network and disable the
 Firewall.
 
+The place of each cab in the link (cab 1, cab 2...) is a separate setting: run
+`C:\Racecab\Utils\SetCabinet.bat` on each cab. A single cab stays cab 1. Solo or
+link is then chosen for each game, in the "Single" or the "Multi" menu.
+
 ![Configuration réseau](Utils/images/networkconfig.png "Configuration réseau").
 
 ## PASSWORD AND REMOTE CONNECTION
@@ -172,9 +176,10 @@ utiliser la fonction d'émulation de clavier DInput)
 - soit un moniteur LCD FullHD pour profiter de l'ensemble des jeux, soit un 
 moniteur CRT supportant le 1024x768.
 - si vous utilisez une carte VideoAmp il est possible d'utiliser les modes
-31kHz ou 24kHz entrelacé pour tous les jeux (bandes noires pour les jeux 16/9e), et une 
-édition spécifique 15kHz en 1280x240p ou 1280x480i en mode "stretch" est 
-possible avec moins de jeux (uniquement MAME, model 1/2/3 et Naomi via Flycast).
+31kHz ou 24kHz entrelacé pour tous les jeux (bandes noires pour les jeux 16/9e).
+Les modes 15kHz (1280x240p ou 1280x480i, "stretch") gardent aussi tous les jeux
+au menu, mais conviennent surtout aux jeux d'origine 4:3 (MAME, Model 1/2/3,
+Naomi).
 
 ## INSTALLATION DU DISQUE
 
@@ -274,8 +279,13 @@ supportent jusqu'à 8 ou 16 machines en multiplayer.
 - DNS : 8.8.8.8 ou 8.8.4.4 (DNS de Google)
 - Broadcast address: 192.168.1.255
 
-Toujours dans la configuration réseau, mettre réseau privé et désactivez le
+Toujours dans la configuration réseau, mettez réseau privé et désactivez le
 Firewall.
+
+La place de chaque borne dans le link (cabine 1, cabine 2...) est un réglage à
+part : lancez `C:\Racecab\Utils\SetCabinet.bat` sur chaque borne. Une borne seule
+reste cabine 1. Solo ou link se choisit ensuite à chaque partie, dans le menu
+"Single" ou "Multi".
 
 ![Configuration réseau](Utils/images/networkconfig.png "Configuration réseau").
 
