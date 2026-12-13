@@ -26,7 +26,10 @@ set VARIANTE=%CAB_ID:~1%
 if not defined WRITEDIR_ROOT CALL "..\..\Utils\set_writedir.bat"
 set ECRITURE=
 if defined WRITEDIR_ROOT set ECRITURE=--write-dir "%WRITEDIR_ROOT%\flycast_%VARIANTE%"
-start "" flycast.exe -config window:fullscreen=yes %ECRITURE% %GAME%
+:: Maximum Speed links through the Atomiswave battle cable, off in emu.cfg for the other games
+set LIEN=
+if /I "%ROM%"=="maxspeed" set LIEN=-config network:BattleCable=yes
+start "" flycast.exe -config window:fullscreen=yes %LIEN% %ECRITURE% %GAME%
 
 :: Wait for flycast to be up (20 s at most)
 set /a TRIES=0
