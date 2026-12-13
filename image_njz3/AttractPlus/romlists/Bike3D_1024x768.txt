@@ -14,8 +14,8 @@ wrungp;Wave Runner GP;Flycast;;2001;CRI / Sega;Bike;2;0;joystick (8-way),joystic
 DeadHeatRiders;DeadHeat Riders;LinuxLoader;;;;Bike;;;;;;;;;;;;;;
 FrenzyExpress;Frenzy Express;WindowsLoader;;;;Bike;;;;;;;;;;;;;;
 FNFSB;Fast'N Furious SuperBikes;WindowsLoader;;;;Bike;;;;;;;;;;;;;;
-#FNFSB2;Fast'N Furious SuperBikes 2;WindowsLoader;;;;Bike;;;;;;;;;;;;;;
+FNFSB2;Fast'N Furious SuperBikes 2;WindowsLoader;;;;Bike;;;;;;;;;;;;;;
 Nirin;Nirin;LinuxLoader;;;;Bike;;;;;;;;;;;;;;
 RingRiders;Ring Riders;LinuxLoader;;;;Bike *FFB*;;;;;;;;;;;;;;
-#SnoCross;Snow Cross;WindowsLoader;;;;Bike;;;;;;;;;;;;;;
-#StormRider;Storm Rider;WindowsLoader;;;;Bike;;;;;;;;;;;;;;
+SnoCross;Snow Cross;WindowsLoader;;;;Bike;;;;;;;;;;;;;;
+StormRider;Storm Rider;WindowsLoader;;;;Bike;;;;;;;;;;;;;;

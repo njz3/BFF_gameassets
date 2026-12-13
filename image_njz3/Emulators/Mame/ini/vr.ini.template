@@ -3,3 +3,6 @@
 # game would sit in a 16:9 frame whatever its own Monitor setting. "Screen 0 Standard (4:3)" on 4:3 screens and in
 # the super-resolutions, "Wide (16:9)" on 16:9 screens. The full view name is needed. Mame and Mame LINK.
 view                      {{MAME_VR_VUE}}
+# widescreen 0: the game draws 16:9 by itself (MONITOR 16:9 WIDE in its test menu). mame.ini's widescreen 1 would
+# widen it once more, with black bars above and below.
+widescreen                0

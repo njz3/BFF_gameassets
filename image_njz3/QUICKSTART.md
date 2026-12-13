@@ -20,7 +20,7 @@ DInput keyboard emulation function)
 - either a FullHD LCD monitor to enjoy the full range of games, or a 
 CRT monitor supporting 1024x768.
 - if you're using a VideoAmp board, you can use either the 31kHz or 24kHz 
-interlaced modes for all games except Teknoparrot HD, and a specific 
+interlaced modes for all games (16:9 games get black bars), and a specific 
 15kHz edition in 1280x240p or 1280x480i “stretch” mode is possible with fewer 
 games (only MAME, model 1/2/3 and Naomi via Flycast).
 
@@ -172,7 +172,7 @@ utiliser la fonction d'émulation de clavier DInput)
 - soit un moniteur LCD FullHD pour profiter de l'ensemble des jeux, soit un 
 moniteur CRT supportant le 1024x768.
 - si vous utilisez une carte VideoAmp il est possible d'utiliser les modes
-31kHz ou 24kHz entrelacé pour tous les jeux hors jeux Teknoparrot HD, et une 
+31kHz ou 24kHz entrelacé pour tous les jeux (bandes noires pour les jeux 16/9e), et une 
 édition spécifique 15kHz en 1280x240p ou 1280x480i en mode "stretch" est 
 possible avec moins de jeux (uniquement MAME, model 1/2/3 et Naomi via Flycast).
 

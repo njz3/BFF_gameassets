@@ -1,4 +1,11 @@
 #Name;Title;Emulator;CloneOf;Year;Manufacturer;Category;Players;Rotation;Control;Status;DisplayCount;DisplayType;AltRomname;AltTitle;Extra;Buttons;Series;Language;Region;Rating
+DeadHeatRiders;Dead Heat Riders;LinuxLoaderMulti;;;;Bike;;;;;;;;;;;;;;
+FNFSB;Fast'N Furious SuperBikes;WindowsLoaderMulti;;;;Bike;;;;;;;;;;;;;;
+FNFSB2;Fast'N Furious SuperBikes 2;WindowsLoaderMulti;;;;Bike;;;;;;;;;;;;;;
 manxttc;Manx TT SuperBike;KeishoMulti;;;;Bike;;;;;;;;;;;;;;
 motoraid;Motor Raid;KeishoMulti;;;;Bike;;;;;;;;;;;;;;
+Nirin;Nirin;LinuxLoaderMulti;;;;Bike;;;;;;;;;;;;;;
+RingRiders;Ring Riders;LinuxLoaderMulti;;;;Bike *FFB*;;;;;;;;;;;;;;
+SnoCross;Snow Cross;WindowsLoaderMulti;;;;Bike;;;;;;;;;;;;;;
 scrossa;Stadium Cross (World, linkable);MAMEMulti;;1992;Sega;Bike;2;0;paddle,pedal,joystick (8-way),paddle,pedal;imperfect;2;raster;;;;3;;;;
+StormRider;Storm Rider;WindowsLoaderMulti;;;;Bike;;;;;;;;;;;;;;

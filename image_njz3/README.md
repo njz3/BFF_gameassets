@@ -17,7 +17,7 @@ Les dernières versions des émulateurs sont utilisés, en particulier :
 - Flycast pour Naomi 1/2 et Atomiswave
 - hikaruloader pour les jeux Gaelco ou Hikaru
 - Dolphin pour les jeux Triforce
-- Teknoparrot pour les jeux sur plateforme PC
+- windowsloader pour les jeux d'arcade Windows, linuxloader pour les jeux Lindbergh, Namco et Gaelco sous Linux
 
 Le retour de force est soit natif à la plateforme ou à l'émulateur (Keisho,
 supermodel), soit généré par le FFB plugin de Boomslangnz. Il a été réglé dans
@@ -32,8 +32,7 @@ chaque jeu. Il y a des exemples de ControlSets disponibles dans le dossier
 ```Documents\BackForceFeeder\ControlSets-XXX```
 
 La distribution fonctionne en mode FullHD (1920x1080) sur l'ensemble des jeux. 
-En se limitant aux jeux MAME, model 1/2/3 et Flycast (Naomi) la distribution
-peut fonctionner en 24 kHz à l'aide du videoamp en 1024x768i ou 1024x384p, ou
+Elle peut aussi fonctionner en 31 kHz en 640x480p, en 24 kHz à l'aide du videoamp en 1024x768i ou 1024x384p, ou
 en 15 kHz avec le videoamp en mode 1280x240p ou 1280x480i (image étirée).
 
 
@@ -53,7 +52,7 @@ Le SSD est prévu pour fonctionner sur un PC avec :
 utiliser la fonction d'émulation de clavier DInput)
 - soit un moniteur LCD FullHD pour profiter de l'ensemble des jeux, soit un 
 moniteur CRT supportant le 1024x768 (31kHz ou 24kHz entrelacé) pour pratiquement
-tous les jeux hors jeux Teknoparrot HD. 
+tous les jeux (les jeux 16/9e avec des bandes noires).
 Une edition spécifique 15kHz en 1280x240p ou 1280x480i en mode "stretch" est 
 possible avec moins de jeux (uniquement MAME, model 1/2/3 et Naomi via Flycast).
 
@@ -127,32 +126,14 @@ C:\Racecab\Emulators\Supermodel
 C:\Racecab\Emulators\Supermodel LINK
 ```
 
-Teknoparrot:
-```
-C:\Racecab\Games\Batman - Raw Thrills PC Based\ZeusSP
-C:\Racecab\Games\Chase H.Q. 2 - Taito Type X 2
-C:\Racecab\Games\Daytona Championship USA\Sega\Daytona
-C:\Racecab\Games\Daytona Championship USA New Season Edition\Sega\Daytona
-C:\Racecab\Games\Dirty Drivin - Raw Thrills PC Based
-C:\Racecab\Games\Ford Racing Full Blown - SEGA Arcade PC Based\FordRacing
-C:\Racecab\Games\GTI Club Super Mini Fiesta - Konami PC Based
-C:\Racecab\Games\H2 Overdrive - Raw Thrills PC based
-C:\Racecab\Games\Initial D 4 - SEGA Lindbergh
-C:\Racecab\Games\Initial D 4 Export (Fr Traduction) - SEGA Lindbergh
-C:\Racecab\Games\Initial D 5 Export - SEGA Lindbergh
-C:\Racecab\Games\Initial D 6 AA - SEGA Ringedge
-C:\Racecab\Games\Initial D 7 AAX - SEGA Ringedge
-C:\Racecab\Games\Initial D 8 Infinity - SEGA Ringedge
-C:\Racecab\Games\Initial D Arcade Stage Zero v.2.30 - SEGA NU
-C:\Racecab\Games\Mario Kart Arcade GP DX (V1.10 - Mod FR 1h) - Namco ES3
-C:\Racecab\Games\Outrun 2 SP SDX - SEGA Lindbergh\disk0\Jennifer
-C:\Racecab\Games\R-Tuned Ultimate Street Racing - SEGA Lindbergh
-```
-Attention pour les jeux Lindbergh comme Outrun2, il faut en plus copier les dll `opengl32.dll`
-et `SDL2.dll` dans `C:\Racecab\Emulators\Teknoparrot\TeknoParrot`
+Pour les jeux PC (windowsloader et linuxloader), les jeux sont dans
+`C:\Racecab\Games` ; le chemin exact attendu pour chacun est dans
+`Emulators\windowsloader\RunWindowsLoaderGame.cmd` et
+`Emulators\linuxloader\RunLinuxLoaderGame.cmd`, une ligne par jeu. Leur retour
+de force est émis par le chargeur : aucun plugin FFB n'est à installer.
 
 Lancer MAME, vérifier qu'un jeu se lance.
-Lancer Teknoparrot, vérifier qu'un jeu se lance.
+Lancer windowsloader et linuxloader, vérifier qu'un jeu se lance.
 
 
 # Les deux scripts de configuration : résolution et cabine
@@ -371,12 +352,11 @@ plutôt que de déposer une configuration à trous.
 
 ### Les listes de jeux suivent la résolution
 
-Tous les jeux MAME, Keisho, Supermodel et Flycast tournent en basse
-résolution, mais pas tous les TeknoParrot ni tous les jeux de moto. Les
-variantes `romlists\TeknoParrot<RES>.txt` et `Bike3D<RES>.txt` ne retirent pas
-les lignes, elles les **commentent** avec un `#`, donc le fichier garde sa
-structure. En dessous de 1024x768 : 22 jeux TeknoParrot au lieu de 59, et 11
-motos au lieu de 18.
+Les listes `romlists\ArcadeLoaders<RES>.txt` et `Bike3D<RES>.txt` ont une
+variante par résolution. Pour y cacher un jeu sans le retirer, **commentez** sa
+ligne avec un `#` : le fichier garde sa structure. Aucun jeu n'est caché
+aujourd'hui, linuxloader et windowsloader tenant les basses résolutions (les
+jeux 16/9e gardent des bandes noires en 4:3).
 
 ### Super-résolution : plein écran sans bordure, étiré
 
@@ -440,7 +420,7 @@ Tous les jeux fonctionnent en Full HD.
 - CRT 1280x960p/i (moniteur PC ou Videoamp 31 kHz entrelacé sur VGA natif)
 - CRT 1024x768p/i (moniteur PC ou Videoamp 24 kHz entrelacé sur VGA natif)
 
-Tous les jeux sauf certains Teknoparrot qui ne supportent que la HD 16/9e.
+Tous les jeux ; ceux qui ne connaissent que le 16/9e ont des bandes noires.
 
 
 - CRT 640x480p (Videoamp 31 kHz progressif)
@@ -529,7 +509,10 @@ L'image est passée d'un fichier `.bat` par jeu à **un lanceur générique par
 | `Flycast` / `Flycast LINK` | `RunFlycastGame.cmd` | `RunFlycastLinkGame.cmd` |
 | `Mame` / `Mame LINK` | `RunMAMEGame.cmd` | `RunMAMELinkGame.cmd` |
 | `Mame Namco LINK` | — | `RunMAMENamcoLinkGame.cmd` |
-| `Teknoparrot<version>` | `RunTeknoParrotGame.cmd` | `RunTeknoParrotLinkGame.cmd` |
+| `windowsloader` / `windowsloader LINK` | `RunWindowsLoaderGame.cmd` | `RunWindowsLoaderLinkGame.cmd` |
+| `linuxloader` / `linuxloader LINK` | `RunLinuxLoaderGame.cmd` | `RunLinuxLoaderLinkGame.cmd` |
+| `Hikaruloader` | `RunHikaruloaderGame.cmd` | `RunHikaruloaderLinkGame.cmd` |
+| `Teknoparrot-latest` (hors menus, pour comparer) | `RunTeknoParrotGame.cmd` | `RunTeknoParrotLinkGame.cmd` |
 | `Dolphin`, `Triforce` | `RunDolphinGame.cmd`, `RunTriforceGame.cmd` | — |
 
 AttractPlus les appelle toujours de la même façon, définie dans
@@ -883,12 +866,12 @@ déplacez les lignes dans le fichier ; pour cacher un jeu, mettez un `#` en
 début de ligne.
 
 Les listes sont dans `C:\Racecab\AttractPlus\romlists`, une par affichage —
-`Model3Supermodel.txt`, `Naomi.txt`, `MAME3D.txt`, `TeknoParrot.txt`, les listes par émulateur (`Keisho.txt`, `Supermodel.txt`, `Flycast.txt`, `Hikaruloader.txt`, menu `Emulators.txt`), et leur
+`Model3Supermodel.txt`, `Naomi.txt`, `MAME3D.txt`, `ArcadeLoaders.txt`, les listes par émulateur (`Keisho.txt`, `Supermodel.txt`, `Flycast.txt`, `Hikaruloader.txt`, menu `Emulators.txt`), et leur
 équivalent `...Multi.txt` pour le mode link. Chaque liste existe aussi en
 `.csv`, au contenu identique : **modifiez les deux**.
 
 Faites une sauvegarde avant d'éditer. Les listes `Bike3D_<résolution>.txt` et
-`TeknoParrot_<résolution>.txt` sont des variantes par résolution, utilisées
+`ArcadeLoaders_<résolution>.txt` sont des variantes par résolution, utilisées
 quand le moniteur ne permet pas tous les jeux : si vous ajoutez un jeu, pensez
 à le faire dans la variante correspondant à vos résolutions.
 
@@ -1411,6 +1394,10 @@ Retour de force massif sur `vr`, `orunners`, `acedrive`, `victlap`. Aucun sur
 
 ## Jeux Teknoparrot
 
+> Les menus n'utilisent plus TeknoParrot : windowsloader et linuxloader l'ont
+> remplacé. `Emulators\Teknoparrot-latest` reste en place pour comparer ; ce qui
+> suit ne concerne que lui.
+
 ### Le mode link tient entièrement au suffixe `_link`
 
 Solo et link partagent le même dossier et le même exécutable : **seul
@@ -1928,27 +1915,20 @@ cours d'analyse).
 
 
 
-# Annexe A - Jeux qui ne quittent pas avec ESC
+# Annexe A - Quitter un jeu avec ESC
 
 On quitte un jeu avec la touche ESC : soit par la règle clavier du profil du
 jeu dans le BackForceFeeder (maintenir des boutons du panneau), soit avec un
 vrai clavier. Sur une borne en accès public, la règle BFF est désactivée et
 seul un vrai clavier permet de quitter.
 
-Les jeux suivants ne quittent pas avec ESC. Il faut mettre Alt+F4 dans la
-règle clavier de leur profil BFF :
+Les jeux lancés par windowsloader et linuxloader quittent tous avec ESC, y
+compris ceux que TeknoParrot ne fermait que par Alt+F4 ou par l'arrêt du
+processus (Batman, Outrun 2 SP SDX, Sega Racing Classic, Cars).
 
-| Jeu                    | Émulateur                 | Pour quitter                                                       |
-|------------------------|---------------------------|--------------------------------------------------------------------|
-| Batman                 | TeknoParrot (Raw Thrills) | Alt+F4                                                             |
-| Outrun 2 SP DX         | TeknoParrot (Lindbergh)   | Alt+F4                                                             |
-| Sega Racing Classic    | TeknoParrot               | Alt+F4                                                             |
-| Cars                   | TeknoParrot (Raw Thrills) | ni ESC ni Alt+F4 : seul l'arrêt du processus le ferme (à corriger) |
-
-Un jeu lancé en administrateur (`Elevate`, ou `RequiresAdmin` dans son profil
-TeknoParrot) ne reçoit pas les touches simulées par le BFF, qui ne tourne pas
-en administrateur : seul un vrai clavier le quitte. WMMT6 est donc lancé sans
-`Elevate` et avec `RequiresAdmin` à false dans ses profils utilisateur.
+Un jeu lancé en administrateur ne reçoit pas les touches simulées par le BFF,
+qui ne tourne pas en administrateur : seul un vrai clavier le quitte. Les
+lanceurs de l'image ne lancent donc aucun jeu en administrateur.
 
 Les jeux multi-cartes de Flycast (F355 Challenge 1 et 2) ouvrent une fenêtre
 par carte : `RunFlycastGame.cmd` ferme toutes les fenêtres de flycast dès que
