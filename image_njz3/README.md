@@ -322,7 +322,8 @@ C:\Racecab\Utils\reset_ssd_params.bat -Cabine _link_cab1 -Video SetLCD_1920x1080
 Il ferme AttractMode Plus et BFF et dit ce qu'il va effacer (`-WhatIf` s'arrête
 là). Après confirmation, il vide `Saves`, les statistiques, les journaux et la
 licence BFF de l'ancienne machine, repose les NVRAM depuis les modèles et lance
-le script de résolution. Restent à faire à la main : l'adresse réseau, la licence
+le script de résolution. Il efface tous les `*.dat` de BFF : poser la licence de
+la nouvelle machine **après**. Restent à faire à la main : l'adresse réseau, la licence
 et le calibrage de BFF.
 
 Les autres options de Build-Config : `-forcabinet _link_cabN` prépare les

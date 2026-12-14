@@ -1,6 +1,7 @@
 @ECHO OFF
 CONSOLESTATE /Min
 
-killProcess.vbs "BackForceFeeder.exe"
+:: Ferme BFF normalement, pour qu il arrete la carte et enregistre ses reglages
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%~dp0Close-BFF.ps1"
 CALL killAttractModePlus.bat
 shutdown /r /t 1

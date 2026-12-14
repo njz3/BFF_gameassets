@@ -12,12 +12,13 @@
     2. dit ce qui va etre efface, avec les tailles, et demande confirmation ;
     3. arrete et desactive les taches planifiees qui lancent un programme de
        C:\Temp (la capture d'ecran "BFF - capture"), puis arrete les
-       programmes lances depuis C:\Temp (vjoydffb, boucle de capture) ;
+       programmes lances depuis C:\Temp (vjoydffb, boucle de capture), et
+       ferme le BackForceFeeder ;
     4. vide C:\Racecab\Saves (le dossier lui-meme reste), les statistiques
        d'AttractPlus, et retire les dossiers de travail _a_supprimer-*,
        _sauvegardes et _tests_* de la racine ; efface les journaux et
        fichiers de debug que les jeux TeknoParrot ecrivent en tournant (voir
-       JournauxDesJeux) ; ferme le BackForceFeeder et efface ses licences
+       JournauxDesJeux) ; efface les licences du BackForceFeeder
        (*.dat : elles dependent de la machine, le nouvel utilisateur demande
        la sienne) et les temoins de l'assistant d'etalonnage, ce que faisait
        reset_ssd_params.bat ;
@@ -127,6 +128,19 @@ function JournauxDesJeux {
   }
 }
 
+# Le BackForceFeeder (WPF, l'ancienne GUI ou la console), par son nom : il ne
+# tourne pas depuis C:\Racecab.
+function ProcessusBff {
+  @(Get-Process -Name 'BackForceFeederWPF', 'BackForceFeederGUI', 'BackForceFeeder' -ErrorAction SilentlyContinue)
+}
+
+# Normalement d'abord, de force s'il tourne encore apres 15 s, ou depuis WinRM,
+# d'ou sa fenetre n'est pas joignable (voir Close-BFF.ps1).
+function FermerBff {
+  & powershell.exe -NoProfile -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot 'Close-BFF.ps1') -Forcer
+  if ($LASTEXITCODE -ne 0) { throw 'le BackForceFeeder tourne encore : le fermer a la main, aucun fichier n a ete efface' }
+}
+
 # ------------------------------------------------------------ 1. verifications
 if (-not (Test-Path -LiteralPath $BUILD)) { throw "introuvable : $BUILD" }
 
@@ -187,7 +201,9 @@ $tailleJournaux = '{0:N1} Mo' -f ((($journaux | Measure-Object Length -Sum).Sum)
 
 Write-Host "`n=== Remise a zero de la borne : cabine $Cabine"
 Write-Host "`nArreter :"
-if (-not $taches -and -not $outils) { Write-Host '  rien' }
+$bff = @(ProcessusBff)
+if (-not $taches -and -not $outils -and -not $bff) { Write-Host '  rien' }
+foreach ($p in $bff) { Write-Host "  $($p.Name) ($($p.Id))" }
 foreach ($t in $taches) { Write-Host "  tache planifiee '$($t.TaskName)' (arretee puis desactivee)" }
 foreach ($p in $outils) { Write-Host "  programme $($p.ProcessId) : $($p.CommandLine)" }
 Write-Host "`nEffacer pour de bon :"
@@ -223,6 +239,8 @@ foreach ($p in $outils) {
   Write-Host "programme $($p.ProcessId) $($p.Name) arrete"
 }
 
+if (ProcessusBff) { FermerBff; Write-Host 'BackForceFeeder ferme' }
+
 # ------------------------------------------------------------ 4. menage
 Vider $SAVES
 Vider $stats
@@ -237,9 +255,6 @@ foreach ($f in $journaux) {
 }
 Write-Host "Saves, statistiques d'AttractPlus, dossiers de travail et journaux des jeux vides"
 
-# Le BackForceFeeder, par son nom : il ne tourne pas depuis C:\Racecab
-Get-Process -Name 'BackForceFeeder' -ErrorAction SilentlyContinue | ForEach-Object {
-  Stop-Process -Id $_.Id -Force; Write-Host "BackForceFeeder ($($_.Id)) ferme" }
 foreach ($f in @($licences | ForEach-Object FullName) + $temoinsAssistant) {
   try { Remove-Item -LiteralPath $f -Force -ErrorAction Stop; Write-Host "efface : $f" }
   catch { Write-Warning "non efface : $f ($($_.Exception.Message))" }
@@ -267,8 +282,8 @@ Write-Host @"
 
 Remise a zero terminee pour $Cabine. Restent, a la main :
   - reseau Windows, bornes reliees seulement : Utils\SetWindowsNetwork_RunAsAdmin.bat, choix $numCab ;
-  - BackForceFeeder : demander la licence de la machine (son ID s'affiche au
-    demarrage de BFF), ControlSets du panneau, etalonnage ;
+  - BackForceFeeder : poser maintenant la licence de la machine (son ID
+    s'affiche au demarrage de BFF), ControlSets du panneau, etalonnage ;
   - vider la corbeille ;
   - le controle final (IMAGE.md 2.13), puis UWF si la borne doit etre protegee,
     avec $SAVES comme seule exclusion.
