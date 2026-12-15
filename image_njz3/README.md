@@ -12,7 +12,7 @@ force. Tout ce qui concerne les listes de jeux se passe dans
 `C:\Racecab\AttractPlus`.
 Les dernières versions des émulateurs sont utilisées, en particulier :
 - MAME pour les jeux anciens, ou ceux des générations 90/2000 de Namco ou Taito par exemple.
-- Keisho pour Sega Model 2, et Supermodel pour Sega Model 3 ; chacun propose aussi des jeux de l'autre, en second choix
+- Keisho et Supermodel pour Sega Model 1, 2 et 3
 - Flycast pour Naomi 1/2 et Atomiswave
 - hikaruloader pour les jeux Hikaru et Gaelco, et les jeux Naomi en second choix
 - Dolphin, dans sa version Triforce, pour les jeux Triforce
