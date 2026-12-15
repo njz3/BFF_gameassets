@@ -9,7 +9,8 @@
 ::   SetCabinet.bat 2          cette borne devient la cabine 2 (link en place)
 ::   SetCabinet.bat 3 4        cabine 3 d un link a 4 bornes
 ::   SetCabinet.bat _link_cab1 2
-::   SetCabinet.bat 0          borne seule (_single)
+::   SetCabinet.bat 0          borne seule : elle prend la cabine 1, qui joue
+::                             aussi en solo (_single n est pas une identite)
 ::
 :: Tout passe par Utils\config\Build-Config.ps1 -cabinet / -linksize (voir
 :: son aide : Build-Config.ps1 sans argument). Les modeles link de la cabine
@@ -39,10 +40,12 @@ if defined INTERACTIF if not "%CAB%"=="0" (
 )
 if "%CAB%"=="" goto :aide
 
-:: 3 -> _link_cab3, 0 -> _single ; un nom complet est garde tel quel
+:: 3 -> _link_cab3, 0 -> _link_cab1 (borne seule) ; un nom complet est garde
+:: tel quel
 set "ID=%CAB%"
-if "%CAB%"=="0" set "ID=_single"
-echo %CAB%| findstr /R "^[0-9][0-9]*$" >nul && if not "%CAB%"=="0" set "ID=_link_cab%CAB%"
+echo %CAB%| findstr /R "^[0-9][0-9]*$" >nul && set "ID=_link_cab%CAB%"
+if "%CAB%"=="0" set "ID=_link_cab1"
+if "%CAB%"=="0" echo Borne seule : cabine 1. Le solo ou le link se choisit dans AttractPlus.
 
 set "ARGS=-cabinet %ID%"
 if not "%TAILLE%"=="" set "ARGS=%ARGS% -linksize %TAILLE%"
@@ -76,7 +79,7 @@ goto :fin
 
 :aide
 echo Usage : %~nx0 ^<cabine^> [nombre de bornes]
-echo   cabine : 1 a 16 (ou _link_cab1 a _link_cab16), 0 pour une borne seule
+echo   cabine : 1 a 16 (ou _link_cab1 a _link_cab16), 0 pour une borne seule (cabine 1)
 echo   nombre de bornes : 2, 4, 6 ... 16 (omis : celui en place)
 
 :fin

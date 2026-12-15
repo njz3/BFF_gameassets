@@ -145,7 +145,8 @@
   Old name: -res.
 
 .PARAMETER cabinet
-  Changes the identity of THIS machine: _single, or _link_cab1 to _link_cab16. Rewrites set_cab_id.bat,
+  Changes the identity of THIS machine: _link_cab1 to _link_cab16 (_link_cab1 for a cabinet alone: it
+  plays solo as well; _single, the solo folders' line, is refused). Rewrites set_cab_id.bat,
   then lays everything again, the link models included (state: the link best times of the old identity
   are lost). Rare, usually when a disk is cloned. The cabinet number must not exceed -linksize.
   Old name: -cabine.
@@ -349,6 +350,11 @@ function EcrireResEnPlace([string]$res) {
 
 # --- quelle cabine, quelle resolution -------------------------------------
 if ($Cabine -and $PourCabine) { throw '-Cabine et -PourCabine s excluent' }
+# _single n'est que la ligne des dossiers solo : des cibles link n'ont pas de
+# modele _single. Refuse ici, avant toute ecriture.
+if ('_single' -in $Cabine, $PourCabine) {
+    throw '_single n est pas une identite de borne : une borne seule prend _link_cab1. Rien n a ete change.'
+}
 
 $cabAvant = LireCabId
 if ($Cabine) {

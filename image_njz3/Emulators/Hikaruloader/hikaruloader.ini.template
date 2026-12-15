@@ -70,7 +70,7 @@ INTEGER_SCALE = false
 GRAPHICS_API = OPENGL
 
 # Vertical sync: true or false. Default: false
-VSYNC = false
+VSYNC = true
 
 # Waits between frames to hold FPS_TARGET: true or false.
 # Default: true
@@ -258,8 +258,9 @@ OUTPUT = AUTO
 # 50 both at their full level. Default: 50
 BALANCE = 50
 
-# The volume, 0 to 100 percent. Default: 100
-VOLUME = 100
+# The volume, 0 to 400 percent: over 100 the sound is amplified, a limiter
+# keeping the peaks under full scale. Default: 100
+VOLUME = 200
 
 # The sound of the game's attract, while nobody plays: AUTO, as its EEPROM
 # holds it (the BIOS's ADVERTISE SOUND, off on a new board); OFF or ON,
