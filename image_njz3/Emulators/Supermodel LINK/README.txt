@@ -105,6 +105,9 @@ directories should be created:
     Config/Supermodel.ini   Configuration file containing default input
                             settings.
     Config/Games.xml        Game and ROM set definitions.
+    Config/Overlays/        Directory for overlays of Games.xml: files that
+                            add ROM patches to one game. Each file is named
+                            after its ROM set (for example, srally2.xml).
     NVRAM/                  Directory where NVRAM contents will be saved.
     ROMs/                   Directory conveniently included (but not required)
                             for placing ROM sets.
@@ -1183,7 +1186,7 @@ be used to tune Supermodel on a game-by-game basis.  Global settings must be
 placed in the 'Global' section and game-specific settings in sections named
 after the ROM sets.  ROM sets must be typed in lower case and use the MAME
 (http://www.mamedev.org) naming convention.  They can be obtained by running
-'supermodel -print-games'.
+'supermodel -list-games'.
 
 Input mappings are special.  They are only read from the 'Global' section!
 
@@ -1307,9 +1310,11 @@ controllers.
 Keyboard Settings:
 
 The rate at which analog controls' values increase or decrease when controlled
-by a key can be set with the InputyKeySensitivity option.  It takes a value in
+by a key can be set with the InputKeySensitivity option.  It takes a value in
 the range 1-100, with 100 being the most sensitive (fastest response) and 1
-being the least sensitive (slowest response).  The default value is 25.
+being the least sensitive (slowest response).  The value is the percentage of
+the full range that the control moves in each frame, and can have decimals.
+The default value is 25.
 
 The speed with which analog controls return to their rest or 'off' values after
 a key has been released is configured with InputKeyDecaySpeed.  This takes a
@@ -1419,7 +1424,7 @@ not.  All options are case sensitive.
 
     ----------------
 
-    Option:         -print-games
+    Option:         -list-games
 
     Description:    Lists all supported ROM sets.  Not all supported ROM sets
                     are playable yet.
@@ -1431,7 +1436,7 @@ not.  All options are case sensitive.
     Description:    The game to load when the ZIP file holds several, as a
                     MAME merged ROM set does: the parent and its clones in the
                     parent's ZIP file.  <name> is the ROM set's name, as listed
-                    by -print-games (e.g., 'supermodel daytona2.zip
+                    by -list-games (e.g., 'supermodel daytona2.zip
                     -game=dayto2pe').  A clone whose own files are in the ZIP
                     file but not its parent's reads them from the parent's ZIP
                     file in the same directory.  Without this option, a merged
@@ -1834,9 +1839,23 @@ not.  All options are case sensitive.
                     (for example behind a cabinet's front-end, or when another
                     window takes the focus).  By default, DirectInput reads
                     them only while the window has the focus.  The keyboard
-                    and the mouse are not affected.  Applies to DirectInput
-                    only: SDL always reads joysticks in the background.
-                    Available only on Windows.
+                    and the mouse are not affected (see '-background-keyboard'
+                    for the keyboard).  Applies to DirectInput only: SDL
+                    always reads joysticks in the background.  Available only
+                    on Windows.
+
+    ----------------
+
+    Option:         -background-keyboard
+                    -no-background-keyboard
+
+    Description:    Keeps reading the keyboard, the emulator's keys (Escape)
+                    included, while the Supermodel window is in the background:
+                    a cabinet whose front-end keeps the focus after starting
+                    the game.  The keys are then read whatever window they are
+                    typed in.  By default, only while the window has the focus.
+                    Input systems dinput and rawinput; not sdl.  Same as the
+                    BackgroundKeyboard setting.  Available only on Windows.
 
     ----------------
 
@@ -2237,6 +2256,82 @@ All settings are case sensitive.
 
     ----------------
 
+    Name:           FFBEnhanced
+
+    Argument:       Boolean (false by default).  Command line: -ffb-enhanced,
+                    -no-ffb-enhanced.
+
+    Description:    Sega Rally 2 (srally2) only: the ENHANCED force feedback
+                    of the native PC port (snicolast/SegaRally2Native, FFB
+                    MODE ENHANCED).  During a race, the wheel's force is
+                    worked out from the player's car in the game's RAM:
+                    self-aligning torque from the front tyres' slip angle,
+                    the surfaces (gravel and sand rougher than asphalt, snow
+                    and ice lighter), bumps, the front wheels locking or
+                    spinning, hits on walls and the scenery (when the game
+                    plays its collision sound, or pushes the car off a wall:
+                    scrapes, taps and the tail clipping a wall included) and
+                    on other cars, landings,
+                    a low speed centring, and the wheel's own damper.  The
+                    drive board still runs; its effects are played again when
+                    the race is over, and outside the races.  false: the
+                    drive board's own force, as before.  Set in the settings
+                    menu's Force feedback page; applied at once.
+
+    ----------------
+
+    Name:           FFBEnhancedPlus
+
+    Argument:       Boolean (false by default).  Command line:
+                    -ffb-enhanced-plus, -no-ffb-enhanced-plus.
+
+    Description:    Sega Rally 2 only, with FFBEnhanced on: ENHANCED PLUS,
+                    ENHANCED and its per-wheel parts, from each wheel's
+                    suspension and the ground's height under it in the
+                    game's RAM: the pull of a side slope (the wheel drifts
+                    to the low side), the steering heavier into a dip or a
+                    compression and lighter over a crest, and a bump under
+                    one front wheel kicking the wheel to its side.  On a
+                    landing, a front wheel down first kicks the wheel to its
+                    side, and a nose-first landing thumps harder (with
+                    Impacts).  false: ENHANCED as it is.  Strengths:
+                    FFBEnhancedPlusSlope, FFBEnhancedPlusLoad and
+                    FFBEnhancedPlusKicks, percent, 50 by default (the side
+                    slope, the load, the kicks under one wheel); "PLUS:"
+                    sliders in the menu.  The
+                    game simulates no drivetrain (its four wheel speeds are
+                    one) and moves no weight under braking, so there is
+                    nothing of either.  Applied at once.
+
+    ----------------
+
+    Name:           FFBEnhancedSelfAligning, FFBEnhancedRoad,
+                    FFBEnhancedImpacts, FFBEnhancedDamper,
+                    FFBEnhancedCentring, FFBEnhancedContactDelay
+
+    Argument:       Integers: percent (70, 50, 70, 20 and 25 by default),
+                    and frames, 0 to 15 (4 by default) for the delay.
+
+    Description:    FFBEnhanced's strengths, as the port's wheel.ini has them
+                    (ffb_sat, ffb_road, ffb_impacts, ffb_damper, ffb_spring
+                    and ffb_contact_delay): the self-aligning torque (and the
+                    weight of the bend), the surfaces and bumps, the hits and
+                    landings, the wheel's damper effect while ENHANCED drives
+                    it, the centring at low speed, and the frames a hit by
+                    another car waits to fall with the picture ("Car hit
+                    timing" in the menu: not a detection, car hits come
+                    from the game's own collision push; counted from the old
+                    collision sound, a frame after contact, so 0 is felt 1
+                    frame after contact; wall hits are never delayed).  In the air, the wheel goes light: the
+                    surfaces, bumps, centring and damper fade with the front
+                    wheels' load, as the self-aligning torque does; the
+                    landing's thump and the hits stay.
+                    ForceFeedbackGain and the limits per effect apply after
+                    them.  SR2_FFB_LOG=1 (environment) prints the force's
+                    parts every frame of a race.
+
+    ----------------
+
     Name:           ForceFeedbackDevice
 
     Argument:       String: a joystick's name, as the input system gives it
@@ -2278,6 +2373,20 @@ All settings are case sensitive.
                     default behavior).  DirectInput only.  Equivalent to the
                     '-background-input' command line option.  Available only on
                     Windows.
+
+    ----------------
+
+    Name:           BackgroundKeyboard
+
+    Argument:       Boolean (false by default).
+
+    Description:    If true, the keyboard is read, Escape included, while the
+                    Supermodel window is in the background (whatever window
+                    the keys are typed in); if false, only while it has the
+                    focus.  Input systems dinput and rawinput.  Set in the
+                    settings menu's Controls page.  Equivalent to the
+                    '-background-keyboard' command line option.  Available
+                    only on Windows.
 
     ----------------
 
@@ -2548,6 +2657,16 @@ All settings are case sensitive.
 
     ----------------
 
+    Names:          InputDesertTankMachineGun
+                    InputDesertTankCannon
+
+    Argument:       String.
+
+    Description:    Mappings for the 'Desert Tank' gun buttons.  Can only be
+                    set in the 'Global' section.
+
+    ----------------
+
     Name:           InputLongPass
                     InputLongPass2
                     InputShortPass
@@ -2748,7 +2867,22 @@ All settings are case sensitive.
                     'Wing War' and 'Star Wars Arcade'.  InputThrottle is an
                     analog axis; the up and down buttons move the lever and
                     leave it where it is (the axis takes over when moved).
-                    Can only be set in the 'Global' section.
+                    The lever starts at its minimum.  Can only be set in the
+                    'Global' section.
+
+    ----------------
+
+    Name:           InputHeightLever
+                    InputHeightLeverUp
+                    InputHeightLeverDown
+
+    Argument:       String.
+
+    Description:    Mappings for the height lever in 'Air Rescue', which
+                    also raises and lowers the gun barrel in 'Desert Tank'.
+                    It works like the throttle lever, but starts at the
+                    centre, and InputHeightLever is a full analog axis.  Can
+                    only be set in the 'Global' section.
 
     ----------------
 
@@ -2838,18 +2972,19 @@ All settings are case sensitive.
 
     Name:           InputKeySensitivity
 
-    Argument:       Integer.
+    Argument:       Number.
 
     Description:    The rate at which analog control values increase/decrease
-                    when controlled by a key.  Valid range is 1-100, with 1
-                    being the least sensitive (slowest response).  The default
-                    is 25.  Can only be set in the 'Global' section.
+                    when controlled by a key, as a percentage of the full range
+                    per frame.  Valid range is 1-100, with 1 being the least
+                    sensitive (slowest response).  The default is 25.  Can only
+                    be set in the 'Global' section.
 
     ----------------
 
     Name:           InputKeyDecaySpeed
 
-    Argument:       Integer.
+    Argument:       Number.
 
     Description:    The rate at which analog control values return to their
                     rest or 'off' position after a key has been released.  The
@@ -2858,6 +2993,20 @@ All settings are case sensitive.
                     controls take twice as long to return to their rest state
                     as they do to reach their minimum/maximum values.  Can only
                     be set in the 'Global' section.
+
+    ----------------
+
+    Name:           InputLeverSpeed
+
+    Argument:       Number.
+
+    Description:    The rate at which a lever (the throttle in 'Wing War' and
+                    'Star Wars Arcade', and the height lever in 'Air Rescue'
+                    and 'Desert Tank') moves while its up or down button is
+                    held, as a percentage of its full range per frame.  Valid
+                    range is 0.1-100.  The default is 2, which moves the lever
+                    through its full range in about a second.  Can only be set
+                    in the 'Global' section.
 
     ----------------
 

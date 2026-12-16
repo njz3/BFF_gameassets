@@ -1495,6 +1495,12 @@ part directement au volant : il n'y a pas de liste Raw pour windowsloader.
 # Change log
 
 ---
+2026-12-16:
+- Keisho v0.9.63-82, Supermodel 0.4-20261215-git-c5e0c35, linuxloader 20261216-21, windowsloader 20261216-1.
+- Batman no longer changes Windows' general volume. Wacky Races links again right after a game played alone.
+- windowsloader has no default ALL.Net server any more: Initial D Zero, Initial D 8 and SWDC stay offline unless `TITLE_HOST` is set in `windowsloader.ini.template`.
+
+---
 2026-12-13:
 - windowsloader and linuxloader replace Teknoparrot in every menu (Windows and Linux PC arcade games, single and link). Teknoparrot-latest stays on the disk, out of the menus, for comparison.
 - Keisho replaces the former Model 2 emulator. Hikaruloader replaces Demul (Hikaru, Gaelco, and Naomi as a second choice). The separate MAME for the Namco link is gone: the main MAME does it.

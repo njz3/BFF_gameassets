@@ -43,6 +43,13 @@ REVO_DIR = C:\Racecab\Games\Sega Rally 3 Revo - PC
 [Game.nascar]
 PICK_TIMEOUT = 0
 
+; Initial D Zero, Initial D 8 et SWDC : depuis la 20261216-1, windowsloader n a plus
+; d adresse de serveur ALL.Net par defaut, et ces jeux restent hors ligne. Pour jouer en
+; ligne, donner l adresse du serveur (sans http:// ni port) :
+; [Game.idz]
+; TITLE_HOST = mon-serveur.fr
+; et de meme dans [Game.initiald8] et [Game.swdc].
+
 ; Sorties reseau (lampes, carte de pilotage) vers BackForceFeeder, port 8000 : les profils WinL- de BFF les
 ; lisent en sorties MAME par le reseau (type 3). Choix du proprietaire, 02/12/2026.
 [Outputs]
