@@ -160,8 +160,7 @@ On lance le script du mode vidéo voulu, par exemple
 `Utils\SetCRT31_640x480p.bat`. Il fait, dans l'ordre :
 
 1. `SET RES_EXT=_640x480` — le **suffixe de résolution**. C'est lui qu'on
-   retrouve dans le nom de toutes les variantes de fichiers (`GFX_640x480.ini`,
-   `ArcadeLoaders_640x480.txt`…).
+   retrouve dans le nom de toutes les variantes de fichiers (`GFX_640x480.ini`…).
 2. `SetResolution.exe -w 640 -h 480 -noprompt` — change la résolution de
    Windows.
 3. Pose la NVRAM de Virtua Racing au format de l'écran, 4:3 (`vr_4_3`) ou 16:9
@@ -172,8 +171,8 @@ On lance le script du mode vidéo voulu, par exemple
    - recopie par `XCOPY` les variantes des émulateurs restés en dehors du
      moteur : `GFX<RES>.ini` de Dolphin et des deux Triforce ;
    - appelle `Build-Config.ps1 -resolution <RES>` pour tout le reste : Keisho,
-     Supermodel, Flycast, MAME, Hikaruloader, linuxloader, windowsloader et les
-     listes de jeux d'AttractMode Plus. Build-Config laisse enfin le témoin
+     Supermodel, Flycast, MAME, Hikaruloader, linuxloader, windowsloader et le
+     format d'image d'AttractMode Plus. Build-Config laisse enfin le témoin
      `C:\Racecab\Configured_for<RES>.txt`.
 
 Ce que fait Build-Config avec `-resolution` : il lit `Utils\config\targets.csv`, une
@@ -182,7 +181,7 @@ ligne par fichier à produire, et traite chaque ligne selon son type.
 | Type | Ce qu'il fait | Exemples |
 |---|---|---|
 | `TEMPLATE` | remplit un `.template` : chaque `{{MOT_CLE}}` reçoit sa valeur | `keisho.ini`, `Supermodel.ini`, `emu.cfg` de Flycast |
-| `VARIANT` | recopie le fichier tout fait dont le nom porte `{{RES}}` ou `{{CAB}}` | `ArcadeLoaders{{RES}}.txt`, `Bike3D{{RES}}.txt` |
+| `VARIANT` | recopie le fichier tout fait dont le nom porte `{{RES}}` ou `{{CAB}}` | les `cfg{{CAB}}` de `Mame LINK` |
 | `LINES` | remplace quelques lignes d'un fichier que son programme réécrit lui-même | `aspect_ratio` d'`attract.cfg` |
 | `FOLDER`, `SAVES` | **rien du tout** sur un changement de résolution | les NVRAM |
 | `STALE` | efface, dans le dossier d'écriture (`WRITEDIR_ROOT`), les copies de réglages qui diffèrent de l'original régénéré : l'émulateur les refait au lancement suivant | `Saves\linuxloader_*\linuxloader.ini` |
@@ -203,10 +202,8 @@ Pour voir ce qui serait fait sans rien écrire :
 powershell -ExecutionPolicy Bypass -File C:\Racecab\Utils\config\Build-Config.ps1 -resolution _640x480 -whatif
 ```
 
-**Ajouter une résolution**, c'est : une ligne dans `resolutions.csv`, la
-variante de chaque cible `VARIANT` qui porte `{{RES}}`, et un `SetXXX.bat`
-copié d'un voisin. Sans variante, la cible échoue, sauf si elle est marquée
-`OPTIONAL` dans `targets.csv`.
+**Ajouter une résolution**, c'est : une ligne dans `resolutions.csv`, un
+`GFX_<RES>.ini` pour Dolphin et les Triforce, et un `SetXXX.bat` copié d'un voisin.
 
 ## La configuration de cabine, pas à pas
 
@@ -295,7 +292,8 @@ Build-Config écrit alors :
 - les modèles de la cabine, et par-dessus leur surcouche `<modèle>_<N>bornes`
   quand elle existe : par exemple `Keisho LINK\saves_link_cab1_4bornes`
   (Super GT 24h et Over Rev en `LINK MAX 4`, qui les bloquerait sur
-  « CHECKING NETWORK NOW » à deux bornes).
+  « CHECKING NETWORK NOW » à deux bornes), ou
+  `Supermodel LINK\NVRAM_link_cab1_4bornes`.
 
 Le témoin `_cabine.txt` porte aussi la taille du link (`_link_cab1 4bornes`) :
 changer de taille repose les modèles link, et leurs meilleurs temps sont perdus.
@@ -366,7 +364,7 @@ Six types de cible (un septième, `XML`, ne sert qu'à `Teknoparrot-latest`) :
 | Type | Ce que c'est | Exemple |
 |---|---|---|
 | `TEMPLATE` | un `.template` à mots-clés `{{AINSI}}` → le fichier produit | `keisho.ini`, `Supermodel.ini`, `emu.cfg` de Flycast |
-| `VARIANT` | un fichier déjà écrit, choisi par son nom → recopié | `ArcadeLoaders{{RES}}.txt` |
+| `VARIANT` | un fichier déjà écrit, choisi par son nom → recopié | les `cfg{{CAB}}` de `Mame LINK` |
 | `FOLDER` | un dossier modèle → recopié dans le dossier vivant | les NVRAM, **et seulement au changement de cabine** |
 | `LINES` | quelques lignes d'un fichier que son programme réécrit lui-même → remplacées, le reste gardé | `aspect_ratio` d'`attract.cfg` |
 | `SAVES` | un `FOLDER` rangé par jeu, posé directement dans le dossier d'écriture au changement de cabine | `Saves\linuxloader_*`, `Saves\windowsloader_*` |
@@ -383,14 +381,11 @@ Une cible marquée `OPTIONAL` prévient au lieu d'échouer
 si sa source manque. Un mot-clé resté sans valeur fait échouer la génération
 plutôt que de déposer une configuration à trous.
 
-### Les listes de jeux suivent la résolution
+### Les listes de jeux ne dépendent pas de la résolution
 
-Les listes `romlists\ArcadeLoaders<RES>.txt` (jeux PC) et `Bike3D<RES>.txt`
-(motos) ont une variante par résolution, que Build-Config recopie sur
-`ArcadeLoaders.txt` et `Bike3D.txt`. Pour cacher un jeu à une résolution,
-**commentez** sa ligne avec un `#` dans la variante. Aucun jeu n'est caché
-aujourd'hui : les deux chargeurs tiennent toutes les résolutions de l'image, les
-jeux 16/9e gardant des bandes noires sur un écran 4:3.
+Ni Build-Config ni les scripts de résolution ne touchent aux listes `romlists\*.txt`. Les
+deux chargeurs tiennent toutes les résolutions de l'image, les jeux 16/9e gardant des
+bandes noires sur un écran 4:3.
 
 ### Super-résolution : plein écran sans bordure, étiré
 
@@ -426,7 +421,7 @@ déjà être dans la bonne résolution au lancement : c'est le rôle des
 **Ajouter une super-résolution** : recopier la ligne `_1280x240` de
 `resolutions.csv` en changeant le nom, la largeur et la hauteur ; copier un
 `SetXXX.bat` ; et cloner les variantes de 1280x240 : les `GFX_<RES>.ini` de
-Dolphin et des Triforce, et les listes `ArcadeLoaders` et `Bike3D`.
+Dolphin et des Triforce.
 
 ![Scripts de changement de config vidéo](Utils/images/scriptsconfigvideo.png "Scripts de changement de config vidéo")
 
@@ -878,10 +873,7 @@ Les listes sont dans `C:\Racecab\AttractPlus\romlists`, une par affichage :
 | Multi | Sega Model 1-2-3, Naomi, Arcade PC loaders multi, MAME, Other, Raw Multi |
 | Bike Main | les motos, en solo et en multi ; elles ne sont pas dans les menus des voitures |
 
-Faites une sauvegarde avant d'éditer. `Bike3D.txt` et `ArcadeLoaders.txt` sont
-réécrites à chaque changement de résolution depuis leurs variantes
-`Bike3D_<résolution>.txt` et `ArcadeLoaders_<résolution>.txt` : faites vos
-changements **aussi dans les variantes**, sinon ils seront perdus.
+Faites une sauvegarde avant d'éditer.
 
 
 # Configuration du BackForceFeeder
@@ -1496,8 +1488,14 @@ part directement au volant : il n'y a pas de liste Raw pour windowsloader.
 
 ---
 2026-12-16:
-- Keisho v0.9.63-82, Supermodel 0.4-20261215-git-c5e0c35, linuxloader 20261216-21, windowsloader 20261216-1.
+- Keisho v0.9.63-82, Supermodel 0.4-20261216-git-f5b0f5d, linuxloader 20261216-22, windowsloader 20261216-3.
 - Batman no longer changes Windows' general volume. Wacky Races links again right after a game played alone.
+- Supermodel linked: Daytona USA Saturn Ads, Super GT 24h, Sega Rally and Virtua Racing added. All its linked games, Model 1, 2 and 3, are in one list, SupermodelMulti. Indy 500, Over Rev and Touring Car do not link yet with Supermodel: play them linked with Keisho.
+- AttractPlus: the game lists are the same at every resolution: their 24 copies by resolution (`ArcadeLoaders_*`, `Bike3D_*`) are removed, and Build-Config no longer writes any list.
+- AttractPlus: 15 game lists that no menu opened are removed with their displays (Model2*, Model3*, Naomi, LinuxLoader*, WindowsLoader*, TeknoParrot*); their games are in the other lists, but for the MAME entries of Daytona USA Saturn Ads and GTX.
+- Daytona USA linked (Supermodel): a cabinet closed or started again alone no longer stops the other one, and the link comes back by itself.
+- OutRun 2: the test menu no longer resets the game's settings. Linked, leave the game on both cabinets at the same time, or the last one freezes.
+- Sega World Drivers Championship: the wheel's four colour buttons work again (View1 red, View2 blue, View3 yellow, View4 green).
 - windowsloader has no default ALL.Net server any more: Initial D Zero, Initial D 8 and SWDC stay offline unless `TITLE_HOST` is set in `windowsloader.ini.template`.
 
 ---

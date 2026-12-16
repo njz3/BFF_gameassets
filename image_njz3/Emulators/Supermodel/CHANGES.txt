@@ -14,6 +14,38 @@
 
                                  CHANGE LOG
 
+Commit f5b0f5d on 2026-12-16 by njz3
+
+    Model 2 link: a machine closed or started again no longer stops the others
+
+    The games wait for the flip gate, which only the other machines' data turns:
+    with one machine gone, the others froze for good, and the machine started
+    again stayed on its network check. Now a board without data for 10 seconds,
+    or with a connection lost, goes on alone as a ring of one machine, and the
+    ring is linked again when it is whole. The connections are opened again for
+    as long as the game runs.
+
+    The net board link (Model 1, 2, 3 and System 32) accepts a new connection
+    from the previous machine's address when the former one has been silent for
+    3 seconds: after a power cut, nothing closes it.
+
+    A Daytona USA game started while the other machine is away waits for it at
+    the circuit selection.
+
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+Commit 1aa0fd1 on 2026-12-16 by njz3
+
+    Merge upstream dcadc58: RefreshRate 0, the system's own rate
+
+    RefreshRate = 0 (and -true-hz) runs each system at its own rate; other
+    values are limited to 50-120 Hz. The in-game menu's Display page names that
+    setting, and the full screen set up again from the menu uses the same rate.
+    System 32's mixer and the Visual Studio filters are upstream's tidying up,
+    our own files kept in the filters.
+
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
 Commit c5e0c35 on 2026-12-15 by njz3
 
     Model 3 simulated net board: the link comes back after a cut
@@ -37,6 +69,68 @@ Commit 3ea45a1 on 2026-12-15 by njz3
 
     Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 
+Commit dcadc58 on 2026-12-14 by Ian
+
+    System 32: read each layer's blend register once in the mixer
+
+    SpriteAbove() returns its condition without ? 1 : 0 (as in MAME, after its 
+    review). No change in behaviour.
+
+Commit f5ab370 on 2026-12-13 by Ian
+
+    just tidy up the visual studio project
+
+Commit 4eb6418 on 2026-12-13 by Bart Trzynadlowski
+
+    RefreshRate: 0 selects the system's own rate, other values 50 to 120 Hz
+    (#416)
+
+    * RefreshRate: 0 selects the system's own rate, other values 50 to 120 Hz
+
+    - Add OSD/RefreshRate.h/.cpp: Check() returns a valid setting (0, or a rate
+     limited to 50..120 Hz; a negative value or text that is not a number gives
+     60 Hz), CheckConfig() corrects the setting and logs the change, and GetHz()
+     gives the rate to use.
+    - Add IEmulator::GetNativeRefreshRateHz(): 57.52 Hz on Model 1 and Model 2,
+     57.524 Hz on Model 3 and Pro-1000 (the emulated rate), 60 Hz on System 32.
+    - Main: ValidateConfig() checks the merged config before it is logged. At
+    the
+     start of Supermodel(), RefreshRate = 0 is replaced with the system's rate.
+     The frame limiter and the fullscreen mode use GetHz().
+    - -true-hz sets RefreshRate = 0. The GUI offers "Original system rate",
+     "57.524 Hz" and "60 Hz". The default stays 60 Hz.
+    - The Model 3 and Model 1 sound boards and System 32 use GetHz() instead of
+     their own 45..120 Hz limits.
+    - Update the help text, the configuration file template and the README.
+
+    * RefreshRate: limit bad values where read, keep the setting as typed
+
+    - GetHz() is now the only function: it limits a rate to 50..120 Hz and gives
+     60 Hz for a negative value, without changing the setting, so the runtime
+     configuration log shows the value as typed.
+    - A bad value is logged once. A valid value resets the warning, so a bad
+     value that is set later is logged again.
+    - Remove Check(), CheckConfig() and ValidateConfig(). As for other numeric
+     settings, text that is not a number reads as 0 (the system's own rate).
+
+    * Audio: rename the fixed frame-size margin
+
+    MODEL3_FPS only set a fixed margin of about one frame (17 ms) between the 
+    play and write positions, for all systems; the real frame length is the 
+    number of samples given to OutputAudio(). Rename it and the values made from 
+    it to GUARD_SAMPLES, GUARD_BYTES_M3 and guard_bytes_host. No change in 
+    behavior.
+
+    * RefreshRate: resolve 0 to the system's rate where read
+
+    - GetHz() takes the system's own rate and returns it for RefreshRate = 0, so
+     Main no longer writes the system's rate into the runtime configuration.
+    - Main gets the rate once for the frame limiter and the fullscreen mode, and
+     logs it with the system's own rate.
+    - The Model 3 and Model 1 sound boards get the system's own rate from their
+     owner when they are made. System 32 uses its own frame rate.
+
+    * Refresh rate error message reworded
 Commit 2263401 on 2026-12-13 by njz3
 
     New3D: a model drawn again just as the one before is drawn once
