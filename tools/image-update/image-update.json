@@ -1,0 +1,62 @@
+{
+  "repository": "njz3/BFF_gameassets",
+  "exclude": [
+    "^Utils\\\\(set_cab_id|set_link|set_writedir|set_cab_network_link_cab\\d+)\\.bat$",
+    "^AttractPlus\\\\config\\\\attract\\.(cfg|am)$",
+    "^Emulators\\\\Teknoparrot",
+    "^Emulators\\\\(Dolphin|Triforce)\\\\.+\\\\(GFX\\.ini|GC\\\\.+|Wii\\\\.+)$",
+    "^Emulators\\\\Supermodel( LINK)?\\\\(Saves|ROMs)\\\\",
+    "^Emulators\\\\Keisho( LINK)?\\\\(games\\.xml|keisho\\.ico|lang\\\\.+)$"
+  ],
+  "copies": [
+    { "target": "linuxloader_single\\controls.ini", "source": "Emulators\\linuxloader\\controls.ini" },
+    { "target": "linuxloader_link_cab*\\controls.ini", "source": "Emulators\\linuxloader LINK\\controls.ini" },
+    { "target": "windowsloader_single\\controls.ini", "source": "Emulators\\windowsloader\\controls.ini" },
+    { "target": "windowsloader_link_cab*\\controls.ini", "source": "Emulators\\windowsloader LINK\\controls.ini" },
+    { "target": "hikaruloader_single\\controls.ini", "source": "Emulators\\Hikaruloader\\controls.ini" },
+    { "target": "hikaruloader_link_cab*\\controls.ini", "source": "Emulators\\Hikaruloader\\controls.ini" }
+  ],
+  "notYet": ["Keisho", "MAME", "Flycast", "AttractPlus", "BackForceFeeder"],
+  "components": [
+    {
+      "name": "linuxloader",
+      "version": "3.0.15-ffbedition-20261216-23",
+      "repository": "njz3/linuxloader",
+      "archive": "linuxloader-v3.0.15-ffbedition-20261216-23-njz3-win32.zip",
+      "shipped": "^linuxloader-v[\\d.]+-ffbedition-\\d{8}-\\d+-njz3-win32\\.zip$",
+      "exe": "linuxloader.exe",
+      "include": ".",
+      "destinations": ["Emulators\\linuxloader", "Emulators\\linuxloader LINK"]
+    },
+    {
+      "name": "windowsloader",
+      "version": "0.1.0-20261216-3",
+      "repository": "njz3/windowsloader",
+      "archive": "windowsloader-0.1.0-20261216-3-njz3-windows.zip",
+      "shipped": "^windowsloader-[\\d.]+-\\d{8}-\\d+-njz3-windows\\.zip$",
+      "exe": "windowsloader.exe",
+      "include": ".",
+      "destinations": ["Emulators\\windowsloader", "Emulators\\windowsloader LINK"]
+    },
+    {
+      "name": "hikaruloader",
+      "version": "0.8.21",
+      "repository": "njz3/hikaruloader",
+      "archive": "hikaruloader-0.8.21-win64.zip",
+      "shipped": "^hikaruloader-[\\d.]+-win64\\.zip$",
+      "exe": "hikaruloader.exe",
+      "include": "^(hikaruloader\\.exe|data\\\\.+)$",
+      "destinations": ["Emulators\\Hikaruloader"]
+    },
+    {
+      "name": "Supermodel",
+      "version": "0.4-20261216-git-ad8983f",
+      "repository": "njz3/Supermodel",
+      "archive": "supermodel-0.4-20261216-git-ad8983f-windows.zip",
+      "shipped": "^supermodel-0\\.4-\\d{8}-git-[0-9a-f]+-windows\\.zip$",
+      "exe": "supermodel.exe",
+      "include": "^(supermodel\\.exe|wnaspi32\\.dll|(CHANGES|README|LICENSE)\\.txt|Assets\\\\.+)$",
+      "destinations": ["Emulators\\Supermodel", "Emulators\\Supermodel LINK"]
+    }
+  ]
+}
