@@ -34,7 +34,7 @@ EXIT
 
 :game_fzeroaxgx
 :: As the game's own .cmd did, before the launch
-CALL pressF1.bat 5000
+CALL "%~dp0pressF1.bat" 5000
 set DOLPHIN=dolphin\Dolphin.exe
 set ISO=F-Zero GX (Europe) (En,Fr,De,Es,It).iso
 goto :eof

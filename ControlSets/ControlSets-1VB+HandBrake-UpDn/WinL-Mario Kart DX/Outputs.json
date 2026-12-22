@@ -44,23 +44,23 @@
     "SourceOutput": 0
   },
   {
-    "Name": "",
+    "Name": "LampItem",
     "IsInvertedLogic": false,
     "IsToggle": false,
-    "Source": 1,
-    "SourceName": "",
-    "SourceBit": 4,
+    "Source": 4,
+    "SourceName": "LampItem",
+    "SourceBit": 0,
     "Type": 0,
     "ValueBase": 0,
     "SourceOutput": 0
   },
   {
-    "Name": "",
+    "Name": "LampMario",
     "IsInvertedLogic": false,
     "IsToggle": false,
-    "Source": 1,
-    "SourceName": "",
-    "SourceBit": 5,
+    "Source": 4,
+    "SourceName": "LampMario",
+    "SourceBit": 0,
     "Type": 0,
     "ValueBase": 0,
     "SourceOutput": 0

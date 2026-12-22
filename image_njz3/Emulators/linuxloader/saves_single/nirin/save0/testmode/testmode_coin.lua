@@ -1,0 +1,8 @@
+ö--define
+TRUE = 1
+FALSE = 0
+GAME_COST = 2
+CONTINUE_COST = 2
+FREE_PLAY = TRUE
+CHECK_SUM = 5
+ö

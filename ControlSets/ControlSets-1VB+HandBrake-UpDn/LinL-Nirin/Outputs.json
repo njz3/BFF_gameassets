@@ -33,23 +33,23 @@
     "SourceOutput": 0
   },
   {
-    "Name": "",
+    "Name": "LampView1",
     "IsInvertedLogic": false,
     "IsToggle": false,
-    "Source": 1,
-    "SourceName": "",
-    "SourceBit": 3,
+    "Source": 4,
+    "SourceName": "LampView1",
+    "SourceBit": 0,
     "Type": 0,
     "ValueBase": 0,
     "SourceOutput": 0
   },
   {
-    "Name": "",
+    "Name": "LampTailpipeBlue",
     "IsInvertedLogic": false,
     "IsToggle": false,
-    "Source": 1,
-    "SourceName": "",
-    "SourceBit": 4,
+    "Source": 4,
+    "SourceName": "LampTailpipeBlue",
+    "SourceBit": 0,
     "Type": 0,
     "ValueBase": 0,
     "SourceOutput": 0
@@ -77,12 +77,12 @@
     "SourceOutput": 0
   },
   {
-    "Name": "",
+    "Name": "LampTailpipeWhite",
     "IsInvertedLogic": false,
     "IsToggle": false,
-    "Source": 1,
-    "SourceName": "",
-    "SourceBit": 7,
+    "Source": 4,
+    "SourceName": "LampTailpipeWhite",
+    "SourceBit": 0,
     "Type": 0,
     "ValueBase": 0,
     "SourceOutput": 0

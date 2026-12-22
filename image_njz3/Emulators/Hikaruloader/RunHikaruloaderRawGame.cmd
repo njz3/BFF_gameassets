@@ -42,6 +42,13 @@ if not defined WRITEDIR_ROOT CALL "..\..\Utils\set_writedir.bat"
 set ECRITURE=
 if defined WRITEDIR_ROOT set ECRITURE=--write-dir "%WRITEDIR_ROOT%\hikaruloader_single"
 
+:: Les touches propres a ce jeu : hikaruloader ne les lit que dans son dossier
+:: d ecriture et ne les y recopie pas lui-meme.
+if defined WRITEDIR_ROOT if exist "controls\%ROM%.ini" if not exist "%WRITEDIR_ROOT%\hikaruloader_single\controls\%ROM%.ini" (
+    mkdir "%WRITEDIR_ROOT%\hikaruloader_single\controls" 2>nul
+    copy /Y "controls\%ROM%.ini" "%WRITEDIR_ROOT%\hikaruloader_single\controls\" >nul
+)
+
 hikaruloader.exe -R "C:\Racecab\Emulators\MameRoms" -r %ROM% %ECRITURE%
 
 EXIT

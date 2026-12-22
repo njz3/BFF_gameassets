@@ -61,7 +61,7 @@ if /I "%ROM%"=="MKDX118"                 set "NUMERO=1"
 if /I "%ROM%"=="MKDX"                    set "GAME=C:\Racecab\Games\Mario Kart Arcade GP DX (V1.10 - Mod FR 1h) - Namco ES3\MK_AGP3_FINAL.exe"
 if /I "%ROM%"=="MKDX"                    set "NUMERO=1"
 if /I "%ROM%"=="SSASR"                   set "GAME=C:\Racecab\Games\Sonic & Sega All Stars Racing - SEGA Ringwide\game.exe"
-if /I "%ROM%"=="SRC"                     set "GAME=C:\Sega Racing Classic\d1a.exe"
+if /I "%ROM%"=="SRC"                     set "GAME=C:\Racecab\Games\Sega Racing Classic\d1a.exe"
 :: Sega Rally 3 : une borne choisit Quick Race, l autre appuie sur Start
 :: pendant son decompte de 15 s. Les editions speciales ne marchent qu en
 :: link : elles passent ici, et non plus par TeknoParrot (03/11/2026).
@@ -77,7 +77,7 @@ if /I "%ROM%"=="WMMT5"                   set "GAME=C:\Racecab\Games\Wangan Midni
 if /I "%ROM%"=="WMMT5DXPlus"             set "GAME=C:\Racecab\Games\Wangan Midnight Maximum Tune 5DX+\wmn5r.exe"
 if /I "%ROM%"=="WMMT6"                   set "GAME=C:\Racecab\Games\Wangan Midnight Maximum Tune 6 - Namco ES3B\wmn6r.exe"
 if /I "%ROM%"=="FR"                      set "GAME=C:\Racecab\Games\Ford Racing Full Blown - SEGA Arcade PC Based\FordRacing\fordracing.exe"
-if /I "%ROM%"=="GRID"                    set "GAME=C:\Sega\Grid\GRID.exe"
+if /I "%ROM%"=="GRID"                    set "GAME=C:\Racecab\Games\Sega Grid\Grid\GRID.exe"
 if /I "%ROM%"=="Showdown"                set "GAME=C:\Racecab\Games\Showdown  - SEGA Arcade PC Based\Showdown\Showdown.exe"
 if /I "%ROM%"=="GtiClub3"                set "GAME=C:\Racecab\Games\GTI Club Super Mini Fiesta - Konami PC Based\gti3.exe"
 if /I "%ROM%"=="WastelandRacers"         set "GAME=C:\Racecab\Games\Wasteland Racers 2071 - Trio Tech PC Based\Arcade.exe"
@@ -112,18 +112,18 @@ if /I "%ROM%"=="CrazyRide"               set "GAME=C:\Racecab\Games\Crazy Ride (
 :: - Road Fighters 3D : mode "tennai taisen" (a droite de Road Fighter Challenge), puis oui a
 ::   MATCHING LOCAL AREA sur les deux bornes, dans le compte a rebours.
 :: - H2Overdrive : les deux joueurs se trouvent seuls (Network test du menu de test).
-if /I "%ROM%"=="FNF"                     set "GAME=C:\rawart FnF\sdaemon.exe"
-if /I "%ROM%"=="FNFDrift"                set "GAME=C:\rawart FnFDrift\sdaemon.exe"
-if /I "%ROM%"=="FNFSB"                   set "GAME=C:\rawart FnFSuperbikes\sdaemon.exe"
-if /I "%ROM%"=="FNFSB2"                  set "GAME=C:\rawart FnFSuperbikes2\sdaemon.exe"
-if /I "%ROM%"=="FNFSC"                   set "GAME=C:\rawart FnFSuperCars\sdaemon.exe"
-if /I "%ROM%"=="NicktoonsNitro"          set "GAME=C:\rawart NickToons\sdaemon.exe"
+if /I "%ROM%"=="FNF"                     set "GAME=C:\Racecab\Games\rawart FnF\sdaemon.exe"
+if /I "%ROM%"=="FNFDrift"                set "GAME=C:\Racecab\Games\rawart FnFDrift\sdaemon.exe"
+if /I "%ROM%"=="FNFSB"                   set "GAME=C:\Racecab\Games\rawart FnFSuperbikes\sdaemon.exe"
+if /I "%ROM%"=="FNFSB2"                  set "GAME=C:\Racecab\Games\rawart FnFSuperbikes2\sdaemon.exe"
+if /I "%ROM%"=="FNFSC"                   set "GAME=C:\Racecab\Games\rawart FnFSuperCars\sdaemon.exe"
+if /I "%ROM%"=="NicktoonsNitro"          set "GAME=C:\Racecab\Games\rawart NickToons\sdaemon.exe"
 if /I "%ROM%"=="H2Overdrive"             set "GAME=C:\Racecab\Games\H2 Overdrive - Raw Thrills PC based\sdaemon.exe"
 if /I "%ROM%"=="DirtyDrivin"             set "GAME=C:\Racecab\Games\Dirty Drivin - Raw Thrills PC Based\sdaemon.exe"
 if /I "%ROM%"=="DirtyDrivin"             set "GARGS=-WinPC -Windowed -r 1360x768"
 if /I "%ROM%"=="Cars"                    set "GAME=C:\Racecab\Games\Cars (Disney Pixar) - Raw Thrills PC Based\carscade\sdaemon.exe"
 if /I "%ROM%"=="Batman"                  set "GAME=C:\Racecab\Games\Batman - Raw Thrills PC Based\ZeusSP\sdaemon.exe"
-if /I "%ROM%"=="SnoCross"                set "GAME=C:\rawart Winter X Games Snocross - Raw Thrills PC Based\sdaemon.exe"
+if /I "%ROM%"=="SnoCross"                set "GAME=C:\Racecab\Games\rawart Winter X Games Snocross - Raw Thrills PC Based\sdaemon.exe"
 if /I "%ROM%"=="CrazySpeed"              set "GAME=C:\Racecab\Games\CrazySpeed\release\Client_r.exe"
 if /I "%ROM%"=="RF3D"                    set "GAME=C:\Racecab\Games\Road Fighters 3D - Konami PC Based\jgt.dll"
 for %%j in (FNF FNFDrift FNFSB FNFSB2 FNFSC NicktoonsNitro H2Overdrive DirtyDrivin Cars Batman SnoCross CrazySpeed RF3D) do if /I "%ROM%"=="%%j" set "NUMERO=1"

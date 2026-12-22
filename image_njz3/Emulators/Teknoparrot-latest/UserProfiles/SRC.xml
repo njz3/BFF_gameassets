@@ -3,7 +3,7 @@
   <ProfileName>SRC</ProfileName>
   <GameNameInternal>SEGA Racing Classic</GameNameInternal>
   <GameGenreInternal>Racing</GameGenreInternal>
-  <GamePath>C:\Sega Racing Classic\d1a.exe</GamePath>
+  <GamePath>C:\Racecab\Games\Sega Racing Classic\d1a.exe</GamePath>
   <TestMenuParameter>-t</TestMenuParameter>
   <TestMenuIsExecutable>false</TestMenuIsExecutable>
   <TestMenuIsTerminal>false</TestMenuIsTerminal>

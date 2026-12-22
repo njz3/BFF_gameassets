@@ -38,6 +38,7 @@ MKDX106;Mario Kart DX v1.06;WindowsLoader;;;;Racing *FFB*;;;;;;;;;;;;;;
 MaxHeat3D;Maximum Heat 3D;LinuxLoader;;;;Racing *FFB*;;;;;;;;;;;;;;
 NASCAR;NASCAR Racing;WindowsLoader;;;;Racing *FFB*;;;;;;;;;;;;;;
 NASCARTR;NASCAR Team Racing;WindowsLoader;;;;Racing *FFB*;;;;;;;;;;;;;;
+NFSHEAT;Need for Speed Heat Takedown;WindowsLoader;;;;Racing *FFB*;;;;;;;;;;;;;;
 NFSU;Need for Speed Underground;WindowsLoader;;;;Racing *FFB*;;;;;;;;;;;;;;
 NicktoonsNitro;Nicktoons Nitro;WindowsLoader;;;;;;;;;;;;;;;;;;
 or2spdlx;Outrun 2 SP SDX;LinuxLoader;;;;Racing *FFB*;;;;;;;;;;;;;;

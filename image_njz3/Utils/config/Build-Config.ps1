@@ -30,7 +30,7 @@
   launchers never read the identity.
 
   The values in place are remembered:
-    resolution  C:\Racecab\Configured_for<RES>.txt   (written by this script)
+    resolution  C:\Racecab\image-version.json      ("resolution", and "monitor"; written by this script)
     cabinet     C:\Racecab\Utils\set_cab_id.bat      (set CAB_ID=_link_cabN, rewritten by -cabinet)
     link size   C:\Racecab\Utils\set_link.bat        (SET LINK_SIZE=<N>, written by this script)
   An omitted axis keeps the value in place.
@@ -52,7 +52,7 @@
   THE TABLES (Utils\config\valeurs\)
   ==================================
 
-    resolutions.csv  one line per screen mode, RES = the suffix of the Utils\SetCRT*/SetLCD* scripts
+    resolutions.csv  one line per screen mode, RES = the resolution of a screen of Config-Video.ps1
                      (_1920x1080, _640x480...). Columns: window mode of the loaders (MODE_FENETRE),
                      aspect ratios (ASPECT_CHARGEURS, ASPECT_AP), Flycast rendering (FLYCAST_*),
                      MAME's Virtua Racing view (MAME_VR_VUE), widths and heights...
@@ -122,7 +122,9 @@
     Utils\set_cab_network_link_cabK.bat for K = 1..N: LOCALIP, NEXTIP (the next cabinet of the ring),
                                         LOCALPORT / NEXTPORT (15111+K, for MAME's comm ports).
     Utils\set_cab_id.bat                set CAB_ID=..., with -cabinet only (edited in place).
-    C:\Racecab\Configured_for<RES>.txt  the resolution in place.
+    C:\Racecab\image-version.json      "resolution" in place, its "monitor" when it is known, "cab_id" and
+                                        "cab_count". The rest of the file belongs to the image update. The two
+                                        .bat files above decide: this only repeats them.
   They are generated: do not edit them by hand, run this script.
 
   PREPARING A DISK TO CLONE
@@ -135,17 +137,22 @@
   whose models are chosen file by file and made by hand, without scores or counters). Do it also after
   an emulator update that changes the NVRAM format: let the game migrate them, then save. A model of a
   link of more than two cabinets is never saved automatically: make its <model>_<N>bornes overlay by
-  hand. Utils\Reset-Cabinet.ps1 (reset_ssd_params.bat) then empties Saves and calls
+  hand. Utils\Reset-Cabinet.ps1 then empties Saves and calls
   -cabinet <id> -forcenvram: every model is laid again, as on a new disk.
 
 .PARAMETER resolution
   The screen mode to apply: a RES of resolutions.csv (_1920x1080, _640x480, _1024x384...). Omitted: the
-  one in place (Configured_for<RES>.txt). Normally given by the Utils\SetCRT*/SetLCD* scripts through
-  SetVideoCommon.bat, which also switch Windows to that mode. Configuration only, never state.
+  one in place (image-version.json). Normally given by Config-Video.ps1 (menu, or -Screen),
+  which also switches Windows to that mode. Configuration only, never state.
   Old name: -res.
 
+.PARAMETER monitor
+  With -resolution: the monitor it is for (CRT24_1024x384p, LCD_1920x1080p...), only to be noted in
+  image-version.json. Omitted: the one noted stays when it has that resolution.
+
 .PARAMETER cabinet
-  Changes the identity of THIS machine: _single, or _link_cab1 to _link_cab16. Rewrites set_cab_id.bat,
+  Changes the identity of THIS machine: _link_cab1 to _link_cab16 (_link_cab1 for a cabinet alone: it
+  plays solo as well; _single, the solo folders' line, is refused). Rewrites set_cab_id.bat,
   then lays everything again, the link models included (state: the link best times of the old identity
   are lost). Rare, usually when a disk is cloned. The cabinet number must not exceed -linksize.
   Old name: -cabine.
@@ -206,7 +213,7 @@
   .\Build-Config.ps1 -resolution _640x480 -whatif
   .\Build-Config.ps1 -resolution _640x480
   Switches the configuration to a 31 kHz CRT in 640x480 (look first, then do). Usually run by
-  Utils\SetCRT31_640x480p.bat, which also changes the Windows display mode.
+  Config-Video.ps1 -Screen CRT31_640x480p, which also changes the Windows display mode.
 
 .EXAMPLE
   .\Build-Config.ps1 -apply
@@ -257,6 +264,7 @@
 [CmdletBinding(PositionalBinding = $false)]
 param(
     [Alias('res')][string]$resolution,
+    [Alias('moniteur')][string]$monitor,
     [Alias('cabine')][string]$cabinet,
     [Alias('pourcabine')][string]$forcabinet,
     [Alias('bornes')][ValidateSet(2, 4, 6, 8, 10, 12, 14, 16)][int]$linksize,
@@ -319,13 +327,23 @@ function EcrireCabId([string]$valeur) {
 }
 
 # --- la resolution en place, quand on ne la precise pas --------------------
-# SetVideoCommon.bat laisse un temoin Configured_for<RES>.txt a la racine ;
-# on le reprend, pour que les deux mecanismes parlent le meme langage.
+# image-version.json, a la racine : "resolution", "monitor", "cab_id" et "cab_count", a cote de ce que la
+# mise a jour de l'image y note. Une image plus ancienne avait un fichier Configured_for<RES>.txt : il est lu
+# quand le json ne dit rien, et retire a la premiere ecriture.
+$FICHE = Join-Path $Racine 'image-version.json'
+function LireFiche {
+    if (Test-Path -LiteralPath $FICHE) {
+        try { $o = [IO.File]::ReadAllText($FICHE) | ConvertFrom-Json; if ($o -is [Management.Automation.PSCustomObject]) { return $o } } catch { }
+        Write-Warning "illisible, refait : $FICHE"
+    }
+    New-Object PSObject
+}
 function LireResEnPlace {
+    $res = (LireFiche).resolution
+    if ($res) { return "_$res" }
     $t = Get-ChildItem -LiteralPath $Racine -Filter 'Configured_for*.txt' -ErrorAction SilentlyContinue |
          Select-Object -First 1
-    if (-not $t) { return $null }
-    if ($t.BaseName -match '^Configured_for(.+)$') { return $Matches[1] }
+    if ($t -and $t.BaseName -match '^Configured_for(.+)$') { return $Matches[1] }
     $null
 }
 
@@ -339,16 +357,26 @@ function LireWriteDir {
     if ($m) { $m.Matches[0].Groups[1].Value } else { '' }
 }
 
-function EcrireResEnPlace([string]$res) {
+function EcrireEnPlace([string]$res, [string]$cab, [int]$bornes) {
     if ($WhatIf) { return }
+    $o = LireFiche
+    $ecran = if ($Monitor) { $Monitor } elseif ($o.monitor -match ([regex]::Escape($res) + '[pi]$')) { $o.monitor } else { '' }
+    $valeurs = [ordered]@{ monitor = $ecran; resolution = $res.TrimStart('_'); cab_id = (NumeroCabine $cab); cab_count = $bornes }
+    foreach ($n in $valeurs.Keys) { $o | Add-Member -NotePropertyName $n -NotePropertyValue $valeurs[$n] -Force }
+    # A cote puis a sa place : une coupure ne laisse pas un fichier a moitie ecrit.
+    [IO.File]::WriteAllText("$FICHE.neuf", ($o | ConvertTo-Json -Depth 6), (New-Object Text.UTF8Encoding $false))
+    Move-Item -LiteralPath "$FICHE.neuf" -Destination $FICHE -Force
     Get-ChildItem -LiteralPath $Racine -Filter 'Configured_for*.txt' -ErrorAction SilentlyContinue |
         Remove-Item -Force
-    Set-Content -LiteralPath (Join-Path $Racine "Configured_for$res.txt") `
-                -Value "Configuration done for SSD$res" -Encoding ASCII
 }
 
 # --- quelle cabine, quelle resolution -------------------------------------
 if ($Cabine -and $PourCabine) { throw '-Cabine et -PourCabine s excluent' }
+# _single n'est que la ligne des dossiers solo : des cibles link n'ont pas de
+# modele _single. Refuse ici, avant toute ecriture.
+if ('_single' -in $Cabine, $PourCabine) {
+    throw '_single n est pas une identite de borne : une borne seule prend _link_cab1. Rien n a ete change.'
+}
 
 $cabAvant = LireCabId
 if ($Cabine) {
@@ -364,12 +392,13 @@ if ($Cabine) {
 if (-not $Res) {
     $Res = LireResEnPlace
     if (-not $Res) {
-        throw 'aucune resolution en place (Configured_for*.txt absent) : precisez -Res'
+        throw 'aucune resolution en place (image-version.json) : precisez -resolution'
     }
 }
 
 $r = Lire 'resolutions.csv' | Where-Object { $_.RES -eq $Res }
 if (-not $r) { throw "resolution inconnue : $Res" }
+if ($Monitor -and $Monitor -notmatch ('^(LCD|CRT)\w*' + [regex]::Escape($Res) + '[pi]$')) { throw "$Monitor n est pas un ecran de resolution $Res" }
 
 # --- la taille du link ------------------------------------------------------
 # Utils\set_link.bat la garde (LINK_SIZE) avec les adresses des bornes du
@@ -902,5 +931,5 @@ foreach ($t in $cibles) {
     }
 }
 
-EcrireResEnPlace $Res
+EcrireEnPlace $Res $(if ($Cabine) { $Cabine } else { $cabAvant }) $Bornes
 if (-not $WhatIf) { "resolution en place : $Res   cabine : $Cab" }

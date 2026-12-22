@@ -1,2 +1,2 @@
 cd /d "%~dp0"
-killProcess.vbs serveurmariokart.exe
+taskkill /F /IM serveurmariokart.exe >nul 2>&1

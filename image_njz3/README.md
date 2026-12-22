@@ -12,7 +12,7 @@ force. Tout ce qui concerne les listes de jeux se passe dans
 `C:\Racecab\AttractPlus`.
 Les dernières versions des émulateurs sont utilisées, en particulier :
 - MAME pour les jeux anciens, ou ceux des générations 90/2000 de Namco ou Taito par exemple.
-- Keisho pour Sega Model 2, et Supermodel pour Sega Model 3 ; chacun propose aussi des jeux de l'autre, en second choix
+- Keisho et Supermodel pour Sega Model 1, 2 et 3
 - Flycast pour Naomi 1/2 et Atomiswave
 - hikaruloader pour les jeux Hikaru et Gaelco, et les jeux Naomi en second choix
 - Dolphin, dans sa version Triforce, pour les jeux Triforce
@@ -77,9 +77,7 @@ Mettre réseau privé et désactiver le Firewall.
 
 ![Configuration réseau](Utils/images/networkconfig.png "Configuration réseau")
 
-Voir aussi `C:\Racecab\Utils\README_Racecab_Network_Config.pdf`. Le script
-`Utils\SetWindowsNetwork_RunAsAdmin.bat`, lancé en administrateur, pose l'adresse
-de la cabine choisie.
+Elle se règle dans les paramètres réseau de Windows, sur la carte active.
 
 ## Softs pré-installés
 
@@ -133,8 +131,7 @@ force avec `FFBPluginGUI.exe`, puis vérifier qu'un jeu se lance.
 Keisho, Supermodel, Flycast, hikaruloader, linuxloader et windowsloader
 produisent eux-mêmes leur retour de force et retrouvent vJoy tout seuls : aucun
 plugin n'est à installer, ni dans leur dossier ni dans celui des jeux. Un
-ancien plugin laissé dans le dossier d'un jeu doublerait les effets ;
-`Utils\ffbplugin_off.ps1` écarte ceux qui sont connus.
+ancien plugin laissé dans le dossier d'un jeu doublerait les effets.
 
 # Les deux scripts de configuration : résolution et cabine
 
@@ -145,10 +142,10 @@ même moteur, `Utils\config\Build-Config.ps1`.
 | | Changement de résolution | Configuration de cabine |
 |---|---|---|
 | C'est une propriété du | moniteur | PC de la borne |
-| Script à lancer | `Utils\SetXXX.bat`, un par mode vidéo | `Utils\SetCabinet.bat` |
+| À lancer | `Utils\Config-Video.cmd` | `Utils\config\Build-Config.ps1 -cabinet` |
 | Quand | à chaque changement d'écran | une fois, en général au clonage du disque |
 | Ce qu'il écrit | de la **configuration**, uniquement | de la configuration **et** les NVRAM |
-| Où il note ce qui est en place | `C:\Racecab\Configured_for<RES>.txt` | `Utils\set_cab_id.bat`, et `_cabine.txt` dans chaque dossier NVRAM |
+| Où il note ce qui est en place | `resolution` et `monitor` dans `C:\Racecab\image-version.json` | `Utils\set_cab_id.bat`, et `_cabine.txt` dans chaque dossier NVRAM |
 
 Le choix **solo ou link** n'est ni l'un ni l'autre : c'est le joueur qui le
 fait à chaque partie, en prenant la liste Single ou la liste Multi
@@ -156,25 +153,24 @@ d'AttractMode Plus.
 
 ## Le changement de résolution, pas à pas
 
-On lance le script du mode vidéo voulu, par exemple
-`Utils\SetCRT31_640x480p.bat`. Il fait, dans l'ordre :
+Lancer `Utils\Config-Video.cmd` et choisir l'écran ; en ligne de commande,
+`Config-Video.cmd -Screen CRT31_640x480p`. Les fichiers changés sont d'abord copiés
+dans `_sauvegardes\screen-<date>`. Dans l'ordre :
 
-1. `SET RES_EXT=_640x480` — le **suffixe de résolution**. C'est lui qu'on
-   retrouve dans le nom de toutes les variantes de fichiers (`GFX_640x480.ini`,
-   `ArcadeLoaders_640x480.txt`…).
+1. Il prend la **résolution** de l'écran, ici `_640x480`. C'est elle qu'on
+   retrouve dans le nom de toutes les variantes de fichiers (`GFX_640x480.ini`…).
 2. `SetResolution.exe -w 640 -h 480 -noprompt` — change la résolution de
    Windows.
 3. Pose la NVRAM de Virtua Racing au format de l'écran, 4:3 (`vr_4_3`) ou 16:9
    (`vr_16_9`), dans `Mame`, `Mame LINK`, `Keisho` et `Keisho LINK`. C'est le
    seul jeu dont le format d'image est un réglage de son menu de service.
-4. `CALL SetVideoCommon.bat`, commun à toutes les résolutions, qui :
-   - lit `set_cab_id.bat` pour connaître la cabine en place ;
-   - recopie par `XCOPY` les variantes des émulateurs restés en dehors du
+4. Pour toutes les résolutions, il :
+   - recopie les variantes des émulateurs restés en dehors du
      moteur : `GFX<RES>.ini` de Dolphin et des deux Triforce ;
    - appelle `Build-Config.ps1 -resolution <RES>` pour tout le reste : Keisho,
-     Supermodel, Flycast, MAME, Hikaruloader, linuxloader, windowsloader et les
-     listes de jeux d'AttractMode Plus. Build-Config laisse enfin le témoin
-     `C:\Racecab\Configured_for<RES>.txt`.
+     Supermodel, Flycast, MAME, Hikaruloader, linuxloader, windowsloader et le
+     format d'image d'AttractMode Plus. Build-Config laisse enfin le témoin
+     `C:\Racecab\image-version.json`, avec le moniteur, la cabine et le nombre de bornes.
 
 Ce que fait Build-Config avec `-resolution` : il lit `Utils\config\targets.csv`, une
 ligne par fichier à produire, et traite chaque ligne selon son type.
@@ -182,7 +178,7 @@ ligne par fichier à produire, et traite chaque ligne selon son type.
 | Type | Ce qu'il fait | Exemples |
 |---|---|---|
 | `TEMPLATE` | remplit un `.template` : chaque `{{MOT_CLE}}` reçoit sa valeur | `keisho.ini`, `Supermodel.ini`, `emu.cfg` de Flycast |
-| `VARIANT` | recopie le fichier tout fait dont le nom porte `{{RES}}` ou `{{CAB}}` | `ArcadeLoaders{{RES}}.txt`, `Bike3D{{RES}}.txt` |
+| `VARIANT` | recopie le fichier tout fait dont le nom porte `{{RES}}` ou `{{CAB}}` | les `cfg{{CAB}}` de `Mame LINK` |
 | `LINES` | remplace quelques lignes d'un fichier que son programme réécrit lui-même | `aspect_ratio` d'`attract.cfg` |
 | `FOLDER`, `SAVES` | **rien du tout** sur un changement de résolution | les NVRAM |
 | `STALE` | efface, dans le dossier d'écriture (`WRITEDIR_ROOT`), les copies de réglages qui diffèrent de l'original régénéré : l'émulateur les refait au lancement suivant | `Saves\linuxloader_*\linuxloader.ini` |
@@ -203,17 +199,13 @@ Pour voir ce qui serait fait sans rien écrire :
 powershell -ExecutionPolicy Bypass -File C:\Racecab\Utils\config\Build-Config.ps1 -resolution _640x480 -whatif
 ```
 
-**Ajouter une résolution**, c'est : une ligne dans `resolutions.csv`, la
-variante de chaque cible `VARIANT` qui porte `{{RES}}`, et un `SetXXX.bat`
-copié d'un voisin. Sans variante, la cible échoue, sauf si elle est marquée
-`OPTIONAL` dans `targets.csv`.
+**Ajouter une résolution**, c'est : une ligne dans `resolutions.csv`, un
+`GFX_<RES>.ini` pour Dolphin et les Triforce, et un écran dans `$SCREENS` de `Config-Video.ps1`.
 
 ## La configuration de cabine, pas à pas
 
-Le plus simple est un double-clic sur `Utils\SetCabinet.bat` : il montre la
-cabine en place, demande le numéro de la borne et le nombre de bornes du link,
-montre ce qui serait fait, puis demande confirmation. Il appelle Build-Config,
-qu'on peut aussi lancer soi-même :
+Build-Config pose la cabine et, avec `-linksize`, le nombre de bornes du link
+(`-whatif` montre ce qui serait fait, sans rien écrire) :
 
 ```
 powershell -ExecutionPolicy Bypass -File C:\Racecab\Utils\config\Build-Config.ps1 -cabinet _link_cab2
@@ -295,7 +287,8 @@ Build-Config écrit alors :
 - les modèles de la cabine, et par-dessus leur surcouche `<modèle>_<N>bornes`
   quand elle existe : par exemple `Keisho LINK\saves_link_cab1_4bornes`
   (Super GT 24h et Over Rev en `LINK MAX 4`, qui les bloquerait sur
-  « CHECKING NETWORK NOW » à deux bornes).
+  « CHECKING NETWORK NOW » à deux bornes), ou
+  `Supermodel LINK\NVRAM_link_cab1_4bornes`.
 
 Le témoin `_cabine.txt` porte aussi la taille du link (`_link_cab1 4bornes`) :
 changer de taille repose les modèles link, et leurs meilleurs temps sont perdus.
@@ -315,15 +308,14 @@ jouent dans `C:\Racecab\Saves` : recopier d'abord le fichier réglé de
 **Sur le disque cloné**, dans une console ouverte en administrateur :
 
 ```
-C:\Racecab\Utils\reset_ssd_params.bat -Cabine _link_cab1 -Video SetLCD_1920x1080p -WhatIf
-C:\Racecab\Utils\reset_ssd_params.bat -Cabine _link_cab1 -Video SetLCD_1920x1080p
+powershell -ExecutionPolicy Bypass -File C:\Racecab\Utils\Reset-Cabinet.ps1 -Cabine _link_cab1 -Video LCD_1920x1080p -WhatIf
+powershell -ExecutionPolicy Bypass -File C:\Racecab\Utils\Reset-Cabinet.ps1 -Cabine _link_cab1 -Video LCD_1920x1080p
 ```
 
 Il ferme AttractMode Plus et BFF et dit ce qu'il va effacer (`-WhatIf` s'arrête
-là). Après confirmation, il vide `Saves`, les statistiques, les journaux et la
-licence BFF de l'ancienne machine, repose les NVRAM depuis les modèles et lance
-le script de résolution. Il efface tous les `*.dat` de BFF : poser la licence de
-la nouvelle machine **après**. Restent à faire à la main : l'adresse réseau, la licence
+là). Après confirmation, il vide `Saves`, les statistiques et les journaux, repose
+les NVRAM depuis les modèles et pose l'écran. Les licences de BFF
+(`*.dat`) sont gardées, sauf avec `-EffacerLicences`. Restent à faire à la main : l'adresse réseau, la licence
 et le calibrage de BFF.
 
 Les autres options de Build-Config : `-forcabinet _link_cabN` prépare les
@@ -337,14 +329,13 @@ section *Identité de cabine* plus bas.
 
 L'image standard contient des configurations d'émulateurs pour fonctionner
 en mode FullHD 1080 et il est nécessaire de les changer pour changer de mode
-vidéo. Des scripts `SetXXX.bat` sont présents dans le répertoire `Utils\` pour
-réaliser le changement automatiquement. Chacun appelle
+vidéo. `Utils\Config-Video.cmd` le fait. Il appelle
 `SetResolution.exe -w <largeur> -h <hauteur> -noprompt` pour changer la
 résolution de Windows, puis met les configurations d'émulateurs en accord.
 
 ## Changer de résolution
 
-Lancer le script du mode voulu, par exemple `Utils\SetCRT31_1280x960i.bat` : il
+Choisir l'écran dans ce menu, ou lancer `Config-Video.cmd -Screen CRT31_1280x960i` : il
 enchaîne le changement de résolution de Windows et l'appel à Build-Config.
 
 Pour ne refaire que les configurations, sans changer la résolution de Windows :
@@ -366,7 +357,7 @@ Six types de cible (un septième, `XML`, ne sert qu'à `Teknoparrot-latest`) :
 | Type | Ce que c'est | Exemple |
 |---|---|---|
 | `TEMPLATE` | un `.template` à mots-clés `{{AINSI}}` → le fichier produit | `keisho.ini`, `Supermodel.ini`, `emu.cfg` de Flycast |
-| `VARIANT` | un fichier déjà écrit, choisi par son nom → recopié | `ArcadeLoaders{{RES}}.txt` |
+| `VARIANT` | un fichier déjà écrit, choisi par son nom → recopié | les `cfg{{CAB}}` de `Mame LINK` |
 | `FOLDER` | un dossier modèle → recopié dans le dossier vivant | les NVRAM, **et seulement au changement de cabine** |
 | `LINES` | quelques lignes d'un fichier que son programme réécrit lui-même → remplacées, le reste gardé | `aspect_ratio` d'`attract.cfg` |
 | `SAVES` | un `FOLDER` rangé par jeu, posé directement dans le dossier d'écriture au changement de cabine | `Saves\linuxloader_*`, `Saves\windowsloader_*` |
@@ -383,14 +374,11 @@ Une cible marquée `OPTIONAL` prévient au lieu d'échouer
 si sa source manque. Un mot-clé resté sans valeur fait échouer la génération
 plutôt que de déposer une configuration à trous.
 
-### Les listes de jeux suivent la résolution
+### Les listes de jeux ne dépendent pas de la résolution
 
-Les listes `romlists\ArcadeLoaders<RES>.txt` (jeux PC) et `Bike3D<RES>.txt`
-(motos) ont une variante par résolution, que Build-Config recopie sur
-`ArcadeLoaders.txt` et `Bike3D.txt`. Pour cacher un jeu à une résolution,
-**commentez** sa ligne avec un `#` dans la variante. Aucun jeu n'est caché
-aujourd'hui : les deux chargeurs tiennent toutes les résolutions de l'image, les
-jeux 16/9e gardant des bandes noires sur un écran 4:3.
+Ni Build-Config ni les scripts de résolution ne touchent aux listes `romlists\*.txt`. Les
+deux chargeurs tiennent toutes les résolutions de l'image, les jeux 16/9e gardant des
+bandes noires sur un écran 4:3.
 
 ### Super-résolution : plein écran sans bordure, étiré
 
@@ -400,8 +388,8 @@ le jeu doit donc être **étiré** à toute la largeur. Dans ces quatre modes, t
 les émulateurs passent en **fenêtre plein écran sans bordure** (pas de plein
 écran exclusif, pas de changement de mode vidéo), image étirée. Dans les autres
 modes, ils restent sans bordure, aux proportions du jeu. Le bureau doit donc
-déjà être dans la bonne résolution au lancement : c'est le rôle des
-`SetXXX.bat`.
+déjà être dans la bonne résolution au lancement : c'est le rôle de
+ce menu.
 
 | Émulateur | Réglage en super-résolution | Où |
 |---|---|---|
@@ -424,9 +412,9 @@ déjà être dans la bonne résolution au lancement : c'est le rôle des
 > recalculer pour chaque résolution, est alors ignoré et laissé à 100.
 
 **Ajouter une super-résolution** : recopier la ligne `_1280x240` de
-`resolutions.csv` en changeant le nom, la largeur et la hauteur ; copier un
-`SetXXX.bat` ; et cloner les variantes de 1280x240 : les `GFX_<RES>.ini` de
-Dolphin et des Triforce, et les listes `ArcadeLoaders` et `Bike3D`.
+`resolutions.csv` en changeant le nom, la largeur et la hauteur ; ajouter l'écran
+dans `$SCREENS` de `Config-Video.ps1` ; et cloner les variantes de 1280x240 : les `GFX_<RES>.ini` de
+Dolphin et des Triforce.
 
 ![Scripts de changement de config vidéo](Utils/images/scriptsconfigvideo.png "Scripts de changement de config vidéo")
 
@@ -463,7 +451,7 @@ garde des bandes noires et ses textes y sont petits.
 
 ## Super-résolution d'une fenêtre : SuperResScaler
 
-`C:\Racecab\Utils\superres` contient **SuperResScaler** 0.4.6 (source :
+`C:\Racecab\Utils\superres` contient **SuperResScaler** 0.4.7 (source :
 github.com/njz3/superres_scaler). Il agrandit à l'écran la
 **fenêtre** d'un jeu ou d'un émulateur, à travers un shader, pour l'afficher sur
 un CRT en super-résolution (1920x240, 2560x240…) alors que le jeu, lui, tourne
@@ -480,8 +468,8 @@ dans sa résolution d'origine.
   elle. Codes de sortie : 0 bon, 2 fenêtre introuvable, 3 échec. `--resolution`
   change le mode de l'écran le temps de la session, puis le remet.
   `--list-modes` liste les modes du pilote, `--help` toutes les options.
-- **Autonome** : runtime .NET intégré, rien à installer. Windows 10 2004 ou
-  plus récent, carte Direct3D 11. Les modes super-résolution doivent exister
+- Demande le **.NET 8 Desktop Runtime** x64, que BackForceFeeder demande aussi.
+  Windows 10 2004 ou plus récent, carte Direct3D 11. Les modes super-résolution doivent exister
   dans le pilote NVIDIA (résolutions personnalisées ou CRU).
 - **Deux façons de s'en servir.** Par la ligne de commande ci-dessus, depuis un
   lanceur ; ou en tâche de fond, `SuperResScaler.exe --tray` lancé au démarrage
@@ -630,7 +618,7 @@ L'identité de cette machine est dans `C:\Racecab\Utils\set_cab_id.bat` :
 set CAB_ID=_link_cab1
 ```
 
-Pour en changer, `Utils\SetCabinet.bat`, ou :
+Pour en changer (`-linksize 4` pour un link de quatre bornes) :
 
 ```
 C:\Racecab\Utils\config\Build-Config.ps1 -cabinet _link_cab2
@@ -856,7 +844,7 @@ ou esclave) sur chaque borne, puis les figer dans les modèles (voir *Préparer 
 disque à cloner*).
 
 > **Note :** l'identité de cabine (cabine 1, cabine 2, …) ne se choisit pas
-> dans la liste mais avec `C:\Racecab\Utils\SetCabinet.bat`, et le joueur
+> dans la liste mais avec `Utils\config\Build-Config.ps1 -cabinet`, et le joueur
 > choisit solo ou link en prenant la liste Single ou la liste Multi.
 
 
@@ -878,10 +866,7 @@ Les listes sont dans `C:\Racecab\AttractPlus\romlists`, une par affichage :
 | Multi | Sega Model 1-2-3, Naomi, Arcade PC loaders multi, MAME, Other, Raw Multi |
 | Bike Main | les motos, en solo et en multi ; elles ne sont pas dans les menus des voitures |
 
-Faites une sauvegarde avant d'éditer. `Bike3D.txt` et `ArcadeLoaders.txt` sont
-réécrites à chaque changement de résolution depuis leurs variantes
-`Bike3D_<résolution>.txt` et `ArcadeLoaders_<résolution>.txt` : faites vos
-changements **aussi dans les variantes**, sinon ils seront perdus.
+Faites une sauvegarde avant d'éditer.
 
 
 # Configuration du BackForceFeeder
@@ -963,8 +948,8 @@ qu'elle n'est pas fermée, le jeu peut rester en mémoire et garder la main sur
 l'affichage ; les jeux lancés ensuite échouent alors sans message visible.
 
 Fermez les boîtes une par une (bouton OK), vérifiez qu'il ne reste pas de
-processus de jeu, et remettez au besoin la résolution avec le script `SetXXX.bat`
-de votre écran. Le journal de l'émulateur, dans `C:\Racecab\Saves`, dit souvent
+processus de jeu, et remettez au besoin la résolution par
+`Utils\Config-Video.cmd`. Le journal de l'émulateur, dans `C:\Racecab\Saves`, dit souvent
 ce qui s'est passé.
 
 ## Jeux Model 2 — Keisho
@@ -1249,12 +1234,13 @@ demandent un emplacement ou un matériel précis.
 
 ### Raw Thrills PC Based
 
-La plupart des jeux Raw Thrills doivent rester à la racine de `C:\`, dans un
-dossier dont le nom commence par `rawart`. Les déplacer ailleurs provoque, selon
-le jeu, une erreur de CRC ou une image qui scintille. Les sept dossiers
-concernés, avec leur nom exact :
+Les sept jeux Raw Thrills `rawart` vivent dans `C:\Racecab\Games`, sous le nom de
+dossier d'origine. Ils étaient à la racine de `C:\` avant le 21/12/2026 : lancés
+par TeknoParrot, ils donnaient ailleurs une erreur de CRC ou une image qui
+scintille. windowsloader n'a pas cette contrainte. Les sept dossiers, avec leur
+nom exact :
 
-| Dossier à la racine de `C:` | Jeu | Taille |
+| Dossier dans `C:\Racecab\Games` | Jeu | Taille |
 |---|---|---|
 | `rawart FnF` | Fast & Furious | 636 Mo |
 | `rawart FnFDrift` | Fast & Furious Drift | 1 320 Mo |
@@ -1276,13 +1262,15 @@ les jeux écrivent vers `C:\Racecab\Saves`.
 
 ### GRID
 
-GRID vit dans `C:\Sega\Grid` (environ 7 Go). Le dossier `C:\Sega` contient
-aussi `shell` et `ShellData`, la coquille de lancement Sega, que le jeu lit par
-leur chemin absolu : qui copie GRID doit prendre les trois.
+GRID vit dans `C:\Racecab\Games\Sega Grid\Grid` (environ 7 Go ; à la racine de C:,
+dans `C:\Sega`, avant le 21/12/2026). `Sega Grid` contient aussi `shell` et
+`ShellData`, la coquille de lancement Sega : le jeu les cherche dans `c:\sega`,
+et windowsloader redirige ce chemin vers le dossier au-dessus de `Grid`. Qui
+copie GRID doit prendre les trois.
 
 ### Sega Racing Classic
 
-Dans `C:\Sega Racing Classic`, chemin absolu. Son mode test demande le pilote de
+Dans `C:\Racecab\Games\Sega Racing Classic` (à la racine de C: avant le 21/12/2026). Son mode test demande le pilote de
 clé DK2 (`dk2win3264_8.22.26.exe`).
 
 ### Daytona USA 3 en link : la webcam
@@ -1367,6 +1355,21 @@ axes*, plus haut) :
 
 Dans le menu de test des jeux Gaelco, la vue monte, la musique descend, le
 départ entre.
+
+### OutRun 2 SP SDX : un retour de force plus complet
+
+Avec une borne réglée en STANDARD, le jeu n'envoie presque que ses chocs : le
+volant paraît mou. linuxloader peut calculer la force d'après la voiture (poids
+du volant selon la vitesse, dérapage, bordures, moteur, chocs). Pour l'activer,
+ajouter à la fin de `C:\Racecab\Saves\linuxloader_single\linuxloader.ini` :
+
+```ini
+[Game.outrun2-rev-a]
+FFB_PHYSICS = true
+```
+
+Ne pas l'activer avec une vraie carte moteur Sega pilotée en direct (listes
+Raw) : elle n'en reçoit rien, et le centrage du volant au démarrage est écourté.
 
 ### Sorties réseau toujours actives
 
@@ -1485,14 +1488,89 @@ part directement au volant : il n'y a pas de liste Raw pour windowsloader.
   8 s), puis accélérateur et frein. Virtua RLimit (`expdat`, `extdat`) :
   accélérateur et frein seulement, le curseur se déplace avec les vitesses. Puis
   « SAVE AND EXIT ».
-- **Deux jeux ne sont pas dans `C:\Racecab\Games`** : GRID et Sega Racing Classic
-  (voir *Jeux PC : dossiers et matériel particuliers*), plus les sept `rawart`.
 - **Mario Kart DX en link** : toutes les bornes doivent lancer la même version du
   jeu, et chacune avoir un numéro de carte différent, au menu de test (基板ID en
   1.18, Board ID en 1.10). C'est déjà fait dans les modèles des cabines 1 et 2.
 
 
 # Change log
+
+---
+2026-12-22:
+- windowsloader 20261222-2 of 2026-12-22, Supermodel 0.4-20261221-git-dc6f51c, linuxloader 20261222-32, AttractPlus 3683ecb, BackForceFeeder 0.9.0.286.
+- AttractPlus: no more black screen in place of the menu after a game.
+- windowsloader: the force feedback no longer crashes Need for Speed Heat Takedown; no force is sent to the wheel once a game has ended.
+- Need for Speed Heat Takedown (Adrenaline) added: in C:\Racecab\Games, in the Arcade PC loaders list, at 1280x720, in free play. No Start button: the accelerator starts the game; Boost is on vJoy 7 and vJoy 5 (View 1, for the panels with two view buttons). Game and attract sound at 20.
+- Utils\Config-Video.cmd sets the screen, from a menu. It replaces SetCRT*.bat and SetLCD*.bat. SetCabinet.bat (use Build-Config.ps1 -cabinet), SetWindowsNetwork_RunAsAdmin.bat, Disable-Nagle.ps1, reset_ssd_params.bat (use Reset-Cabinet.ps1) and ffbplugin_off are removed as well.
+- image-version.json notes the monitor, the resolution, the number of the cabinet and the number of cabinets. It replaces Configured_for_*.txt.
+- GRID with TeknoParrot: its solo and link settings are found again since the game is in C:\Racecab\Games\Sega Grid.
+- No VBS script any more: the launchers close a program with taskkill, and Serveur_MKDX types with SendKeysCab.ps1. killProcess.vbs is removed.
+- windowsloader: fewer frozen pictures in Need for Speed Heat Takedown.
+- linuxloader: stronger vibration and dampers in the Sega servo board games (Initial D 4 and 5, Race TV, Hummer Extreme), as on a cabinet.
+- linuxloader: a game stuck while opening the wheel (black screen) is ended after 15 s and started once more.
+- linuxloader: vertical sync on for every game; Dead Heat's centring spring at 200 %, its test menu moves with the shifter.
+- Aqua Jet moved from the Other list to Bike 3D.
+- BackForceFeeder profiles: the force settings of the reference cabinet in the eight panels, with a damping for the games whose wheel swings (Sega Rally 3, Wacky Races, Sega Racing Classic, Dirty Drivin', Cruis'n Blast, Initial D 4 and 5, OutRun 2, Battle Gear, Road Fighters 3D, Frenzy Express). BackForceFeeder 0.9.0.280 or later. They were set on a direct drive motor: with a belt, lower Damper_Bv if the wheel feels heavy.
+- windowsloader: Sega Rally 3's own damper off, its BackForceFeeder profile damps the wheel.
+- BackForceFeeder profiles: the linuxloader games and Sega World Driver Championship now read the network outputs, in the eight panels; their lamps stayed off before.
+- MAME: Battle Gear 1 shifts on vJoy 9 and 10 and changes view on vJoy 5, like Battle Gear 2.
+
+---
+2026-12-21:
+- windowsloader 20261221-1 of 2026-12-21.
+- windowsloader: Sega Rally 3 with the Revo circuits no longer closes when an Alpine 2 circuit loads.
+- Dirty Drivin': the car no longer drives by itself (Auto Gas off) and the sound is on, alone and linked.
+- linuxloader: OutRun 2 SP SDX, Hummer Extreme and Initial D 4 Export start with their test menu settings already made (OutRun 2 as a standard cabinet). A cabinet that already played them keeps its own.
+- GRID, Sega Racing Classic and the seven Raw Thrills games (rawart ...) moved from the root of C: to C:\Racecab\Games (C:\Sega is now C:\Racecab\Games\Sega Grid). The windowsloader launchers, the Teknoparrot-latest profiles and the saves kept by windowsloader follow; free play and calibration are kept.
+- MAME: Battle Gear 2 gets its nvram (free play, AFSS wheel); it no longer stops on RANKING DATA LOST. mame3d 0.289-3028-gf81d747 and its FFBPlugin.ini keys for Battle Gear.
+
+---
+2026-12-20:
+- windowsloader 20261220-3, linuxloader 20261220-29, mame3d 0.289-3019-g4b3018a, Keisho v0.9.63-86, Supermodel 0.4-20261219-git-5c4407a, Hikaruloader 0.8.25, Flycast 2.7-423 of 2026-12-20.
+- windowsloader: when a cabinet leaves a linked Wacky Races or Chase H.Q. 2, the other one goes on racing without a pause.
+- Flycast: Club Kart 2003 moves again: its EEPROM is the factory one again (a game setting kept the kart on the start line); Flycast sets free play itself.
+- windowsloader: The Fast and the Furious, Drift and SuperCars send their lamps and can be drawn in 16:9 at the screen's resolution (ASPECT_RATIO, ORIGINAL by default); the game list has a settings window.
+- linuxloader: Tuning Race also links with LINK = AUTO.
+- linuxloader: Hummer Extreme holds the wheel where the game asks (FFB_CENTRING_SPRING, 100 by default, 0 removes it).
+- MAME: the four gears of a gate shifter (vJoy 19 to 22) work in Daytona USA, Sega Rally Championship, Cruis'n USA, Cruis'n World, Cruis'n Exotica and Off Road Challenge; these cfg files need this version of mame3d. Battle Gear and Battle Gear 2 start again: Battle Gear reaches a race; Battle Gear 2 first looks for its network for about a minute.
+- linuxloader: in a linked Tuning Race, when the other cabinet leaves, the wheel is let go during the 5 s pause, and Escape pressed during the pause still quits.
+- Hikaruloader: the Club Kart card page is drawn on Intel graphics cards (it was empty); on these cards its menus are slower.
+- Supermodel: ENHANCED force feedback for Sega Rally 2, Sega Rally, Scud Race and Dirt Devils, off by default: tick it in the settings menu (Tab), Force feedback page. The other games' force does not change. It can be strong: start with a reduced force. Leave the wheel free while Daytona USA or Sega Rally starts, their board looks for its stops.
+- Free play set in every linuxloader game, alone and linked: Tuning Race, Ring Riders, Tokyo Cop, Dead Heat Riders, Maximum Heat 3D, Nirin, Wangan Midnight Maximum Tune 3 and 3DX+, Cruis'n Blast.
+- Hikaruloader: Club Kart, Club Kart 2003, King of Route 66, Crazy Taxi and F355 Challenge Deluxe are in free play.
+- Cruis'n Blast: the steering was reversed, its calibration files are corrected.
+- Sonic & SEGA All-Stars Racing, K.O. Drive, Let's Go Safari: the Test button opens the game's test program instead of closing the game.
+- Lamps: Nirin, Maximum Heat 3D's 2D/3D button, Cruis'n Blast, Battle Gear 4's Hazard and Start. Most lamps are also sent by name (LampStart, LampView1...).
+- BackForceFeeder, 52 profiles of windowsloader and linuxloader games, all panels: the panel's Start, View 1 to 4 and leader lamps follow the game's lamps by name. They followed their number, different from one game to the next: Sega Racing Classic lit the wrong lamps, and Start of Sonic & SEGA All-Stars Racing, K.O. Drive or Initial D could drive the coin meter. No game lamp goes to the coin meter any more.
+- Ring Riders: the View button changes the view again and the brake pedal lights its lamp.
+- Road Fighters 3D: the wheel's force is progressive, it was always at its maximum. It stays strong and can make a free wheel swing.
+- Winter X Games SnoCross: the test menu's Wheel Test turns the wheel, at full strength: keep your hands off.
+- Ford Racing: the car pictures are whole above 640x480.
+- windowsloader: now and then a game started with neither wheel nor buttons, the controller being read while it was opened. Not seen again in 297 starts.
+- GRID and DiRT Showdown: the calibration saved in the write folder is read.
+- Batman: the picture fills the screen on displays without a 1360x768 mode, whatever VIRTUAL_DISPLAY says.
+- D1GP Arcade: the wheel finds its centre when the game starts, and the shocks have their shape (checked with a simulated wheel only).
+
+---
+2026-12-18:
+- Keisho v0.9.63-83, Supermodel 0.4-20261218-git-2a4e987, linuxloader 20261217-24, windowsloader 20261217-2, Flycast 2.7-406, Hikaruloader 0.8.22.
+- Every emulator answers `--version` with one line: its name, version and edition; the version is the second word.
+- Flycast follows the official Flycast of 12/12; F355 starts from any folder.
+- Hikaruloader ends with an exit code that tells the error (0 when all went well).
+- linuxloader refuses an unknown command line option (exit code 1).
+- Supermodel linked, Model 1 and 2: a cabinet closed or started again no longer stops the other one, and the link comes back, also for Indy 500, Touring Car and Super GT 24h. A slave frozen for more than 30 s while the master was off starts again when the master comes back.
+
+---
+2026-12-16:
+- Keisho v0.9.63-82, Supermodel 0.4-20261216-git-ad8983f, linuxloader 20261216-23, windowsloader 20261216-3.
+- Batman no longer changes Windows' general volume. Wacky Races links again right after a game played alone.
+- Supermodel linked: Daytona USA Saturn Ads, Super GT 24h, Sega Rally, Virtua Racing, Indy 500, Over Rev and Touring Car added. All its linked games, Model 1, 2 and 3, are in one list, SupermodelMulti. Indy 500, Touring Car, Super GT 24h and Virtua Racing: if one cabinet was closed, start the game again on both.
+- AttractPlus: the game lists are the same at every resolution: their 24 copies by resolution (`ArcadeLoaders_*`, `Bike3D_*`) are removed, and Build-Config no longer writes any list.
+- AttractPlus: 15 game lists that no menu opened are removed with their displays (Model2*, Model3*, Naomi, LinuxLoader*, WindowsLoader*, TeknoParrot*); their games are in the other lists, but for the MAME entries of Daytona USA Saturn Ads and GTX.
+- Daytona USA linked (Supermodel): a cabinet closed or started again alone no longer stops the other one, and the link comes back by itself.
+- OutRun 2: the test menu no longer resets the game's settings. Linked, a cabinet that leaves no longer freezes the other one, which starts the game again by itself; press Escape twice if the first press comes during that restart.
+- Sega World Drivers Championship: the wheel's four colour buttons work again (View1 red, View2 blue, View3 yellow, View4 green).
+- windowsloader has no default ALL.Net server any more: Initial D Zero, Initial D 8 and SWDC stay offline unless `TITLE_HOST` is set in `windowsloader.ini.template`.
 
 ---
 2026-12-13:

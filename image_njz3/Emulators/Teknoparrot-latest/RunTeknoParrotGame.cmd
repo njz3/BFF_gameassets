@@ -39,7 +39,7 @@ for %%g in (Batman DirtyDrivin FNF FNFDrift FNFSB FNFSB2 FNFSC H2Overdrive Nickt
 if /I "%ROM:~-5%"=="_link" (
     CALL "%~dp0RunTeknoParrotLinkGame.cmd" %ROM%
     REM Resolution choisie remise si le jeu l a changee, pour les jeux de RESTAURE seulement
-    if defined RESTAURE "C:\Racecab\Utils\SetResolution.exe" RESTORE -noprompt >nul 2>&1
+    if defined RESTAURE CALL :restaure
     EXIT
 )
 
@@ -60,10 +60,21 @@ if not defined LAUNCH set LAUNCH=TeknoParrotUi.exe --profile=%GAME% --startMinim
 CALL :post_%ROM% 2>NUL
 
 REM Resolution choisie remise si le jeu l a changee, pour les jeux de RESTAURE seulement
-if defined RESTAURE "C:\Racecab\Utils\SetResolution.exe" RESTORE -noprompt >nul 2>&1
+if defined RESTAURE CALL :restaure
 
 EXIT
 
+
+:: --------------------------------------------------------------------
+:: The resolution chosen for this cabinet: "resolution":  "640x480" in
+:: image-version.json, written by Build-Config
+:: --------------------------------------------------------------------
+:restaure
+set TAILLE=
+for /f "tokens=2 delims=:, " %%r in ('findstr /c:"\"resolution\"" "C:\Racecab\image-version.json" 2^>nul') do set "TAILLE=%%~r"
+if not defined TAILLE goto :eof
+for /f "tokens=1,2 delims=x" %%w in ("%TAILLE%") do "C:\Racecab\Utils\SetResolution.exe" RESTORE -w %%w -h %%x -noprompt >nul 2>&1
+goto :eof
 
 :: --------------------------------------------------------------------
 :: Bascule des NVRAM de %APPDATA%\TeknoParrot sur le mode courant
@@ -99,7 +110,7 @@ goto :eof
 :: --------------------------------------------------------------------
 
 :post_Cars
-cscript //nologo //B "C:\Racecab\Utils\killProcess.vbs" sdaemon.exe
+taskkill /F /IM sdaemon.exe >nul 2>&1
 goto :eof
 
 :prep_Daytona3USA
@@ -137,7 +148,7 @@ mklink /H %CFG_DST% %CFG_SRC%
 goto :eof
 
 :prep_GRID
-set GAME_PATH="C:\Sega"
+set GAME_PATH="C:\Racecab\Games\Sega Grid"
 set CFG_SRC=%GAME_PATH%\shell\Game%CAB_ID%.ini
 set CFG_DST=%GAME_PATH%\shell\Game.ini
 del /F /Q %CFG_DST%
@@ -217,7 +228,7 @@ set GAME=ID6.xml
 goto :eof
 
 :post_id6
-cscript //nologo //B "C:\Racecab\Utils\killProcess.vbs" id6_dump_.exe
+taskkill /F /IM id6_dump_.exe >nul 2>&1
 goto :eof
 
 :prep_id7
@@ -225,7 +236,7 @@ set GAME=ID7.xml
 goto :eof
 
 :post_id7
-cscript //nologo //B "C:\Racecab\Utils\killProcess.vbs" InitialD7_GLW_RE_SBYD_dumped_.exe
+taskkill /F /IM InitialD7_GLW_RE_SBYD_dumped_.exe >nul 2>&1
 goto :eof
 
 :prep_id8
@@ -233,7 +244,7 @@ set GAME=ID8.xml
 goto :eof
 
 :post_id8
-cscript //nologo //B "C:\Racecab\Utils\killProcess.vbs" InitialD8_GLW_RE_SBZZ_redumped_.exe
+taskkill /F /IM InitialD8_GLW_RE_SBZZ_redumped_.exe >nul 2>&1
 goto :eof
 
 :prep_or2spdlx

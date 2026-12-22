@@ -33,12 +33,12 @@
     "SourceOutput": 0
   },
   {
-    "Name": "",
+    "Name": "LampView1",
     "IsInvertedLogic": false,
     "IsToggle": false,
-    "Source": 1,
-    "SourceName": "",
-    "SourceBit": 3,
+    "Source": 4,
+    "SourceName": "LampView1",
+    "SourceBit": 0,
     "Type": 0,
     "ValueBase": 0,
     "SourceOutput": 0
@@ -80,9 +80,9 @@
     "Name": "",
     "IsInvertedLogic": true,
     "IsToggle": false,
-    "Source": 1,
+    "Source": 2,
     "SourceName": "",
-    "SourceBit": 7,
+    "SourceBit": 15,
     "Type": 0,
     "ValueBase": 0,
     "SourceOutput": 0

@@ -14,6 +14,850 @@
 
                                  CHANGE LOG
 
+Commit dc6f51c on 2026-12-21 by njz3
+
+    Menu: the panel spring setting shown only for the games that have it
+
+    PanelSpring only acts on the panels with a light mechanical centring spring,
+    whose drive board drives the wheel through a clutch: Virtua Racing, Daytona
+    USA and Sega Rally (and their variants). The Force feedback page no longer
+    shows its slider, and its 'Drive board' header, for the other games.
+
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+Commit 0cdad81 on 2026-12-21 by njz3
+
+    DirectInput: effects started again after each acquisition of the joystick
+
+    The Model 1 and 2 panel spring (PanelSpring: Virtua Racing, Daytona USA,
+    Sega Rally) never reached the wheel. It is sent once, at power-on, before
+    the joystick is first acquired, and nothing sent it again. An effect that
+    the game does not change was also lost when the window lost the focus and
+    got it back, and one started while the device resets could be ignored for
+    good, as an effect is started only once.
+
+    The last command of each effect is now kept. After each acquisition the 
+    effects are held for 100 ms, while the device resets, then started again.
+
+    Checked with vJoy's driver: the spring (10 %) on the three games, and the 
+    spring and the torque back after a focus loss and after the in-game menu.
+
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+Commit 5c4407a on 2026-12-19 by Benjamin
+
+    Windows release: Git for Windows' bash before the one in PATH
+
+    The bash found first in PATH can be WSL's (System32), which cannot run
+    Scripts/changelog.sh.
+
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+Commit 83687ab on 2026-12-19 by Benjamin
+
+    Merge origin/dev/ffbedition (56298835): Model 1 and 2 link, Windows release
+    without build paths
+
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+Commit 5629883 on 2026-12-19 by njz3
+
+    Docs, Windows release: no private cabinet names
+
+    The documents number the cabinets instead of naming them. The release script 
+    replaces private names in CHANGES.txt, which comes from the commit messages, 
+    with the rules of the local git configuration (release.changesReplace), so
+    that the names are not in the script either. Without rules the change log is
+    left as it is.
+
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+Commit e7a08a0 on 2026-12-19 by njz3
+
+    Windows release: no build path in the programs
+
+    supermodel.exe carried the folder of the sources 654 times, with the user's 
+    name in it: the file names of the assertions, 8-bit and UTF-16, in Src and
+    in SDL2. The release script now has the compiler cut that folder from them
+    (/d1trimfile) and the linker write the name of the .pdb file alone
+    (/PDBALTPATH), for Supermodel, its libraries and wnaspi32.dll, without
+    touching the projects.
+
+    It looks for such paths in both programs before the package is made, and
+    stops if one is left.
+
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+Commit 2a4e987 on 2026-12-18 by njz3
+
+    Model 1 and 2 link: a machine started again mid-game, and a slave left alone
+
+    Model 1 (Virtua Racing, Wing War) had no recovery: a machine closed or
+    started again stopped the other for good. It now has Model 2's: a board
+    without data goes on alone, and the ring is linked again when it is whole.
+
+    A machine started again is linked once the game played on the others is
+    over, since a race under way does not take it (Over Rev, Indy 500, Virtua
+    Racing, Wing War: the play bits of their data). Virtua Racing and Wing War
+    never end a game played with a machine that has left: the remaining one
+    starts again too. Games that wait for the others at each step of their start
+    (Indy 500, Manx TT, Motor Raid, Super GT 24h, Sega Touring Car, Over Rev,
+    Wing War) see the late machine's own step in the others' data for 22
+    seconds.
+
+    An unlinked board passes the vsync on marked 2 until it asks to be linked:
+    the master took the unmarked one for a linked ring and rejoined it, and Indy
+    500 then left its game.
+
+    A slave whose master has left cannot play some games: Indy 500, Manx TT,
+    Motor Raid, Super GT 24h, Sega Rally and Virtual On freeze or wait. When the
+    master is back and the slave's own data have kept still for 30 seconds, the
+    slave starts again. Wing War's slave at the end of a game waits for the
+    master's answer: the board gives it.
+
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+Commit 4473330 on 2026-12-16 by Benjamin
+
+    Force feedback: four fixes from the review's second pass
+
+    - Sega Rally ENHANCED: the car's speed falls to 0 when its position no
+     longer changes, and is reset outside a race. It kept its last value: the
+     gravel buzzed on the grid, a wall scraped a stopped car.
+    - SDL: a rumble pad's vibration lasts until it is stopped, as the sine
+     effect of the wheels. It was asked for 0 ms.
+    - Model 2 drive board: the vibration sent again when the menu closes keeps
+     its frequency.
+    - Scud Race ENHANCED: the texts say that the drift pull takes the place of
+     the game's own slide, whose torque is off by default.
+
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+Commit 2eb14cd on 2026-12-16 by Benjamin
+
+    README: the agent's ffb frequency field, Dirt Devils' old friction limit
+
+    - The agent's ffb lines end with a fifth field, the frequency, for a
+     vibration with its own.
+    - The first version of the Dirt Devils preset set the friction limits to
+     10: to put back to 100, now that FFBDirtGameFriction does it.
+
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+Commit a72e5f2 on 2026-12-16 by Benjamin
+
+    ENHANCED force feedback: five fixes from the review
+
+    - Sega Rally: only on srallyc, srallycb and srallycdx. srallycc and
+     srallycdxa have variables moved in the scratch RAM (the telemetry's
+     layouts), so the effects read unrelated data there.
+    - SDL: the vibration is started once, then only updated. Started again at
+     each change, every frame with the new textures, its sine never got past
+     its first half: a push to one side.
+    - Scud Race and Dirt Devils: no unscaled torque or vibration sent when the
+     menu closes or a state loads, the next frame sends the mixed ones.
+    - Scud Race: FFBScudGameForce is 0 by default, so ENHANCED is the same
+     from the command line, the launcher or the menu.
+    - Ticking ENHANCED in the menu no longer overwrites the strengths set by
+     the user (Dirt Devils' sliders, Scud Race's Game force).
+
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+Commit c2f2c7c on 2026-12-16 by Benjamin
+
+    ENHANCED force feedback: Dirt Devils' own friction setting, two fixes
+
+    Dirt Devils: ticking ENHANCED (or its Preset) set the wheel's general
+    Friction and Vibration limits, which stayed so once unticked and, saved for
+    all games, for every game's standard force feedback. FFBDirtGameFriction (10
+    %) scales the drive board's friction instead, during a race; the general
+    limits are left alone.
+
+    Sega Rally 2: ENHANCED PLUS unticked in a slide left its judder in the
+    wheel's shake.
+
+    smagent.py: ffb() reads a vibration with its own frequency; ffb(hz=True)
+    returns it.
+
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+Commit 23f7230 on 2026-12-16 by Benjamin
+
+    Merge antonioneves69's dev/ffbedition (d5ffcee0): ENHANCED force feedback
+    for Sega Rally, Scud Race and Dirt Devils
+
+    Off by default; also Sega Rally 2's ENHANCED PLUS slide judder, and
+    vibrations with their own frequency. Conflicts in Model2.cpp and Gui.cpp:
+    both sides kept, FFBEnhanced off by default as here. SDLInputSystem.cpp: the
+    <algorithm> and <cmath> it now needs.
+
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+Commit ad8983f on 2026-12-16 by njz3
+
+    Model 2 link: Over Rev, Sega Touring Car and Indy 500 link
+
+    The flip gate of a board that is not linked yet stood still for a slave, and 
+    before the lines were open. Over Rev and Sega Touring Car wait for a flip 
+    before they choose their role, so neither machine became the master, and
+    Indy 500's slave waits for more. The gate turns a limited number of times
+    now, so that Daytona USA's slave can still start long before its master.
+
+    The ring's frames are read one round for a vblank. Two rounds could be read
+    at once and none for the next vblank, about one time in ten: Indy 500 counts
+    this as errors and linked again after some thirty of them.
+
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+Commit f5b0f5d on 2026-12-16 by njz3
+
+    Model 2 link: a machine closed or started again no longer stops the others
+
+    The games wait for the flip gate, which only the other machines' data turns:
+    with one machine gone, the others froze for good, and the machine started
+    again stayed on its network check. Now a board without data for 10 seconds,
+    or with a connection lost, goes on alone as a ring of one machine, and the
+    ring is linked again when it is whole. The connections are opened again for
+    as long as the game runs.
+
+    The net board link (Model 1, 2, 3 and System 32) accepts a new connection
+    from the previous machine's address when the former one has been silent for
+    3 seconds: after a power cut, nothing closes it.
+
+    A Daytona USA game started while the other machine is away waits for it at
+    the circuit selection.
+
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+Commit 1aa0fd1 on 2026-12-16 by njz3
+
+    Merge upstream dcadc58: RefreshRate 0, the system's own rate
+
+    RefreshRate = 0 (and -true-hz) runs each system at its own rate; other
+    values are limited to 50-120 Hz. The in-game menu's Display page names that
+    setting, and the full screen set up again from the menu uses the same rate.
+    System 32's mixer and the Visual Studio filters are upstream's tidying up,
+    our own files kept in the filters.
+
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+Commit c5e0c35 on 2026-12-15 by njz3
+
+    Model 3 simulated net board: the link comes back after a cut
+
+    - The board's start cleared 128 KB from the current bank, which is the
+     second one half of the time: the board's RAM, just after, lost the game's
+     role, and a slave took itself for the master. Both machines then stayed on
+     CHECKING NETWORK (Sega Rally 2, Le Mans 24).
+    - A slave waiting for the link did not see that the master had left, and
+     never made its connections again.
+
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+Commit 3ea45a1 on 2026-12-15 by njz3
+
+    Model 2 link: a slave started before its master links
+
+    A networked slave waits for its master with its link timer held, and the 
+    master links the ring again when a machine was started again (Daytona USA 
+    stayed blocked; leaving the slave's test menu did too).
+
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+Commit dcadc58 on 2026-12-14 by Ian
+
+    System 32: read each layer's blend register once in the mixer
+
+    SpriteAbove() returns its condition without ? 1 : 0 (as in MAME, after its 
+    review). No change in behaviour.
+
+Commit f5ab370 on 2026-12-13 by Ian
+
+    just tidy up the visual studio project
+
+Commit 4eb6418 on 2026-12-13 by Bart Trzynadlowski
+
+    RefreshRate: 0 selects the system's own rate, other values 50 to 120 Hz
+    (#416)
+
+    * RefreshRate: 0 selects the system's own rate, other values 50 to 120 Hz
+
+    - Add OSD/RefreshRate.h/.cpp: Check() returns a valid setting (0, or a rate
+     limited to 50..120 Hz; a negative value or text that is not a number gives
+     60 Hz), CheckConfig() corrects the setting and logs the change, and GetHz()
+     gives the rate to use.
+    - Add IEmulator::GetNativeRefreshRateHz(): 57.52 Hz on Model 1 and Model 2,
+     57.524 Hz on Model 3 and Pro-1000 (the emulated rate), 60 Hz on System 32.
+    - Main: ValidateConfig() checks the merged config before it is logged. At
+    the
+     start of Supermodel(), RefreshRate = 0 is replaced with the system's rate.
+     The frame limiter and the fullscreen mode use GetHz().
+    - -true-hz sets RefreshRate = 0. The GUI offers "Original system rate",
+     "57.524 Hz" and "60 Hz". The default stays 60 Hz.
+    - The Model 3 and Model 1 sound boards and System 32 use GetHz() instead of
+     their own 45..120 Hz limits.
+    - Update the help text, the configuration file template and the README.
+
+    * RefreshRate: limit bad values where read, keep the setting as typed
+
+    - GetHz() is now the only function: it limits a rate to 50..120 Hz and gives
+     60 Hz for a negative value, without changing the setting, so the runtime
+     configuration log shows the value as typed.
+    - A bad value is logged once. A valid value resets the warning, so a bad
+     value that is set later is logged again.
+    - Remove Check(), CheckConfig() and ValidateConfig(). As for other numeric
+     settings, text that is not a number reads as 0 (the system's own rate).
+
+    * Audio: rename the fixed frame-size margin
+
+    MODEL3_FPS only set a fixed margin of about one frame (17 ms) between the 
+    play and write positions, for all systems; the real frame length is the 
+    number of samples given to OutputAudio(). Rename it and the values made from 
+    it to GUARD_SAMPLES, GUARD_BYTES_M3 and guard_bytes_host. No change in 
+    behavior.
+
+    * RefreshRate: resolve 0 to the system's rate where read
+
+    - GetHz() takes the system's own rate and returns it for RefreshRate = 0, so
+     Main no longer writes the system's rate into the runtime configuration.
+    - Main gets the rate once for the frame limiter and the fullscreen mode, and
+     logs it with the system's own rate.
+    - The Model 3 and Model 1 sound boards get the system's own rate from their
+     owner when they are made. System 32 uses its own frame rate.
+
+    * Refresh rate error message reworded
+Commit 2263401 on 2026-12-13 by njz3
+
+    New3D: a model drawn again just as the one before is drawn once
+
+    Le Mans 24 draws the same car 16 times at the eye while "Initializing Lemans 
+    System now" is shown, all but hidden by its 2D screen: 29 million pixels a 
+    frame at 1920x1080, against about 5 million in a race. An Intel HD 4600 fell 
+    to 5.45 frames a second there, and a linked cabinet waits for the other. The
+    copies follow one another with the same matrix, texture offsets, scale and
+    alpha, so every pixel comes out the same: only the first is kept.
+
+    On an RTX 3050, 10-14 ms of GPU time a frame go down to 1 ms, the pictures
+    of the boot the same. Not measured on the HD 4600 yet.
+
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+Commit 7d88694 on 2026-12-13 by njz3
+
+    Merge upstream 7778ba3: ROM patch sets, levers, System 32
+
+    Both ROM patch systems are kept: upstream's patch sets (the Patches setting, 
+    Config/Overlays, the launcher's check boxes) and ours (Assets/Patches, the 
+    Game Options). srally2's patch set forest_course is left out of Games.xml: 
+    FOREST is here the ForestCourse setting, or
+    Assets/Patches/srally2/forest.xml.
+    -print-games is still accepted, -list-games' former name.
+
+    Checked in agent mode against b74e946 on 24 games: the driving games' force 
+    feedback, the outputs and the errors are the same.
+
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+Commit b74e946 on 2026-12-13 by njz3
+
+    Sega Rally 2: ENHANCED force feedback off by default
+
+    The drive board's own force feedback, the cabinet's, stays the default; 
+    FFBEnhanced = 1, -ffb-enhanced or the Tab menu's Force feedback page turns 
+    the ENHANCED model on.
+
+    Checked in agent mode (a race, steering swung): by default, the effects sent 
+    are the same, command for command, as before the merge of PR #2.
+
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+Commit d9bf085 on 2026-12-13 by njz3
+
+    Merge GitHub's dev/ffbedition: Sega Rally 2's ENHANCED force feedback (PR
+    #2)
+
+    antonioneves69's pull request, njz3/Supermodel#2, with the local sound level 
+    matching (f181d56) and BackgroundKeyboard (48bde0d). No conflicts.
+
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+Commit d5ffcee on 2026-12-13 by antonioneves69
+
+    Dirt Devils ENHANCED force feedback, ATV Track style
+
+    A new optional mode (FFBDirt, off by default) works the wheel's force out of
+    the player's car in the game's RAM during a race, the way Gaelco's ATV Track
+    drives its handlebar: a centring spring and a counter-steer pull weighed by
+    the front wheels' load (limp in the air), kicks from bumps under one front
+    wheel, landings (a slam and a thud as the ground stops the car's fall), wall
+    hits and car hits. The game's own torque, spring and rumble are off by
+    default and can be mixed back in.
+
+    The settings menu gets a "Dirt Devils: ENHANCED" section with a Preset box
+    (the values tuned on a wheel, DirectInput friction at 10 %) that unticks 
+    when a value changes and restores them when ticked, and a description of 
+    each setting. Command line: -ffb-dirt-enhanced, -no-ffb-dirt-enhanced. 
+    DIRT_FFB_LOG=1 logs the parts and what the wheel is sent.
+
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+Commit 7778ba3 on 2026-12-13 by Ian
+
+    System 32: sharp upscaling for UpscaleMode 0
+
+    UpscaleMode 0 ("None (sharp pixels)") now draws each native pixel as a solid
+    block of equal size, blending only across about one output pixel where two
+    meet (sharp bilinear), for the tilemap layers and the sprites. Nearest gave
+    uneven pixel sizes at non-integer scales and shimmer on moving and zooming
+    sprites. Sprites are drawn at the output resolution from the ROM, as in the
+    filtered modes, so shrunk sprites keep their detail. Modes 1-3 are
+    unchanged.
+
+    SUPERMODEL_SYSTEM32_EXACT=1 gives the old unfiltered picture, to check the
+    GPU renderer against the software one.
+
+Commit 0e1bb67 on 2026-12-12 by Bart Trzynadlowski
+
+    Add ROM patch sets, Games.xml overlays, and native file system paths (#417)
+
+    * Add ROM patch sets that the user turns on or off by name
+
+    A <patchset name default description> in <patches> groups optional patches. 
+    Loose <patch> entries are still always applied. Clones do not get the patch 
+    sets of their parent.
+
+    The per-game setting Patches (command line: -patches=) holds the changes to 
+    the defaults: "+name" or "name" turns a patch set on, "-name" turns it off. 
+    Unknown names are logged and ignored. The active patch sets are logged when 
+    the game loads.
+
+    The GUI shows the selected game's patch sets as checkboxes, which only per 
+    game settings can change. Only the changes to the defaults are saved.
+
+    Games.xml: the magtruck region change (on) and the scudau debug menu (on) 
+    are now patch sets, and the srally2 FOREST course (off) is a patch set 
+    instead of a commented-out block.
+
+    Test_GamesXML checks patch set parsing, errors, clones, and the Patches 
+    setting.
+
+    * Shorten the -patches help text
+
+    * Turn the scudau debug_menu patch set off by default
+
+    * Add -list-patches to list the ROM patch sets of all games or of one game
+
+    * Separate the -print-games and -list-patches output from the banner with an
+    empty line
+
+    * Add Games.xml overlays and expected values for ROM patches
+
+    An overlay is a file named <game>.xml in the GameXMLOverlayDirectory folder
+    (default Config/Overlays, option -game-xml-overlay-dir). It uses the format 
+    of Games.xml and adds ROM patches and patch sets to its game. A patch set
+    with the name of an existing one replaces it, with a warning.
+
+    A patch can give expect=, the value that the unpatched ROM must contain. A 
+    loose patch whose value is not found is ignored. In a patch set, the whole
+    set is ignored. The error gives the value that the ROM contains.
+
+    * Log the overlay file of the loaded game, and test overlays and expected
+    values
+
+    * Add an example overlay to Config/Overlays/DIR.txt
+
+    * Use std::filesystem to join paths and to take file names apart
+
+    * Show paths with the native separator on Windows, and remove dead path code
+
+    * Read path settings in the native format, and add the path rule to
+    AGENTS.md
+
+    * Show the paths that the user gives in the native format
+
+    * Rename ROMSet::get_rom to ROMSet::GetROM
+
+    * AGENTS.md: print the values of settings as they are
+
+    * Give one error for a game in the wrong overlay file, with the file name to
+    use
+
+    * Rename -print-games to -list-games
+Commit a1e8fba on 2026-12-11 by Ian
+
+    System 32: sprites above a blending layer need the palette bits above their
+    group clear
+
+    Bit 15, and bit 14 too in group modes C-F, where the group ends at bit 13. 
+    Dark Edge's Statue of Liberty and city (bit 14 set) are solid on the PCB 
+    while the airship and light beams (bit 14 clear) are translucent.
+
+Commit aa4e161 on 2026-12-11 by antonioneves69
+
+    Slide judder: none in the air in Scud Race; throttle and speed in Sega Rally
+    2
+
+    Scud Race ENHANCED: the tyres' slide judder is muted while the car is in the
+    air (the same free-fall detection as the landings).
+
+    Sega Rally 2 ENHANCED PLUS: the tarmac slide judder follows the throttle
+    (40% lifted off, full floored, as Scud Race's) and grows with speed from 
+    none at a standstill to full at 200 km/h, the cars' top speed.
+
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+Commit b8c904f on 2026-12-11 by antonioneves69
+
+    Scud Race ENHANCED: fade the game's centring spring
+
+    Scud Race cuts its centring spring from 75% to none in one frame as a power 
+    slide starts (command 4F) and puts it back after, which kicked the wheel
+    held against it. With ENHANCED on, the wheel's spring now moves to the
+    game's at 12/255 a frame (a full swing in about 0.35 s). ORIGINAL is
+    unchanged.
+
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+Commit 0b1cf84 on 2026-12-10 by Bart Trzynadlowski
+
+    Add the missing game input defaults to DefaultConfig() (#419)
+
+    The throttle, height lever, Desert Tank, flight view and second analog 
+    joystick inputs had no defaults in Main.cpp. Without them, the GUI's Default
+    button reads a missing setting. Also use the /* */ style for the section
+    headers.
+Commit eeb0d4b on 2026-12-11 by antonioneves69
+
+    Scud Race and Sega Rally Championship: EXTRAS renamed ENHANCED
+
+    One name across the games, as Sega Rally 2's ENHANCED and ENHANCED PLUS: the
+    menu's "Scud Race: ENHANCED" and "Sega Rally: ENHANCED", the command line's
+    -ffb-scud-enhanced and -ffb-srallyc-enhanced (and -no-...), the README and
+    the comments. The settings' names (FFBScud..., FFBSrallyc...) are unchanged.
+
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+Commit aee332e on 2026-12-11 by antonioneves69
+
+    Scud Race EXTRAS: ticking it sets Game force to 0; Drift 100 by default
+
+    The game's own torque and EXTRAS's drift pull both pull in a slide, so 
+    together the drift is felt twice. Ticking "EXTRAS force feedback" in the 
+    menu now sets FFBScudGameForce to 0 (raised again to mix them), and 
+    FFBScudDrift defaults to 100 %, the drift taking the game's place.
+
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+Commit 5b233ff on 2026-12-11 by antonioneves69
+
+    Scud Race: EXTRAS force feedback (FFBScud)
+
+    Effects added to the drive board's own force during a race, from the 
+    player's car in the game's RAM (Src/Model3/ScudFfb.*):
+    - a drift pull the way the car slides, on top of the game's own
+    - the tyres' slide judder, a square wave in the force (29 Hz), growing with
+     speed (100-300 km/h) and the throttle
+    - thuds on car hits (from behind, ahead, the side; repeat knocks leaning on
+     a rival) and wall hits, a car-shaped box telling them apart; a wall scrape
+    - a shove and a rub from a rival alongside
+    - a thump on landing from a jump
+    - a push at each gear change
+    - grass, the gutter by the walls and the run-off as the wheel's vibration
+    - the game's torque, spring and rumble scaled
+
+    Settings FFBScud and FFBScud*, in the menu's "Scud Race: EXTRAS" part; 
+    command line -ffb-scud-extras. CWheelBoard::SetExtras adds them to the 
+    board's force.
+
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+Commit bc1f53b on 2026-12-11 by antonioneves69
+
+    Sega Rally 2: ENHANCED PLUS tarmac slide judder
+
+    The tyres sliding on asphalt or concrete judder, as the Sega Rally 1 FFB 
+    mod's: a square wave in the force (29 Hz, the sign flipping each frame), 
+    from a 5 degree slide, full from 16, fading out as the car turns backwards. 
+    Each wheel on tarmac counts for a quarter; it grows with speed and stops in 
+    the air. It goes on through hits, with room left for it under the pull. 
+    FFBEnhancedPlusSlide, 50 % by default ("PLUS: tarmac slide judder").
+
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+Commit 03c854e on 2026-12-10 by Ian
+
+    System 32: sprites above a blending layer need palette bit 15 clear
+
+    A sprite above a layer that blends with sprites now blends with it when bit
+    15 of its palette word (sprite entry +E, called unused in the documents) is
+    clear and its priority passes the layer's comparison:
+    ==, <= or >= the value, but not "always". Before, only == blended, and 
+    regardless of the bit.
+
+    Dragon Ball Z V.R.V.S.'s title keeps the dragon solid with its layer asking
+    for priority >= B, then clears its sprites' bit 15 and ramps the blend
+    factor up: it fades out over a second, as on the PCB, instead of vanishing.
+    Dark Edge's fight sky (<= A) draws the distant airship, moon and towers
+    misty, as on the PCB and the Astro City Mini. Rad Mobile's and Dark Edge's
+    title logos stay translucent. Alien 3's title blocks and F1 Super Lap's
+    title logo, with "always", stay solid, as on the PCB.
+
+    Each sprite pixel's bit 15 flag is kept beside the sprite frame buffer
+    (bit 16 of a pixel on the GPU) and in save states; older states load. Of 22
+    games' attract modes only Dark Edge's fights and Dragon Ball Z's title
+    change; the GPU and software renderers give the same pixels.
+
+Commit e33c476 on 2026-12-10 by antonioneves69
+
+    Sega Rally Championship EXTRAS: every game, a game force, the mud's drag
+
+    - EXTRAS ran only in the first game after boot: the game's state is 3
+     racing then, 5 in the later games. Both are a race now.
+    - FFBSrallycGameForce (100, up to 200): the drive board's own force in a
+     race, in percent, to keep the game's centring over the textures.
+    - The mud's drag holds only against turning away from the centre, no
+     longer against the game's centring bringing the wheel back.
+    - The gravel buzz grows from nothing standing (half strength on the grid
+     before).
+    - SUPERMODEL_FFB_LOG=FILE: each frame's force of a Model 2 drive board,
+     and each command sent to the wheel, written to FILE.
+
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+Commit 48a9ee5 on 2026-12-10 by Bart Trzynadlowski
+
+    Support -dump-memory and -dump-textures on Model 1, Model 2 and System 32
+    (#415)
+
+    - Add Util::DumpMemory() (Util/MemoryDump.h), which writes a memory region
+     to a binary file.
+    - Model 1, Model 2 and System 32 dump their RAM regions on exit when
+     DumpMemory is set. The second board of a two-board System 32 game adds
+     the prefix "sub_" to its file names.
+    - Model 2 writes its two texture sheets as grayscale BMP files
+     (textures_0.bmp, textures_1.bmp) on exit when DumpTextures is set. The
+     sheets are decoded with CVideo::get_texel(), which is now public.
+    - Model 3 prints a texture dump message only when the BMP file was written.
+     WriteSurfaceToBMP() returns true on error.
+Commit df516e5 on 2026-12-10 by antonioneves69
+
+    Sega Rally Championship: a gravel buzz the wheel plays at its own frequency
+
+    The vibration effect can now ask for a frequency (ForceFeedbackCmd::hz, 
+    DirectInput and SDL; 0 keeps the usual 20 Hz, so the drive boards' own 
+    vibration and the other games are unchanged). EXTRAS uses it for a gravel 
+    buzz on dirt, not held to the frame rate: about 30 Hz rolling, up to 48 Hz 
+    and half as strong again in a full slide, shaken every frame; its own 
+    slider, FFBSrallycGravel (50). The grass hum plays at the PC mod's 23 and 37
+    Hz. SRALLYC_FFB_LOG=1 prints the parts every frame; the agent's ffb lines
+    show a vibration's frequency.
+
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+Commit c0d28df on 2026-12-10 by antonioneves69
+
+    Sega Rally Championship: EXTRAS force feedback (FFBSrallyc)
+
+    Effects added to the Model 2 drive board's own force from the game's RAM, as
+    the Sega Rally PC port's FFB extras mod has them: landings scaled by fall
+    speed, wall and car hits, stones, mud, grass hum, tarmac judder while 
+    sliding, gear shifts, a lighter wheel in the air. Car contact comes from the
+    game's own push on the player's car (0x500020), new beside the mod: a shove
+    while a rival leans on you, and a scrape along walls. Only in a race (game
+    state 0x2020AC = 3). Off by default; strengths in the Force feedback menu
+    and SuperSetup, greyed while off.
+
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+Commit 8dedf96 on 2026-12-09 by njz3
+
+    Merge pull request #2 from antonioneves69/srally2-ffb-enhanced
+
+    Sega Rally 2: FFB ENHANCED force feedback model
+Commit be4c53d on 2026-12-08 by Ian
+
+    Model2: support the australian version of house of the dead
+
+Commit 2f145fd on 2026-12-08 by antonioneves69
+
+    SuperSetup: ENHANCED's settings greyed out while they do nothing
+
+    The ForceFeedback tab listed FFBEnhancedPlusSlope, Load and Kicks as active
+    with FFBEnhancedPlus unticked (and ENHANCED's strengths with FFBEnhanced
+    unticked). Greyed out as the in-game menu has them, from the boxes as ticked
+    on the page.
+
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+Commit eaa3a9d on 2026-12-08 by antonioneves69
+
+    Sega Rally 2: ENHANCED feels the game's own wall contact; harder, longer
+    hits
+
+    The wall hits came only from the car slowing (or the game's collision 
+    sound), so scrapes, taps and the tail clipping a wall out of a bend were 
+    felt little or not at all: in a Riviera race, 10 of 36 wall touches. The 
+    game pushes the car off the road's edges every frame of contact
+    (0x2242FC / 0x224310, fn_0002F378), sound or not:
+    - a touch's first frames are a hit, as hard as the push, pulling the
+     wheel away from the wall (the push's side, the surest one);
+    - while the wall keeps pushing, a pull and a judder (less at low speed:
+     leant on at 11 m/s it pulled 0.5 all along). All hits pull about a third
+    harder and longer (held 0.3..0.7 s instead of 0.2..0.5, let go over about
+    0.5 s). In ENHANCED and so ENHANCED PLUS; the Impacts strength scales it
+    all. SR2_FFB_LOG prints the wall push.
+
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+Commit dffd4b9 on 2026-12-08 by antonioneves69
+
+    Sega Rally 2: ENHANCED PLUS landings and its own strengths
+
+    - Landings: in the frames of ENHANCED's thump, a front wheel whose
+     suspension compresses first kicks the wheel toward its side, and a
+     nose-first landing (fronts ahead of the rears) thumps harder. Both go
+     with Impacts. Measured on Desert, Mountain and Snowy jumps.
+    - FFBEnhancedPlusSlope, FFBEnhancedPlusLoad and FFBEnhancedPlusKicks
+     (percent, 50 by default, "PLUS:" sliders in the menu) replace Road feel
+     and Self aligning for PLUS's parts. At 50 they give what PLUS gave at
+     the default Road feel.
+
+    There are no kerbs in the data: Riviera's suspension shows none, and the
+    game gives them no ground type. With PLUS off, ENHANCED's force is the same,
+    frame for frame (headless: Desert, Mountain, Snowy).
+
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+Commit b72c752 on 2026-12-08 by antonioneves69
+
+    Sega Rally 2: ENHANCED PLUS, an optional FFB mode with per-wheel parts
+
+    FFBEnhancedPlus (false by default; -ffb-enhanced-plus, or a checkbox on the
+    Force feedback page): ENHANCED and its per-wheel parts, from each wheel's
+    suspension compression (car +0x24) and the ground's height under it (+0x34).
+    Wheels 0 and 2 are the left; this was found by placing each ground height on
+    the course.
+    - A side slope pulls the wheel to the low side. Wheels over no ground
+     (about 10 m under the car) are left out. In a bend banked towards its
+     inside, half the banking that the bend's lateral G uses is taken off.
+    - The front's load, against its last second, makes the steering heavier
+     into dips and lighter over crests.
+    - A bump under one front wheel kicks the wheel to its side.
+
+    With it off, ENHANCED's force is the same, frame for frame (checked headless
+    on Desert and Mountain). The game has no drivetrain to read: the four wheel
+    speeds are one speed.
+
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+Commit 75a762f on 2026-12-08 by Ian
+
+    System 32: opaque pen 0 is an ordinary pixel at its layer's priority
+
+    Pen 0 of a tile with name bit 13 on an opaque layer now ends the layer 
+    search like any other pixel (mahoneyt944's rule on MAME PR #17071), instead
+    of replacing the background colour and hiding the tilemap layers below. In
+    Rad Mobile's rain the PCB shows the scenery hazy through the wiper sweep, as
+    this rule draws it, not clear. Of ten games' attract modes only that scene
+    and part of Dark Edge's sky change.
+
+Commit 0753c8f on 2026-12-08 by Bart Trzynadlowski
+
+    New CLeverInput for throttles (Star Wars, Wing War) and height levers (Air
+    Rescue, Desert Tank) (#413)
+
+    * Inputs: lever input (throttle, Air Rescue height lever); float
+    sensitivities
+
+    CLeverInput holds one position that its up/down switches move at 
+    InputLeverSpeed (percent of full range per frame) and that its mapped axis 
+    sets directly; the one that moved last controls it. The Model 1 throttle 
+    uses it, and Air Rescue gets its own height lever (height_lever) that starts
+    at the centre. The drivers no longer keep lever state; System 32 keeps an
+    unused slot in its save state so old states still load.
+
+    The digital and key sensitivity and decay settings are now floats.
+
+    * Makefiles: link iconv in Command Prompt builds (sdl2-compat's static SDL2
+    needs it)
+
+    * Model 2: Desert Tank's gun barrel on the height lever, guns in their own
+    group
+
+    The barrel (A/D channel 2, level at 80) is a lever that stays where it is 
+    put, so it now reads the height lever, reversed about the centre so that up
+    raises it. The machine gun and cannon move from the second analog joystick's
+    triggers to a new Desert Tank group (desert_tank), with the same default
+    keys, so the game no longer lists that joystick's axes.
+
+    * Model 2: clamp Desert Tank's barrel lever to 2E-EB
+
+    At the ends of the lever's travel the barrel moves erratically: it can go 
+    back up and stay up. The game's input test reads the full range correctly, 
+    so the limit is in the game's barrel logic. The range is a guess, not 
+    verified against the arcade machine.
+Commit 819a982 on 2026-12-08 by Ian
+
+    System 32: drop the value-0 check for opaque pen 0
+
+    A pen 0 of colour 0 stayed transparent on an opaque layer. With only tiles
+    that have name bit 13 getting an opaque pen 0, the check makes no 
+    difference: output is identical in the attract modes of ten games and after
+    a coin in Rad Rally and SegaSonic.
+
+Commit 69d6d73 on 2026-12-07 by Ian
+
+    System 32: opaque pen 0 only in tiles with name bit 13
+
+    An opaque NBG layer (1FF8E bits 8-11) now draws pen 0 only in tiles whose
+    name word has bit 13 set, as the MiSTer core does. Elsewhere pen 0 stays
+    transparent.
+
+    - SegaSonic's island map: where NBG0 and NBG1 are both pen 0, NBG1's
+     debug-green pen 0 showed as specks along the island and the road. The
+     PCB shows the brown background there.
+    - Dark Edge's snowy night stage: the sky (NBG3 pen 0) was dark grey.
+     Arcade footage shows the light background.
+
+    The attract mode of Rad Rally, Dragon Ball Z, Title Fight, Hard Dunk, F1
+    Super Lap, Alien3, Rad Mobile and Arabian Fight is unchanged.
+
+Commit bb10d6a on 2026-12-07 by antonioneves69
+
+    Sega Rally 2: FFB ENHANCED, the native port's force feedback model
+
+    For srally2 only, on by default (FFBEnhanced, -ffb-enhanced /
+    -no-ffb-enhanced, the Force feedback page of the menu): while racing, the 
+    wheel's force is worked out from the player's car in the game's RAM, as the
+    native PC port does (Src/Model3/Srally2Ffb.*): self-aligning torque, 
+    surfaces and bumps, wheels locking or spinning, wall hits confirmed by the
+    game's collision sounds (from the MIDI port), car hits from the game's own
+    car-to-car push (cones, signs and tyre barriers dropped), a landing's thump,
+    light in the air, low speed centring and a damper. The drive board still
+    runs; CWheelBoard plays its effects again outside the races. Strengths in
+    FFBEnhancedSelfAligning, Road, Impacts, Damper, Centring and ContactDelay.
+
+    Also: Main.cpp's telemetry frame counter assigned apart from its declaration
+    (clang: the gotos to QuitError may not cross it).
+
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+Commit 48bde0d on 2026-12-07 by njz3
+
+    BackgroundKeyboard: the keyboard read while another window has the focus
+
+    A cabinet's front-end keeps the focus after starting the game, so Escape 
+    never reached Supermodel: the DirectInput keyboard, background until then, 
+    became foreground-only once the mouse was grabbed at start-up. 
+    BackgroundKeyboard (false by default; -background-keyboard,
+    -no-background-keyboard; the Tab menu's Controls page) keeps it acquired in 
+    the background (Raw Input: input sink), whatever window the keys are typed 
+    in. Input systems dinput and rawinput. BackgroundInput stays the joysticks'.
+
+    README.
+
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
 Commit f181d56 on 2026-12-06 by njz3
 
     Sound: the platforms' levels matched in the code
@@ -43,6 +887,76 @@ Commit f181d56 on 2026-12-06 by njz3
     back to 100. README.
 
     Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+Commit 7411eef on 2026-12-06 by Ian
+
+    Model 2: Desert Tank's gun barrel on the second analog joystick (#408)
+
+    A/D channel 2 is the barrel's elevation (the input test's TURRET), not a 
+    brake: 00 raises it fully, 80 holds it level, FF lowers it. It was fed the 
+    brake pedal, which reads 00 at rest, so the barrel stayed raised with the 
+    crosshair off screen. It and the machine gun/cannon triggers now come from 
+    the second analog joystick, whose default keys (I/K, U/O) and axes don't 
+    clash with the steering, accelerator and VR buttons as the first's did.
+
+Commit 0bb5b8f on 2026-12-06 by Ian
+
+    System 32: pen priority (Rad Mobile's rear view mirror)
+
+    With mixer 4E bit 12 set, a tilemap layer's pens 8-F beat the sprites of its
+    own priority, which otherwise win the tie. MAME doesn't draw it.
+
+    Rad Mobile sets it while driving: its mirror is NBG0 (the frame and buttons
+    pens 8-F, the glass pen 1) at the priority of the cars seen in it, and the
+    cars are clipped to a rectangle that takes in the frame's top edge and the
+    buttons. The cars no longer overlap the frame: the rounded frame covers
+    them, as on the PCB. No other game sets the bit in its attract mode (Arabian
+    Fight sets 4E=0B00, so the rule can't be ungated).
+
+    The GPU renderer gets the pen 8-F flags in an extra layer slice, read 
+    unfiltered. Both renderers; the other games' attract modes are unchanged.
+
+Commit 0cef2ac on 2026-12-06 by Ian
+
+    System 32: sprites above a layer that blends with them (title logos)
+
+    A layer that blends with the sprites of exactly one value (blend register
+    bit 12, bits 4-5 = 0) now also blends with the sprites of that priority
+    above it: the sprite's colour is mixed with the layer's
+    (blend factor from 4E), as when the layer is on top. MAME doesn't draw this.
+
+    - Rad Mobile's title (100E): the logo flies in translucent over the
+     street, as on the PCB.
+    - Dark Edge's title (100E): the logo zooms in translucent, as on the PCB.
+    - F1 Super Lap's attract asks for all sprites (1030) with the car above
+     the road: the car stays solid, as on the PCB.
+
+    Both renderers. The other games' attract modes are unchanged.
+
+Commit d209135 on 2026-12-06 by Ian
+
+    System 32: V60 bus timing (F1 Exhaust Note's attract scroll)
+
+    F1 Exhaust Note's attract text jumped (+6, -2 pixels on alternate frames;
+    steady on the PCB): its vblank handler and main loop raced at MAME's flat 8
+    clocks an instruction. The V60 now counts clocks on System 32 (opt-in in the
+    core, CV60::SetBusTiming):
+
+    - Every 16-bit bus cycle costs its megabyte's clocks from the 315-5385's
+     memory timing registers (E00000-E0000F, now stored and saved): short
+     3, moderate 4 (the uPD70616's standard cycle), long 5 (one wait state
+     more, the MiSTer core's reading). They start as the games write them.
+    - Instruction bytes come through a model of the 16 byte prefetch queue:
+     filled while the execution unit is busy and the bus free, flushed by
+     every jump (uPD70616 data sheet).
+    - The execution unit's clocks are NEC's figures where they exist (MUL,
+     DIV, SHA.W, PUSHM, POPM, interrupt response), else 4.
+
+    Nothing was tuned: Golden Axe 2's attract runs at about 16 clocks an 
+    instruction, 2.0x MAME, against 1.7-2.4x on two real boards' footage. The
+    text now scrolls 2 pixels every frame. The other games' attracts run 
+    normally (later, at the slower speed). The Multi 32's V70 (32-bit bus) and
+    Model 1 keep the flat 8; Virtua Racing's frames are unchanged.
 
 Commit 6b29a8a on 2026-12-06 by njz3
 
@@ -3179,8 +4093,8 @@ Commit d7cc56c on 2026-11-02 by njz3
 
     Two Sega Rally 2 cabinets started 1 to 4 s apart never linked: the first 
     stayed on CHECKING NETWORK NOW, the second on a black screen. Started 30 s 
-    apart, they linked. Reported by the Image borne session on Racecab1 and 
-    Racecab2 (5d535cd, simulated net board). Two faults together:
+    apart, they linked. Reported by the cabinet session on cabinet 1 and 
+    cabinet 2 (5d535cd, simulated net board). Two faults together:
 
     - The network server listened from the start of Supermodel (Main.cpp),
      before the net board registered its handlers (CNetBoardLink, made when
@@ -4267,7 +5181,7 @@ Commit 8e3d74b on 2026-10-17 by Benjamin
     while Scud Race felt right. Measured in agent mode: Dirt Devils vibrates
     more than half of a race at 50 to 81 % (its 38, 3C and 3D), the emulated and
     the simulated boards alike; Scud Race only off the track, a few times a
-    game. The gain had been taken off the vibration after the Racecab1 test of
+    game. The gain had been taken off the vibration after the cabinet 1 test of
     15 October, when every update restarted the effect (since fixed); with a
     continuous vibration it was too strong.
 
@@ -4662,7 +5576,7 @@ Commit cb094e7 on 2026-10-15 by njz3
 
 Commit 3c40cf9 on 2026-10-15 by njz3
 
-    FFBRework.md: the Racecab1 test, corrections A and C, the sub-frame study
+    FFBRework.md: the cabinet 1 test, corrections A and C, the sub-frame study
 
     The owner's cabinet test of 15 October (spring oscillating, no shocks,
     effects restarted 30 to 35 times a second) and its diagnosis; corrections A

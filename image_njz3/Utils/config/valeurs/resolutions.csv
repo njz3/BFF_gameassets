@@ -1,5 +1,5 @@
-# Une ligne par resolution de moniteur. RES reprend le suffixe des scripts
-# SetCRT*/SetLCD* de Utils, pour que les deux parlent le meme langage.
+# Une ligne par resolution de moniteur. Les ecrans qui s'en servent sont dans
+# Config-Video.ps1 ($SCREENS).
 #
 # MODE_FENETRE : affichage des jeux linuxloader et windowsloader. Sans
 # bordure aux proportions du jeu, sauf en super-resolution (1024x384,

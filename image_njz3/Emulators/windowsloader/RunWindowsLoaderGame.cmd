@@ -41,8 +41,8 @@ if /I "%ROM%"=="FR"                      set "GAME=C:\Racecab\Games\Ford Racing 
 if /I "%ROM%"=="ID6"                     set "GAME=C:\Racecab\Games\Initial D 6 AA - SEGA Ringedge\id6_dump_.exe"
 if /I "%ROM%"=="ID7"                     set "GAME=C:\Racecab\Games\Initial D 7 AAX - SEGA Ringedge\InitialD7_GLW_RE_SBYD_dumped_.exe"
 if /I "%ROM%"=="ID8"                     set "GAME=C:\Racecab\Games\Initial D 8 Infinity - SEGA Ringedge\InitialD8_GLW_RE_SBZZ_redumped_.exe"
-if /I "%ROM%"=="GRID"                    set "GAME=C:\Sega\Grid\GRID.exe"
-if /I "%ROM%"=="SRC"                     set "GAME=C:\Sega Racing Classic\d1a.exe"
+if /I "%ROM%"=="GRID"                    set "GAME=C:\Racecab\Games\Sega Grid\Grid\GRID.exe"
+if /I "%ROM%"=="SRC"                     set "GAME=C:\Racecab\Games\Sega Racing Classic\d1a.exe"
 if /I "%ROM%"=="Showdown"                set "GAME=C:\Racecab\Games\Showdown  - SEGA Arcade PC Based\Showdown\Showdown.exe"
 if /I "%ROM%"=="KODrive"                 set "GAME=C:\Racecab\Games\K.O. Drive  - SEGA Ringwide\exe\M-DriveR_RingWide.exe"
 if /I "%ROM%"=="SSASR"                   set "GAME=C:\Racecab\Games\Sonic & Sega All Stars Racing - SEGA Ringwide\game.exe"
@@ -80,18 +80,18 @@ if /I "%ROM%"=="StormRider"              set "GAME=C:\Racecab\Games\Storm Rider 
 if /I "%ROM%"=="WMMT6"                   set "GAME=C:\Racecab\Games\Wangan Midnight Maximum Tune 6 - Namco ES3B\wmn6r.exe"
 :: Raw Thrills, Crazy Speed et Road Fighters 3D : passes de TeknoParrot a windowsloader (24/11/2026).
 :: Pas d argument, sauf Dirty Drivin'. Les fichiers TeknoParrot et du plugin FFB ont quitte leurs dossiers.
-if /I "%ROM%"=="FNF"                     set "GAME=C:\rawart FnF\sdaemon.exe"
-if /I "%ROM%"=="FNFDrift"                set "GAME=C:\rawart FnFDrift\sdaemon.exe"
-if /I "%ROM%"=="FNFSB"                   set "GAME=C:\rawart FnFSuperbikes\sdaemon.exe"
-if /I "%ROM%"=="FNFSB2"                  set "GAME=C:\rawart FnFSuperbikes2\sdaemon.exe"
-if /I "%ROM%"=="FNFSC"                   set "GAME=C:\rawart FnFSuperCars\sdaemon.exe"
-if /I "%ROM%"=="NicktoonsNitro"          set "GAME=C:\rawart NickToons\sdaemon.exe"
+if /I "%ROM%"=="FNF"                     set "GAME=C:\Racecab\Games\rawart FnF\sdaemon.exe"
+if /I "%ROM%"=="FNFDrift"                set "GAME=C:\Racecab\Games\rawart FnFDrift\sdaemon.exe"
+if /I "%ROM%"=="FNFSB"                   set "GAME=C:\Racecab\Games\rawart FnFSuperbikes\sdaemon.exe"
+if /I "%ROM%"=="FNFSB2"                  set "GAME=C:\Racecab\Games\rawart FnFSuperbikes2\sdaemon.exe"
+if /I "%ROM%"=="FNFSC"                   set "GAME=C:\Racecab\Games\rawart FnFSuperCars\sdaemon.exe"
+if /I "%ROM%"=="NicktoonsNitro"          set "GAME=C:\Racecab\Games\rawart NickToons\sdaemon.exe"
 if /I "%ROM%"=="H2Overdrive"             set "GAME=C:\Racecab\Games\H2 Overdrive - Raw Thrills PC based\sdaemon.exe"
 if /I "%ROM%"=="DirtyDrivin"             set "GAME=C:\Racecab\Games\Dirty Drivin - Raw Thrills PC Based\sdaemon.exe"
 if /I "%ROM%"=="DirtyDrivin"             set "GARGS=-WinPC -Windowed -r 1360x768"
 if /I "%ROM%"=="Cars"                    set "GAME=C:\Racecab\Games\Cars (Disney Pixar) - Raw Thrills PC Based\carscade\sdaemon.exe"
 if /I "%ROM%"=="Batman"                  set "GAME=C:\Racecab\Games\Batman - Raw Thrills PC Based\ZeusSP\sdaemon.exe"
-if /I "%ROM%"=="SnoCross"                set "GAME=C:\rawart Winter X Games Snocross - Raw Thrills PC Based\sdaemon.exe"
+if /I "%ROM%"=="SnoCross"                set "GAME=C:\Racecab\Games\rawart Winter X Games Snocross - Raw Thrills PC Based\sdaemon.exe"
 :: Crazy Speed : ni x360ce ni CrazySpeed.cmd ; windowsloader joue la carte d E/S sur COM1
 if /I "%ROM%"=="CrazySpeed"              set "GAME=C:\Racecab\Games\CrazySpeed\release\Client_r.exe"
 :: Road Fighters 3D : jgt.dll, windowsloader passe par wl_avsboot.exe
@@ -102,6 +102,10 @@ if /I "%ROM%"=="TD4"                     set "GAME=C:\Racecab\Games\Crazy Street
 if /I "%ROM%"=="NFSU"                    set "GAME=C:\Racecab\Games\Need for Speed Underground - Global VR PC Based\Underground\UndergroundGVR.exe"
 if /I "%ROM%"=="NASCARTR"                set "GAME=C:\Racecab\Games\NASCAR Team Racing - Global VR PC Based\NASCAR\Game\NASCAR_GVR.exe"
 if /I "%ROM%"=="NASCAR"                  set "GAME=C:\Racecab\Games\NASCAR Racing - Global VR PC Based\NASCAR\Game\NASCAR_GVR.exe"
+:: Need for Speed Heat Takedown (Adrenaline) : en 1280x720, la carte graphique des bornes
+:: ne donne que 14 a 48 images par seconde en 1920x1080 ; pas de bouton Start, l accelerateur lance la partie
+if /I "%ROM%"=="NFSHEAT"                 set "GAME=C:\Racecab\Games\Need for Speed Heat Takedown - Adrenaline PC Based\Game.exe"
+if /I "%ROM%"=="NFSHEAT"                 set "GARGS=-screen-width 1280 -screen-height 720"
 
 if not defined GAME (
     echo Jeu inconnu : "%ROM%"

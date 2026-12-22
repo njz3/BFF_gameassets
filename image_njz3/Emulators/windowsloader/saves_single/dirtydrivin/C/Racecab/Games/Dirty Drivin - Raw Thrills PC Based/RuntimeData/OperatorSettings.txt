@@ -9,7 +9,7 @@
 ; GameAdjustments.EnableDNF=false
 
 ;======== Auto Gas ========
-; GameAdjustments.AutoGas=true
+GameAdjustments.AutoGas=false
 ; GameAdjustments.ActivateAutoGasOnce=false
 ; GameAdjustments.IdleSecUntilStartAutoGas=10
 ; GameAdjustments.HeldSecUntilStopAutoGas=4
@@ -37,7 +37,7 @@
 ; GameAdjustments.RivalCatchupFactor=5
 
 ;======== Volume and sound ========
-Sound.MuteMasterVolume=true
+Sound.MuteMasterVolume=false
 Sound.MasterVolume=70
 ; Sound.SeatRumble=100
 ; Sound.MuteAttractVolume=false
@@ -109,4 +109,4 @@ Pricing.IsFreePlay=true
 Pricing.InsertMoneyMessage=FREE PLAY
 
 
-checksum=0x0004ce22
+checksum=0x0004ce7d

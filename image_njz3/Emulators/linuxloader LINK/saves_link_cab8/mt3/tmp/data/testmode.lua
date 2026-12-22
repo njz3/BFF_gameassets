@@ -20,7 +20,7 @@ FullCourseCost = 4
 BuyCardCost = 2
 RenewalCardCost = 2
 TransferCardCost = 1
-FreePlay = 0
+FreePlay = 1
 -- SOUND OPTION
 VolumeGame = 8
 VolumeAttract = 8

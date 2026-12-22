@@ -18,9 +18,7 @@
   {
     "RawOutputIdx": 2,
     "Board": 1,
-    "MappedRawOutputBit": [
-      2
-    ],
+    "MappedRawOutputBit": [],
     "MappedGroup": null,
     "SequenceDelay_ms": 2000,
     "Sequence": 0
@@ -29,7 +27,7 @@
     "RawOutputIdx": 3,
     "Board": 1,
     "MappedRawOutputBit": [
-      4
+      3
     ],
     "MappedGroup": null,
     "SequenceDelay_ms": 2000,
@@ -38,9 +36,7 @@
   {
     "RawOutputIdx": 4,
     "Board": 1,
-    "MappedRawOutputBit": [
-      7
-    ],
+    "MappedRawOutputBit": [],
     "MappedGroup": null,
     "SequenceDelay_ms": 2000,
     "Sequence": 0
@@ -48,7 +44,9 @@
   {
     "RawOutputIdx": 5,
     "Board": 1,
-    "MappedRawOutputBit": [],
+    "MappedRawOutputBit": [
+      5
+    ],
     "MappedGroup": null,
     "SequenceDelay_ms": 2000,
     "Sequence": 0

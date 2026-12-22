@@ -22,12 +22,12 @@
     "SourceOutput": 0
   },
   {
-    "Name": "",
+    "Name": "LampStart",
     "IsInvertedLogic": false,
     "IsToggle": false,
-    "Source": 1,
-    "SourceName": "",
-    "SourceBit": 2,
+    "Source": 4,
+    "SourceName": "LampStart",
+    "SourceBit": 0,
     "Type": 0,
     "ValueBase": 0,
     "SourceOutput": 0
@@ -80,9 +80,9 @@
     "Name": "",
     "IsInvertedLogic": true,
     "IsToggle": false,
-    "Source": 1,
+    "Source": 2,
     "SourceName": "",
-    "SourceBit": 7,
+    "SourceBit": 15,
     "Type": 0,
     "ValueBase": 0,
     "SourceOutput": 0

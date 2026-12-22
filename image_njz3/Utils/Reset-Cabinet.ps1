@@ -18,17 +18,16 @@
        d'AttractPlus, et retire les dossiers de travail _a_supprimer-*,
        _sauvegardes et _tests_* de la racine ; efface les journaux et
        fichiers de debug que les jeux TeknoParrot ecrivent en tournant (voir
-       JournauxDesJeux) ; efface les licences du BackForceFeeder
-       (*.dat : elles dependent de la machine, le nouvel utilisateur demande
-       la sienne) et les temoins de l'assistant d'etalonnage, ce que faisait
-       reset_ssd_params.bat ;
+       JournauxDesJeux) ; garde les licences du BackForceFeeder (*.dat), sauf
+       avec -EffacerLicences ; efface les temoins de l'assistant d'etalonnage, ce que faisait
+       l'ancien reset_ssd_params.bat ;
     5. Build-Config -cabinet <cabine> -forcenvram (et -linksize s'il est donne) : identite de cabine et
        NVRAM reposees depuis leurs modeles (Supermodel, Keisho, Flycast,
        MAME, et les dossiers "linuxloader LINK" et "windowsloader LINK",
        que leur chargeur lit par --seed-dir saves) ; rien d'autre a
        recopier : chaque emulateur amorce lui-meme son dossier d'ecriture ;
     6. vide C:\Temp ;
-    7. lance le script de resolution (Set*.bat) : Windows, NVRAM de Virtua
+    7. pose l'ecran (Config-Video.ps1) : Windows, NVRAM de Virtua
        Racing au format de l'ecran, Build-Config -resolution ;
     8. Build-Config -status, pour verifier.
 
@@ -36,16 +35,14 @@
   de test et de pilotage de C:\Temp sont archives dans le depot
   BackForceFeeder, dossier cabinet-harness.
 
-  Restent a la main, apres : le reseau Windows (SetWindowsNetwork_RunAsAdmin.bat),
+  Restent a la main, apres : l'adresse reseau de Windows,
   la licence et les ControlSets du BackForceFeeder, la corbeille, puis UWF.
 
-  Point d'entree : Utils\reset_ssd_params.bat, en administrateur, avec les
-  memes arguments ; il ferme BFF et AttractPlus puis appelle ce script.
+  A lancer depuis une console ouverte en administrateur.
 
 .EXAMPLE
-  reset_ssd_params.bat -Cabine _link_cab1 -Video SetLCD_1920x1080p -WhatIf
-  .\Reset-Cabinet.ps1 -Cabine _link_cab1 -Video SetLCD_1920x1080p -WhatIf
-  .\Reset-Cabinet.ps1 -Cabine _link_cab2 -Video SetLCD_1920x1080p
+  .\Reset-Cabinet.ps1 -Cabine _link_cab1 -Video LCD_1920x1080p -WhatIf
+  .\Reset-Cabinet.ps1 -Cabine _link_cab2 -Video LCD_1920x1080p
 #>
 param(
   # Identite de la cabine, sa place dans un link. Une borne seule : _link_cab1.
@@ -55,13 +52,17 @@ param(
   # Nombre de bornes du link (Build-Config -linksize : 2, 4... 16). Omis : celui en place.
   [ValidateSet(2, 4, 6, 8, 10, 12, 14, 16)]
   [int]$LinkSize,
-  # Script de resolution a lancer en dernier, sans .bat (SetLCD_1920x1080p...).
-  # Omis : celui de la resolution en place, s'il est seul a la donner.
+  # L'ecran a poser en dernier (LCD_1920x1080p, CRT31_640x480p... : Config-Video.ps1).
+  # Omis : la resolution en place.
   [string]$Video,
+  # Laisser l'ecran : l'appelant le pose lui-meme apres.
+  [switch]$SansVideo,
   [string]$Racine = 'C:\Racecab',
   [string]$Temp = 'C:\Temp',
-  # Le dossier de configuration du BackForceFeeder : ses licences sont effacees
+  # Le dossier de configuration du BackForceFeeder
   [string]$DossierBff = 'C:\Users\Racecab\Documents\BackForceFeeder',
+  # Effacer aussi les licences du BackForceFeeder (*.dat), propres a cette machine.
+  [switch]$EffacerLicences,
   # Ne pas demander de confirmation.
   [switch]$Oui,
   # Dire ce qui serait fait, sans rien changer.
@@ -71,7 +72,6 @@ $ErrorActionPreference = 'Stop'
 $UTILS = Join-Path $Racine 'Utils'
 $BUILD = Join-Path $UTILS 'config\Build-Config.ps1'
 $SAVES = Join-Path $Racine 'Saves'
-$numCab = $Cabine -replace '^_link_cab', ''
 $taille = if ($LinkSize) { @('-linksize', [string]$LinkSize) } else { @() }
 
 function Taille([string]$chemin) {
@@ -88,9 +88,10 @@ function LancerBuild([string[]]$arguments) {
 
 # Vide un dossier sans le supprimer. Un fichier tenu par un programme est
 # signale et laisse en place, le reste est efface.
-function Vider([string]$chemin) {
+function Vider([string]$chemin, [string]$garde = '') {
   if (-not (Test-Path -LiteralPath $chemin)) { return }
   foreach ($e in Get-ChildItem -LiteralPath $chemin -Force) {
+    if ($garde -and $e.Name -eq $garde) { continue }
     try { Remove-Item -LiteralPath $e.FullName -Recurse -Force -ErrorAction Stop }
     catch { Write-Warning "non efface : $($e.FullName) ($($_.Exception.Message))" }
   }
@@ -164,21 +165,16 @@ if ($enCours) {
   if ($WhatIf) { Write-Warning $message } else { throw $message }
 }
 
-# Le script de resolution : choisi avant tout changement, pour ne pas
-# s'arreter a mi-chemin.
-if ($Video) {
-  $batVideo = Join-Path $UTILS (($Video -replace '\.bat$', '') + '.bat')
-  if (-not (Test-Path -LiteralPath $batVideo)) { throw "script de resolution introuvable : $batVideo" }
-} else {
-  $temoinRes = Get-ChildItem -LiteralPath $Racine -Filter 'Configured_for*.txt' | Select-Object -First 1
-  if (-not $temoinRes -or $temoinRes.BaseName -notmatch '^Configured_for(.+)$') { throw 'aucune resolution en place : passer -Video' }
-  $resEnPlace = $Matches[1]
-  $candidats = @(Get-ChildItem -LiteralPath $UTILS -Filter 'Set*.bat' | Where-Object {
-      Select-String -LiteralPath $_.FullName -SimpleMatch -Pattern "RES_EXT=$resEnPlace" -Quiet })
-  if ($candidats.Count -ne 1) {
-    throw "resolution en place $resEnPlace : $($candidats.Count) scripts possibles ($(($candidats | ForEach-Object BaseName) -join ', ')), choisir par -Video"
+# L'ecran : choisi avant tout changement, pour ne pas s'arreter a mi-chemin.
+if (-not $SansVideo) {
+  $ecran = Join-Path $UTILS 'Config-Video.ps1'
+  if (-not (Test-Path -LiteralPath $ecran)) { throw "introuvable : $ecran" }
+  if (-not $Video) {
+    $Video = try { ([IO.File]::ReadAllText((Join-Path $Racine 'image-version.json')) | ConvertFrom-Json | ForEach-Object { if ($_.monitor) { $_.monitor } elseif ($_.resolution) { "_$($_.resolution)" } }) } catch { }
+    # Une image plus ancienne : la resolution est le nom de ce fichier.
+    if (-not $Video) { $Video = Get-ChildItem -LiteralPath $Racine -Filter 'Configured_for*.txt' | Select-Object -First 1 | ForEach-Object { $_.BaseName.Substring(14) } }
+    if (-not $Video) { throw 'aucune resolution en place : passer -Video' }
   }
-  $batVideo = $candidats[0].FullName
 }
 
 # ------------------------------------------------------------ 2. le plan
@@ -194,7 +190,7 @@ $outils = @(Get-CimInstance Win32_Process | Where-Object {
 $travail = @(Get-ChildItem -LiteralPath $Racine -Directory -Force | Where-Object { $_.Name -match '^(_a_supprimer-.*|_sauvegardes|_tests_.*)$' })
 $stats = Join-Path $Racine 'AttractPlus\stats'
 $lastRun = Join-Path $Racine 'AttractPlus\last_run.log'
-$licences = @(Get-ChildItem -LiteralPath $DossierBff -Filter *.dat -File -ErrorAction SilentlyContinue)
+$licences = @(if ($EffacerLicences) { Get-ChildItem -LiteralPath $DossierBff -Filter *.dat -File -ErrorAction SilentlyContinue })
 $temoinsAssistant = @('calibration_done', 'calibration_done.flag' | ForEach-Object { Join-Path $UTILS "Assistant_BFF\$_" } | Where-Object { Test-Path -LiteralPath $_ })
 $journaux = @(JournauxDesJeux)
 $tailleJournaux = '{0:N1} Mo' -f ((($journaux | Measure-Object Length -Sum).Sum) / 1MB)
@@ -216,7 +212,7 @@ foreach ($f in $licences) { Write-Host "  licence BFF $($f.Name) (propre a cette
 foreach ($f in $temoinsAssistant) { Write-Host "  $f" }
 Write-Host "`nReposer :"
 Write-Host "  Build-Config -cabinet $Cabine -forcenvram$(if ($LinkSize) { " -linksize $LinkSize" })"
-Write-Host "  $(Split-Path -Leaf $batVideo) (resolution)"
+if (-not $SansVideo) { Write-Host "  ecran $Video" }
 
 if ($WhatIf) {
   LancerBuild (@('-cabinet', $Cabine, '-forcenvram', '-whatif') + $taille)
@@ -242,7 +238,8 @@ foreach ($p in $outils) {
 if (ProcessusBff) { FermerBff; Write-Host 'BackForceFeeder ferme' }
 
 # ------------------------------------------------------------ 4. menage
-Vider $SAVES
+# Les journaux des mises a jour restent.
+Vider $SAVES 'UpdateScript'
 Vider $stats
 if (Test-Path -LiteralPath $lastRun) { Remove-Item -LiteralPath $lastRun -Force }
 foreach ($d in $travail) {
@@ -268,12 +265,11 @@ Vider $Temp
 Write-Host "$Temp vide"
 
 # ------------------------------------------------------------ 7. resolution
-Write-Host "`n--- $(Split-Path -Leaf $batVideo)"
-Push-Location $UTILS
-try {
-  & cmd.exe /c "`"$batVideo`""
-  if ($LASTEXITCODE -ne 0) { Write-Warning "$(Split-Path -Leaf $batVideo) a rendu le code $LASTEXITCODE" }
-} finally { Pop-Location }
+if (-not $SansVideo) {
+  Write-Host "`n--- ecran $Video"
+  & powershell.exe -NoProfile -ExecutionPolicy Bypass -File $ecran -Screen $Video -Yes -Root $Racine
+  if ($LASTEXITCODE -ne 0) { Write-Warning "Config-Video -Screen $Video a rendu le code $LASTEXITCODE" }
+}
 
 # ------------------------------------------------------------ 8. verification
 LancerBuild @('-status')
@@ -281,7 +277,7 @@ LancerBuild @('-status')
 Write-Host @"
 
 Remise a zero terminee pour $Cabine. Restent, a la main :
-  - reseau Windows, bornes reliees seulement : Utils\SetWindowsNetwork_RunAsAdmin.bat, choix $numCab ;
+  - adresse reseau de Windows, bornes reliees seulement ;
   - BackForceFeeder : poser maintenant la licence de la machine (son ID
     s'affiche au demarrage de BFF), ControlSets du panneau, etalonnage ;
   - vider la corbeille ;

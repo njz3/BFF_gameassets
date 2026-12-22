@@ -11,9 +11,7 @@
 # profil en a un. Build-Config le met a 1 des lors qu il existe.
 #
 # Les profils absents de cette table n'ont aucun champ de resolution : ils
-# suivent le bureau, que SetResolution.exe a deja change. Savoir s ils
-# fonctionnent vraiment en basse resolution est ce que tranchent les listes
-# romlists\TeknoParrot<RES>.txt, pas ce fichier.
+# suivent le bureau, que SetResolution.exe a deja change.
 #
 # Genere le 18/10/2026 en lisant les profils de Racecab1 ; depuis le 16/11/2026,
 # TeknoParrot-latest est la seule version (2025-04, 2025-08 et 2026-06 retirees) :

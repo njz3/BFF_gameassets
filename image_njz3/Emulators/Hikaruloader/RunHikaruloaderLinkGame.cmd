@@ -50,6 +50,12 @@ if exist "nvram%CAB_ID%\%ROM%.nvram" if not exist "%ECRITURE%\%ROM%\nvram\%ROM%.
     copy /Y "nvram%CAB_ID%\%ROM%.nvram" "%ECRITURE%\%ROM%\nvram\" >nul
 )
 
+:: Les touches propres a ce jeu, que hikaruloader ne recopie pas lui-meme
+if exist "controls\%ROM%.ini" if not exist "%ECRITURE%\controls\%ROM%.ini" (
+    mkdir "%ECRITURE%\controls" 2>nul
+    copy /Y "controls\%ROM%.ini" "%ECRITURE%\controls\" >nul
+)
+
 hikaruloader.exe -R "C:\Racecab\Emulators\MameRoms" -r %ROM% --write-dir "%ECRITURE%"
 
 EXIT

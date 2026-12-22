@@ -117,7 +117,7 @@ Also in network configuration, set private network and disable the
 Firewall.
 
 The place of each cab in the link (cab 1, cab 2...) is a separate setting: run
-`C:\Racecab\Utils\SetCabinet.bat` on each cab. A single cab stays cab 1. Solo or
+`Build-Config.ps1 -cabinet _link_cab2` (in `C:\Racecab\Utils\config`) on each cab, with its own number. A single cab stays cab 1. Solo or
 link is then chosen for each game, in the "Single" or the "Multi" menu.
 
 ![Configuration réseau](Utils/images/networkconfig.png "Configuration réseau").
@@ -283,7 +283,7 @@ Toujours dans la configuration réseau, mettez réseau privé et désactivez le
 Firewall.
 
 La place de chaque borne dans le link (cabine 1, cabine 2...) est un réglage à
-part : lancez `C:\Racecab\Utils\SetCabinet.bat` sur chaque borne. Une borne seule
+part : lancez `Build-Config.ps1 -cabinet _link_cab2` (dans `C:\Racecab\Utils\config`) sur chaque borne, avec son numéro. Une borne seule
 reste cabine 1. Solo ou link se choisit ensuite à chaque partie, dans le menu
 "Single" ou "Multi".
 

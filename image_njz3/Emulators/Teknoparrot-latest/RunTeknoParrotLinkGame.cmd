@@ -111,7 +111,7 @@ goto :eof
 
 :prep_GRID_link
 set GAME=GRID.xml
-set GAME_PATH="C:\Sega"
+set GAME_PATH="C:\Racecab\Games\Sega Grid"
 set CFG_SRC=%GAME_PATH%\shell\Game%CAB_ID%.ini
 set CFG_DST=%GAME_PATH%\shell\Game.ini
 del /F /Q %CFG_DST%

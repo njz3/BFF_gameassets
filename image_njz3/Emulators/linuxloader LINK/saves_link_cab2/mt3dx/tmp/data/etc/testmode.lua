@@ -20,6 +20,7 @@ BuyCardCost = 2
 RenewalCardCost = 2
 TransferCardCost = 1
 CoinChute = 0
+FreePlay = 1
 NormalFreePlay = 0
 -- MONITOR OPTION
 ScreenColorLevel = 0

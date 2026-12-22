@@ -105,6 +105,9 @@ directories should be created:
     Config/Supermodel.ini   Configuration file containing default input
                             settings.
     Config/Games.xml        Game and ROM set definitions.
+    Config/Overlays/        Directory for overlays of Games.xml: files that
+                            add ROM patches to one game. Each file is named
+                            after its ROM set (for example, srally2.xml).
     NVRAM/                  Directory where NVRAM contents will be saved.
     ROMs/                   Directory conveniently included (but not required)
                             for placing ROM sets.
@@ -375,8 +378,10 @@ no impact on performance except when the frame rate exceeds 60 FPS on fast
 systems.  Frame rate limiting can be disabled with the '-no-throttle' option.
 Some video drivers may continue to lock to the refresh rate.
 
-The actual Model 3 refresh rate is 57.524 Hz.  The '-true-hz' option will switch
-to this rate.
+The original refresh rate is 57.524 Hz on Model 1, Model 2 and Model 3, and 60 Hz
+on System 32.  The '-true-hz' option, or RefreshRate = 0 in the configuration
+file, will switch to the original rate of the system.  RefreshRate can also be
+set to a rate from 50 to 120 Hz.
 
 To change the resolution, use the '-res' command line option.  For full screen
 mode, use '-fullscreen'.  For example, to set a full screen 1920x1080 mode,
@@ -1183,7 +1188,7 @@ be used to tune Supermodel on a game-by-game basis.  Global settings must be
 placed in the 'Global' section and game-specific settings in sections named
 after the ROM sets.  ROM sets must be typed in lower case and use the MAME
 (http://www.mamedev.org) naming convention.  They can be obtained by running
-'supermodel -print-games'.
+'supermodel -list-games'.
 
 Input mappings are special.  They are only read from the 'Global' section!
 
@@ -1307,9 +1312,11 @@ controllers.
 Keyboard Settings:
 
 The rate at which analog controls' values increase or decrease when controlled
-by a key can be set with the InputyKeySensitivity option.  It takes a value in
+by a key can be set with the InputKeySensitivity option.  It takes a value in
 the range 1-100, with 100 being the most sensitive (fastest response) and 1
-being the least sensitive (slowest response).  The default value is 25.
+being the least sensitive (slowest response).  The value is the percentage of
+the full range that the control moves in each frame, and can have decimals.
+The default value is 25.
 
 The speed with which analog controls return to their rest or 'off' values after
 a key has been released is configured with InputKeyDecaySpeed.  This takes a
@@ -1419,7 +1426,7 @@ not.  All options are case sensitive.
 
     ----------------
 
-    Option:         -print-games
+    Option:         -list-games
 
     Description:    Lists all supported ROM sets.  Not all supported ROM sets
                     are playable yet.
@@ -1431,7 +1438,7 @@ not.  All options are case sensitive.
     Description:    The game to load when the ZIP file holds several, as a
                     MAME merged ROM set does: the parent and its clones in the
                     parent's ZIP file.  <name> is the ROM set's name, as listed
-                    by -print-games (e.g., 'supermodel daytona2.zip
+                    by -list-games (e.g., 'supermodel daytona2.zip
                     -game=dayto2pe').  A clone whose own files are in the ZIP
                     file but not its parent's reads them from the parent's ZIP
                     file in the same directory.  Without this option, a merged
@@ -1612,7 +1619,10 @@ not.  All options are case sensitive.
                                           a constant FORCE > 0 pushes to the
                                           left (towards +1), the way of the
                                           axes (a DirectInput device then
-                                          receives FORCE * 10000).
+                                          receives FORCE * 10000).  A
+                                          vibration with a frequency of its
+                                          own ends with it, a fifth field:
+                                          '23.0Hz'.
                       servo on|off        Starts or stops the drive board's
                                           journal.
                       servo               The journal: 'FRAME NMI PORT VALUE'
@@ -1834,9 +1844,23 @@ not.  All options are case sensitive.
                     (for example behind a cabinet's front-end, or when another
                     window takes the focus).  By default, DirectInput reads
                     them only while the window has the focus.  The keyboard
-                    and the mouse are not affected.  Applies to DirectInput
-                    only: SDL always reads joysticks in the background.
-                    Available only on Windows.
+                    and the mouse are not affected (see '-background-keyboard'
+                    for the keyboard).  Applies to DirectInput only: SDL
+                    always reads joysticks in the background.  Available only
+                    on Windows.
+
+    ----------------
+
+    Option:         -background-keyboard
+                    -no-background-keyboard
+
+    Description:    Keeps reading the keyboard, the emulator's keys (Escape)
+                    included, while the Supermodel window is in the background:
+                    a cabinet whose front-end keeps the focus after starting
+                    the game.  The keys are then read whatever window they are
+                    typed in.  By default, only while the window has the focus.
+                    Input systems dinput and rawinput; not sdl.  Same as the
+                    BackgroundKeyboard setting.  Available only on Windows.
 
     ----------------
 
@@ -2237,6 +2261,281 @@ All settings are case sensitive.
 
     ----------------
 
+    Name:           FFBEnhanced
+
+    Argument:       Boolean (false by default).  Command line: -ffb-enhanced,
+                    -no-ffb-enhanced.
+
+    Description:    Sega Rally 2 (srally2) only: the ENHANCED force feedback
+                    of the native PC port (snicolast/SegaRally2Native, FFB
+                    MODE ENHANCED).  During a race, the wheel's force is
+                    worked out from the player's car in the game's RAM:
+                    self-aligning torque from the front tyres' slip angle,
+                    the surfaces (gravel and sand rougher than asphalt, snow
+                    and ice lighter), bumps, the front wheels locking or
+                    spinning, hits on walls and the scenery (when the game
+                    plays its collision sound, or pushes the car off a wall:
+                    scrapes, taps and the tail clipping a wall included) and
+                    on other cars, landings,
+                    a low speed centring, and the wheel's own damper.  The
+                    drive board still runs; its effects are played again when
+                    the race is over, and outside the races.  false: the
+                    drive board's own force, as before.  Set in the settings
+                    menu's Force feedback page; applied at once.
+
+    ----------------
+
+    Name:           FFBEnhancedPlus
+
+    Argument:       Boolean (false by default).  Command line:
+                    -ffb-enhanced-plus, -no-ffb-enhanced-plus.
+
+    Description:    Sega Rally 2 only, with FFBEnhanced on: ENHANCED PLUS,
+                    ENHANCED and its per-wheel parts, from each wheel's
+                    suspension and the ground's height under it in the
+                    game's RAM: the pull of a side slope (the wheel drifts
+                    to the low side), the steering heavier into a dip or a
+                    compression and lighter over a crest, and a bump under
+                    one front wheel kicking the wheel to its side.  On a
+                    landing, a front wheel down first kicks the wheel to its
+                    side, and a nose-first landing thumps harder (with
+                    Impacts).  Sliding on tarmac (asphalt or concrete), the
+                    tyres judder, from a 5 degree slide, full from 16,
+                    fading out as the car turns backwards, growing with
+                    speed to full at 200 km/h, 40% lifting off,
+                    full floored, as the Sega Rally 1 FFB mod's.
+                    false: ENHANCED as it is.  Strengths:
+                    FFBEnhancedPlusSlope, FFBEnhancedPlusLoad,
+                    FFBEnhancedPlusKicks and FFBEnhancedPlusSlide, percent,
+                    50 by default (the side slope, the load, the kicks under
+                    one wheel, the tarmac slide's judder); "PLUS:" sliders
+                    in the menu.  The
+                    game simulates no drivetrain (its four wheel speeds are
+                    one) and moves no weight under braking, so there is
+                    nothing of either.  Applied at once.
+
+    ----------------
+
+    Name:           FFBEnhancedSelfAligning, FFBEnhancedRoad,
+                    FFBEnhancedImpacts, FFBEnhancedDamper,
+                    FFBEnhancedCentring, FFBEnhancedContactDelay
+
+    Argument:       Integers: percent (70, 50, 70, 20 and 25 by default),
+                    and frames, 0 to 15 (4 by default) for the delay.
+
+    Description:    FFBEnhanced's strengths, as the port's wheel.ini has them
+                    (ffb_sat, ffb_road, ffb_impacts, ffb_damper, ffb_spring
+                    and ffb_contact_delay): the self-aligning torque (and the
+                    weight of the bend), the surfaces and bumps, the hits and
+                    landings, the wheel's damper effect while ENHANCED drives
+                    it, the centring at low speed, and the frames a hit by
+                    another car waits to fall with the picture ("Car hit
+                    timing" in the menu: not a detection, car hits come
+                    from the game's own collision push; counted from the old
+                    collision sound, a frame after contact, so 0 is felt 1
+                    frame after contact; wall hits are never delayed).  In the air, the wheel goes light: the
+                    surfaces, bumps, centring and damper fade with the front
+                    wheels' load, as the self-aligning torque does; the
+                    landing's thump and the hits stay.
+                    ForceFeedbackGain and the limits per effect apply after
+                    them.  SR2_FFB_LOG=1 (environment) prints the force's
+                    parts every frame of a race.
+
+    ----------------
+
+    Name:           FFBSrallyc
+
+    Argument:       Boolean (false by default).  Command line:
+                    -ffb-srallyc-enhanced, -no-ffb-srallyc-enhanced.
+
+    Description:    Sega Rally Championship (srallyc, srallycb and
+                    srallycdx; not srallycc and srallycdxa, whose RAM is
+                    laid out differently) only: ENHANCED, effects added to
+                    the drive board's own force from the game's RAM, as the
+                    Sega Rally PC port's FFB extras mod has them.  A thud on landing a jump (8 frames or more
+                    in the air), stronger the faster the car falls; the same
+                    thud on a wall hit (the game's wall flag or crash sound),
+                    away from the side hit, then a scrape while the car
+                    grinds along it; a thud on a rival's contact, from the
+                    game's own push on your car (its crash sound a backup),
+                    away from the rival, then a rub and the shove (the wheel
+                    pulled the way the rival pushes) while it leans on you;
+                    stones on dirt (knocks, and a gravel buzz the wheel
+                    plays itself, 30 Hz rolling, up to 48 Hz and stronger
+                    sliding), a drag and squelch in mud (Lakeside's ground
+                    too), a hum on grass (23 and 37 Hz), a
+                    judder on tarmac only while the car slides, nothing on
+                    Mountain's dirt slopes; a push and back at each gear
+                    change; the board's force lightened in the air.  Only in
+                    a race (not the attract mode, the menus or after game
+                    over).  Worked out once a frame: the force's textures
+                    are at most 30 Hz, the buzz and the hum (the wheel's
+                    vibration effect, its limit per effect applying) are
+                    played by the wheel at their own frequencies.  false: the
+                    drive board's force alone.  Set
+                    in the settings menu's Force feedback page ("Sega Rally:
+                    ENHANCED"); applied at once.
+
+    ----------------
+
+    Name:           FFBSrallycLanding, FFBSrallycWallHit,
+                    FFBSrallycWallScrape, FFBSrallycCarHit, FFBSrallycCarRub,
+                    FFBSrallycCarShove, FFBSrallycGearShift,
+                    FFBSrallycStones, FFBSrallycGravel, FFBSrallycMud,
+                    FFBSrallycGrass, FFBSrallycJudder, FFBSrallycAir,
+                    FFBSrallycGameForce
+
+    Argument:       Integers, percent of the full force: 200, 140, 30, 160,
+                    12, 40, 70, 55, 50, 35, 40, 25, 25 and 100 by default
+                    (landings, hits, gear shift and the game force up to 300
+                    or 200, the rest 100).
+
+    Description:    FFBSrallyc's strengths, the PC mod's ffb_extras.ini values
+                    (landing, wall_hit, car_hit, car_rub, gear_shift, the
+                    surfaces' and air_weight); the wall scrape and the car
+                    shove and the gravel buzz are new.  FFBSrallycAir: the
+                    board's force in the air, in percent of its own.
+                    FFBSrallycGameForce: the board's own force in a race, in
+                    percent (more makes up for the textures over it).  The
+                    mud's drag holds only against turning away from the
+                    centre, not the game's centring.
+                    ForceFeedbackGain and the limits per effect apply after
+                    them.  SRALLYC_FFB_LOG=1 (environment) prints the parts
+                    every frame of a race; SUPERMODEL_FFB_LOG=FILE (any Model
+                    2 drive board) writes each frame's force, and each
+                    command sent to the wheel, to FILE.
+
+    ----------------
+
+    Name:           FFBScud
+
+    Argument:       Boolean (false by default).  Command line:
+                    -ffb-scud-enhanced, -no-ffb-scud-enhanced.
+
+    Description:    Scud Race (scud and scudau) only: ENHANCED, effects played
+                    over the drive board's spring and rumble during a
+                    race, from the player's car in the game's RAM: a pull
+                    the way the car
+                    slides (counter-steer), growing with the slide angle, in
+                    place of the game's own slide (the board's torque is off
+                    by default: FFBScudGameForce adds it back), and the
+                    tyres juddering while they slide, either way (a square
+                    wave in the force, as the Sega Rally 1 FFB mod's: from a
+                    3 degree slide, full from 8; growing with speed from
+                    100 km/h to full at 300; lifting off, at 40%; none in
+                    the air); a thud on
+                    car and wall hits, the way the car was knocked (a car's
+                    found from the rivals' places and the car's jolt: the
+                    game gives car contact no impact); a scrape while
+                    touching a wall; a shove (a pull away) and a rub (a
+                    rumble) from a rival
+                    alongside; a push
+                    at each gear change; a thump landing from a jump (the
+                    car in the air found by its falling at gravity); grass (a hum), the rough gutter by
+                    the walls (a rumble) and the orange run-off (a buzz)
+                    under the wheels, growing with speed.  The hum, the rumble
+                    and the buzz are the wheel's vibration effect, played
+                    at their own frequencies.  false: the drive board's force
+                    alone.  Set in the settings menu's Force feedback page
+                    ("Scud Race: ENHANCED"); applied at once.
+
+    ----------------
+
+    Name:           FFBScudDrift, FFBScudScrub, FFBScudCarHit,
+                    FFBScudWallHit, FFBScudWallScrape, FFBScudCarShove,
+                    FFBScudCarRub, FFBScudGearShift, FFBScudLanding,
+                    FFBScudGrass, FFBScudGutter, FFBScudRunoff,
+                    FFBScudGameForce, FFBScudSpring, FFBScudGameRumble
+
+    Argument:       Integers, percent of the full force: 100, 50, 150, 110,
+                    35, 40, 30, 50, 100, 45, 50, 40, 0, 100 and 100
+                    by default (the hits, the gear shift, the landings, the game force and its spring up
+                    to 200, the rest 100).
+
+    Description:    FFBScud's strengths.  FFBScudGameForce: the board's
+                    torque (its slides and pushes) in a race, in percent,
+                    off by default (the drift taking its place; raised to
+                    mix the two);
+                    FFBScudCarShove and FFBScudCarRub: a rival alongside as
+                    a pull or as a rumble (0 either for the other alone);
+                    FFBScudSpring: its centring spring (faded in and out
+                    over a third of a second: the game cuts it as a drift
+                    starts, which kicked the wheel); FFBScudGameRumble:
+                    its own fixed-interval rumble (0 leaves the surfaces to
+                    ENHANCED).  ForceFeedbackGain and the limits per effect
+                    apply after them.  SCUD_FFB_LOG=1 (environment) prints
+                    the parts every frame of a race.
+
+    ----------------
+
+    Name:           FFBDirt
+
+    Argument:       Boolean (false by default).  Command line:
+                    -ffb-dirt-enhanced, -no-ffb-dirt-enhanced.
+
+    Description:    Dirt Devils (dirtdvls and its versions) only: ENHANCED,
+                    the wheel's force worked out from the player's car in
+                    the game's RAM during a race, the way Gaelco's ATV Track
+                    drives its handlebar (one torque, no rumble, all of it
+                    weighed by how hard the front wheels press on the
+                    ground): a centring spring and a pull toward the
+                    counter-steer in a slide, both times the front wheels'
+                    load (light over a crest or with the nose up, limp in
+                    the air, heavier in a compression), and stronger with
+                    speed (a fifth standing, full from 45 km/h); kicks from
+                    the front wheels' load against each other (a bump or a
+                    rut under one front wheel pushes the wheel its way); a
+                    slam and a thud (a 20 Hz vibration over a quarter of a
+                    second) on landing (the ground stopping the car's fall
+                    after 4 frames or more in the air), toward the front
+                    wheel pressed in first, from 50 % growing with the speed
+                    of the fall (full at 6 m/s) and the speed (from 18 km/h, full from 72); a
+                    kick away from the
+                    wall on wall hits, and away from the rival on car hits
+                    (stronger with the speed they meet at).  The drive board's own torque, spring
+                    and rumble are off by default (FFBDirtGameForce,
+                    FFBDirtSpring, FFBDirtGameRumble), and its friction at
+                    10 % (FFBDirtGameFriction).  false: the drive
+                    board's force alone.  Set in the settings menu's Force
+                    feedback page ("Dirt Devils: ENHANCED"); applied at
+                    once.  The menu's Preset box next to it
+                    sets the tuned values, the strengths' defaults
+                    below; it unticks as soon as one of them changes, and
+                    ticking it again restores them.  The limits per effect
+                    (DirectInputFrictionMax...) are left as they are.  An
+                    earlier version of the preset set the friction limits
+                    to 10: if DirectInputFrictionMax or SDLFrictionMax is
+                    still 10 in the configuration file, put it back to 100,
+                    or the friction is 10 % of 10 % here, and 10 % with
+                    ENHANCED off.
+
+    ----------------
+
+    Name:           FFBDirtCentring, FFBDirtSlide, FFBDirtBumps,
+                    FFBDirtLanding, FFBDirtWallHit, FFBDirtCarHit,
+                    FFBDirtGameForce, FFBDirtSpring, FFBDirtGameRumble,
+                    FFBDirtGameFriction
+
+    Argument:       Integers, percent of the full force: 80, 80, 80, 100,
+                    100, 100, 0, 0, 0 and 10 by default (the landings, the
+                    hits, the game force and its spring up to 200, the rest
+                    100).
+
+    Description:    FFBDirt's strengths.  FFBDirtCentring: the spring at
+                    full lock, the front at its usual load, at speed;
+                    FFBDirtSlide: the pull at a 90 degree slide is 0.6 of
+                    it; FFBDirtGameForce, FFBDirtSpring and
+                    FFBDirtGameRumble: the drive board's own torque, centring
+                    spring and rumble, in percent of their own (all three
+                    cut in the air); FFBDirtGameFriction: its friction, in
+                    percent of its own (more of it hides the bumps and the
+                    centring).  ForceFeedbackGain and the limits per
+                    effect apply after them.  DIRT_FFB_LOG=1 (environment)
+                    prints the parts every frame of a race, and what the
+                    wheel is sent.
+
+    ----------------
+
     Name:           ForceFeedbackDevice
 
     Argument:       String: a joystick's name, as the input system gives it
@@ -2278,6 +2577,20 @@ All settings are case sensitive.
                     default behavior).  DirectInput only.  Equivalent to the
                     '-background-input' command line option.  Available only on
                     Windows.
+
+    ----------------
+
+    Name:           BackgroundKeyboard
+
+    Argument:       Boolean (false by default).
+
+    Description:    If true, the keyboard is read, Escape included, while the
+                    Supermodel window is in the background (whatever window
+                    the keys are typed in); if false, only while it has the
+                    focus.  Input systems dinput and rawinput.  Set in the
+                    settings menu's Controls page.  Equivalent to the
+                    '-background-keyboard' command line option.  Available
+                    only on Windows.
 
     ----------------
 
@@ -2548,6 +2861,16 @@ All settings are case sensitive.
 
     ----------------
 
+    Names:          InputDesertTankMachineGun
+                    InputDesertTankCannon
+
+    Argument:       String.
+
+    Description:    Mappings for the 'Desert Tank' gun buttons.  Can only be
+                    set in the 'Global' section.
+
+    ----------------
+
     Name:           InputLongPass
                     InputLongPass2
                     InputShortPass
@@ -2748,7 +3071,22 @@ All settings are case sensitive.
                     'Wing War' and 'Star Wars Arcade'.  InputThrottle is an
                     analog axis; the up and down buttons move the lever and
                     leave it where it is (the axis takes over when moved).
-                    Can only be set in the 'Global' section.
+                    The lever starts at its minimum.  Can only be set in the
+                    'Global' section.
+
+    ----------------
+
+    Name:           InputHeightLever
+                    InputHeightLeverUp
+                    InputHeightLeverDown
+
+    Argument:       String.
+
+    Description:    Mappings for the height lever in 'Air Rescue', which
+                    also raises and lowers the gun barrel in 'Desert Tank'.
+                    It works like the throttle lever, but starts at the
+                    centre, and InputHeightLever is a full analog axis.  Can
+                    only be set in the 'Global' section.
 
     ----------------
 
@@ -2838,18 +3176,19 @@ All settings are case sensitive.
 
     Name:           InputKeySensitivity
 
-    Argument:       Integer.
+    Argument:       Number.
 
     Description:    The rate at which analog control values increase/decrease
-                    when controlled by a key.  Valid range is 1-100, with 1
-                    being the least sensitive (slowest response).  The default
-                    is 25.  Can only be set in the 'Global' section.
+                    when controlled by a key, as a percentage of the full range
+                    per frame.  Valid range is 1-100, with 1 being the least
+                    sensitive (slowest response).  The default is 25.  Can only
+                    be set in the 'Global' section.
 
     ----------------
 
     Name:           InputKeyDecaySpeed
 
-    Argument:       Integer.
+    Argument:       Number.
 
     Description:    The rate at which analog control values return to their
                     rest or 'off' position after a key has been released.  The
@@ -2858,6 +3197,20 @@ All settings are case sensitive.
                     controls take twice as long to return to their rest state
                     as they do to reach their minimum/maximum values.  Can only
                     be set in the 'Global' section.
+
+    ----------------
+
+    Name:           InputLeverSpeed
+
+    Argument:       Number.
+
+    Description:    The rate at which a lever (the throttle in 'Wing War' and
+                    'Star Wars Arcade', and the height lever in 'Air Rescue'
+                    and 'Desert Tank') moves while its up or down button is
+                    held, as a percentage of its full range per frame.  Valid
+                    range is 0.1-100.  The default is 2, which moves the lever
+                    through its full range in about a second.  Can only be set
+                    in the 'Global' section.
 
     ----------------
 

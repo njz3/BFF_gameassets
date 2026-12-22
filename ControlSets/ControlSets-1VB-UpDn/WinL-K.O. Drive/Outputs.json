@@ -11,23 +11,23 @@
     "SourceOutput": 0
   },
   {
-    "Name": "",
+    "Name": "LampStartGreen",
     "IsInvertedLogic": false,
     "IsToggle": false,
-    "Source": 1,
-    "SourceName": "",
-    "SourceBit": 1,
+    "Source": 4,
+    "SourceName": "LampStartGreen",
+    "SourceBit": 0,
     "Type": 0,
     "ValueBase": 0,
     "SourceOutput": 0
   },
   {
-    "Name": "",
+    "Name": "LampStartRed",
     "IsInvertedLogic": false,
     "IsToggle": false,
-    "Source": 1,
-    "SourceName": "",
-    "SourceBit": 2,
+    "Source": 4,
+    "SourceName": "LampStartRed",
+    "SourceBit": 0,
     "Type": 0,
     "ValueBase": 0,
     "SourceOutput": 0
@@ -36,9 +36,9 @@
     "Name": "",
     "IsInvertedLogic": true,
     "IsToggle": false,
-    "Source": 1,
+    "Source": 2,
     "SourceName": "",
-    "SourceBit": 3,
+    "SourceBit": 15,
     "Type": 0,
     "ValueBase": 0,
     "SourceOutput": 0
@@ -55,12 +55,12 @@
     "SourceOutput": 0
   },
   {
-    "Name": "",
+    "Name": "LampStartBlue",
     "IsInvertedLogic": false,
     "IsToggle": false,
-    "Source": 1,
-    "SourceName": "",
-    "SourceBit": 5,
+    "Source": 4,
+    "SourceName": "LampStartBlue",
+    "SourceBit": 0,
     "Type": 0,
     "ValueBase": 0,
     "SourceOutput": 0
@@ -77,12 +77,12 @@
     "SourceOutput": 0
   },
   {
-    "Name": "",
-    "IsInvertedLogic": true,
+    "Name": "LampMarquee",
+    "IsInvertedLogic": false,
     "IsToggle": false,
-    "Source": 1,
-    "SourceName": "",
-    "SourceBit": 7,
+    "Source": 4,
+    "SourceName": "LampMarquee",
+    "SourceBit": 0,
     "Type": 0,
     "ValueBase": 0,
     "SourceOutput": 0

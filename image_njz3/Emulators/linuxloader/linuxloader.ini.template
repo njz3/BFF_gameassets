@@ -89,6 +89,9 @@ FPS_LIMITER_ENABLED = true
 # Set the target FPS (will only work if FPS_LIMITER_ENABLED = 1)
 FPS_TARGET = 60.0
 
+# Vertical sync: true draws in step with the screen, no torn picture; false: not; -1: adaptive
+VSYNC = true
+
 # Set to true to enable the FPS overlay
 FPS_OVERLAY_ENABLED = false
 
@@ -104,7 +107,7 @@ INPUT_MODE = 1
 REGION = EX
 
 # Set to true for Free Play, none to leave as default
-FREEPLAY = none
+FREEPLAY = 1
 
 # Set to true to emulate JVS and use the keyboard/mouse for controls.
 # If this is set to false, the loader will route the traffic to the serial device
@@ -127,7 +130,7 @@ EMULATE_MOTIONBOARD = AUTO
 EMULATE_HW210_CARDREADER = AUTO
 
 # Set to true to enable card reader emulation in ID4 and ID5 file 
-EMULATE_ID_CARD_READER = AUTO
+EMULATE_ID_CARDREADER = AUTO
 
 # Set to true to enable touchscreen emulation  with the mouse
 EMULATE_TOUCHSCREEN = AUTO
@@ -382,3 +385,6 @@ SRTV_IPADDRESS = ""
 #ANALOGUE_DEADZONE_7 = 0 0 0
 #ANALOGUE_DEADZONE_8 = 0 0 0
 
+# Dead Heat: the game's own spring is light; its spring alone at 200 %.
+[Game.deadheat]
+FFB_SPRING_GAIN = 200
