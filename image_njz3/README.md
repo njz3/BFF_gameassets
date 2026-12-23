@@ -1496,6 +1496,10 @@ part directement au volant : il n'y a pas de liste Raw pour windowsloader.
 # Change log
 
 ---
+2026-12-23:
+- Reset-Cabinet.ps1 asks yes or no before it erases, instead of the name of the cabinet.
+
+---
 2026-12-22:
 - windowsloader 20261222-2 of 2026-12-22, Supermodel 0.4-20261221-git-dc6f51c, linuxloader 20261222-32, AttractPlus 3683ecb, BackForceFeeder 0.9.0.286.
 - AttractPlus: no more black screen in place of the menu after a game.

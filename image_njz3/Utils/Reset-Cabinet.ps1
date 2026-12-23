@@ -220,8 +220,8 @@ if ($WhatIf) {
   return
 }
 if (-not $Oui) {
-  $reponse = Read-Host "`nTaper $Cabine pour confirmer"
-  if ($reponse -ne $Cabine) { Write-Host 'abandon, rien change'; return }
+  $reponse = Read-Host "`nEffacer tout cela ? (o/N)"
+  if ($reponse -notmatch '^\s*(o|oui|y|yes)\s*$') { Write-Host 'abandon, rien change'; return }
 }
 
 # ------------------------------------------------------------ 3. outils de test
