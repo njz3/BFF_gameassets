@@ -1496,6 +1496,18 @@ part directement au volant : il n'y a pas de liste Raw pour windowsloader.
 # Change log
 
 ---
+2026-12-25:
+- windowsloader 20261224-1, linuxloader 20261225-33.
+- Initial D 5, linked: the in-store battle can be chosen again.
+- Initial D 4 and 5: the shifter moves in the menus (pulled = down, pushed = up); the in-store battle no longer needs a keyboard.
+- Hummer Extreme, linked: cabinet 2 no longer stops at "Error 1011 CALIBRATION SETTING".
+- MAME, linked: the AT/MT button of Midnight Run and Winding Heat works again; the coin key of GTI Club and the test key of Power Drift work next to their buttons.
+
+---
+2026-12-24:
+- Initial D 8: free play from the very first start on a fresh save; it asked for coins until the second one.
+
+---
 2026-12-23:
 - Reset-Cabinet.ps1 asks yes or no before it erases, instead of the name of the cabinet.
 
