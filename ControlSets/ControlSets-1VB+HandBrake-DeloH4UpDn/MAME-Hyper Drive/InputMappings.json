@@ -54,16 +54,12 @@
   {
     "RawInputIdx": 8,
     "Board": 1,
-    "MappedJoyBtns": [
-      12
-    ]
+    "MappedJoyBtns": []
   },
   {
     "RawInputIdx": 9,
     "Board": 1,
-    "MappedJoyBtns": [
-      13
-    ]
+    "MappedJoyBtns": []
   },
   {
     "RawInputIdx": 10,
@@ -149,14 +145,14 @@
     "RawInputIdx": 22,
     "Board": 1,
     "MappedJoyBtns": [
-      22
+      13
     ]
   },
   {
     "RawInputIdx": 23,
     "Board": 1,
     "MappedJoyBtns": [
-      23
+      12
     ]
   },
   {

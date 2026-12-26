@@ -66,8 +66,8 @@
     "IsNeutralFirstBtn": true,
     "CanRollOver": false,
     "Board": 1,
-    "UpRawInputIndex": 8,
-    "DownRawInputIndex": 9,
+    "UpRawInputIndex": 23,
+    "DownRawInputIndex": 22,
     "NeutralDelay_ms": 200,
     "Maintain_ms": 1000
   }

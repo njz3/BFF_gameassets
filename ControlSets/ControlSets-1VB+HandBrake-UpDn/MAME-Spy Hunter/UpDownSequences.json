@@ -73,16 +73,19 @@
     "Maintain_ms": 1000
   },
   {
-    "Enabled": false,
-    "Name": "",
-    "MappedButtons": [],
+    "Enabled": true,
+    "Name": "Input 6 cycle",
+    "MappedButtons": [
+      5,
+      6
+    ],
     "IsNeutralFirstBtn": false,
-    "CanRollOver": false,
+    "CanRollOver": true,
     "Board": 1,
-    "UpRawInputIndex": -1,
+    "UpRawInputIndex": 5,
     "DownRawInputIndex": -1,
-    "NeutralDelay_ms": 300,
-    "Maintain_ms": 500
+    "NeutralDelay_ms": 0,
+    "Maintain_ms": 1000
   },
   {
     "Enabled": false,

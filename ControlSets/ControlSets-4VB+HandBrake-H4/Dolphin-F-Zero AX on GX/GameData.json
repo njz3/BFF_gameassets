@@ -1,0 +1,14 @@
+{
+  "GameName": "GFZP01",
+  "Description": "",
+  "ExecType": 0,
+  "OutputType": 2,
+  "ProcessName": "conhost|cmd",
+  "MainWindowTitle": "*[fzeroaxgx]-Dolphin*",
+  "PriorityLevel": 0,
+  "AddressesValues": [],
+  "MatchingWordValues": [],
+  "ForceSoundVolume": -1.0,
+  "ScriptFilename": "init.lua",
+  "KeyStrokeMode": 0
+}

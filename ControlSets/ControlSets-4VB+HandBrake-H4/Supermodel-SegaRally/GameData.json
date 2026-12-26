@@ -1,0 +1,14 @@
+{
+  "GameName": "srallyc",
+  "Description": "Sega Rally Championship",
+  "ExecType": 2,
+  "OutputType": 3,
+  "ProcessName": "conhost|cmd",
+  "MainWindowTitle": "*[srallyc]-Supermodel*",
+  "PriorityLevel": 1,
+  "AddressesValues": [],
+  "MatchingWordValues": [],
+  "ForceSoundVolume": -1.0,
+  "ScriptFilename": "init.lua",
+  "KeyStrokeMode": 0
+}

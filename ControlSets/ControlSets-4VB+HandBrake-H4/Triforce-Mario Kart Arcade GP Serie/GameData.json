@@ -1,0 +1,14 @@
+{
+  "GameName": "SBKP,SBNL",
+  "Description": "",
+  "ExecType": 0,
+  "OutputType": 2,
+  "ProcessName": "conhost|cmd",
+  "MainWindowTitle": "*[mkartag2]-Triforce*|*[mkartagp]-Triforce*",
+  "PriorityLevel": 0,
+  "AddressesValues": [],
+  "MatchingWordValues": [],
+  "ForceSoundVolume": -1.0,
+  "ScriptFilename": "init.lua",
+  "KeyStrokeMode": 0
+}

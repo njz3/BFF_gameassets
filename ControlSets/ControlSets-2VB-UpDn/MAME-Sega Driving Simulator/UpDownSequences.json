@@ -1,6 +1,6 @@
 [
   {
-    "Enabled": true,
+    "Enabled": false,
     "Name": "2VR->6VR",
     "MappedButtons": [
       4,
@@ -72,6 +72,37 @@
     "UpRawInputIndex": 8,
     "DownRawInputIndex": 9,
     "NeutralDelay_ms": 200,
+    "Maintain_ms": 1000
+  },
+  {
+    "Enabled": true,
+    "Name": "Input 6 cycle",
+    "MappedButtons": [
+      12,
+      13
+    ],
+    "IsNeutralFirstBtn": false,
+    "CanRollOver": true,
+    "Board": 1,
+    "UpRawInputIndex": 5,
+    "DownRawInputIndex": -1,
+    "NeutralDelay_ms": 0,
+    "Maintain_ms": 1000
+  },
+  {
+    "Enabled": true,
+    "Name": "Input 4 cycle",
+    "MappedButtons": [
+      5,
+      6,
+      7
+    ],
+    "IsNeutralFirstBtn": false,
+    "CanRollOver": true,
+    "Board": 1,
+    "UpRawInputIndex": 3,
+    "DownRawInputIndex": -1,
+    "NeutralDelay_ms": 0,
     "Maintain_ms": 1000
   }
 ]

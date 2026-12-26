@@ -24,7 +24,8 @@
     "RawInputIdx": 3,
     "Board": 1,
     "MappedJoyBtns": [
-      3
+      3,
+      13
     ]
   },
   {
@@ -37,9 +38,7 @@
   {
     "RawInputIdx": 5,
     "Board": 1,
-    "MappedJoyBtns": [
-      15
-    ]
+    "MappedJoyBtns": []
   },
   {
     "RawInputIdx": 6,
@@ -58,19 +57,12 @@
   {
     "RawInputIdx": 8,
     "Board": 1,
-    "MappedJoyBtns": [
-      8,
-      31
-    ]
+    "MappedJoyBtns": []
   },
   {
     "RawInputIdx": 9,
     "Board": 1,
-    "MappedJoyBtns": [
-      13,
-      9,
-      30
-    ]
+    "MappedJoyBtns": []
   },
   {
     "RawInputIdx": 10,
@@ -160,14 +152,17 @@
     "RawInputIdx": 22,
     "Board": 1,
     "MappedJoyBtns": [
-      22
+      13,
+      9,
+      30
     ]
   },
   {
     "RawInputIdx": 23,
     "Board": 1,
     "MappedJoyBtns": [
-      23
+      8,
+      31
     ]
   },
   {

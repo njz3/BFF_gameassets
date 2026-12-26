@@ -23,9 +23,7 @@
   {
     "RawInputIdx": 3,
     "Board": 1,
-    "MappedJoyBtns": [
-      3
-    ]
+    "MappedJoyBtns": []
   },
   {
     "RawInputIdx": 4,

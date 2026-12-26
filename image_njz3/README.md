@@ -1496,12 +1496,28 @@ part directement au volant : il n'y a pas de liste Raw pour windowsloader.
 # Change log
 
 ---
+2026-12-26:
+- windowsloader 20261226-1, linuxloader 20261226-34.
+- BackForceFeeder profiles, panels with four view buttons: the siren of Tokyo Cop, the music of Cruis'n Blast, the special keys of Wasteland Racers, the fireworks of Let's Go Safari, the turn signals of Sega Driving Simulator, the triggers and thumb buttons of Hydra and Vapor TRX are on a button; in Batman, fire is on View 2 and the handbrake on View 3.
+- Cruis'n Exotica, panels with four view buttons: View 1 = previous view, View 2 = next view, View 4 = radio.
+- Battle Gear 4 Pro, panels with four view buttons and no handbrake: the handbrake on View 2 works at each press, no longer one press in two.
+- Sega Race TV: sharper screen effects; ASPECT_RATIO 16:9 or 21:9 in linuxloader.ini shows a wider race (4:3 as before by default).
+- Initial D 8: the volumes of the music, of the engines and of the other sounds are set apart from the windowsloader menu (Tab).
+- Games with an online server: the KEYCHIP number can be typed in the windowsloader menu, beside the card number.
+
+---
 2026-12-25:
-- windowsloader 20261224-1, linuxloader 20261225-33.
+- BackForceFeeder profiles: on the panels with two view buttons, with one, and with one and a handbrake, more games have their nitro, turbo, music, siren or handbrake on a button; a view button never alternates with something else. What each button does: annexe B, at the end.
+- BackForceFeeder profiles: new panel ControlSets-4VB+HandBrake-H4 (four view buttons, H shifter with four gears, handbrake on input 12).
+- windowsloader: in Batman, fire and handbrake are on two different buttons (vJoy 7 and 6).
+- BackForceFeeder profiles: on the Delo panel, the shifter is read on its own contacts (up 24, down 23) instead of inputs 9 and 10.
+- windowsloader 20261224-1, linuxloader 20261225-33, Flycast 2.7-425.
+- Flycast: no more crash now and then at the start of a game, nor when Faster Than Speed is left at once.
 - Initial D 5, linked: the in-store battle can be chosen again.
 - Initial D 4 and 5: the shifter moves in the menus (pulled = down, pushed = up); the in-store battle no longer needs a keyboard.
 - Hummer Extreme, linked: cabinet 2 no longer stops at "Error 1011 CALIBRATION SETTING".
 - MAME, linked: the AT/MT button of Midnight Run and Winding Heat works again; the coin key of GTI Club and the test key of Power Drift work next to their buttons.
+- MAME, linked: free play in Ace Driver, Victory Lap, Ridge Racer 2, Midnight Run, Winding Heat, GTI Club and, on cabinet 1, F1 Super Lap. Both Winning Run and Power Drift still ask for a coin.
 
 ---
 2026-12-24:
@@ -1683,3 +1699,354 @@ l'une d'elles est fermée, si bien qu'un seul Échap suffit.
 Les lanceurs (.bat ou .cmd) appelés par AttractMode Plus doivent finir par
 EXIT : AttractMode Plus les lance par `cmd /K`, qui garde la console ouverte
 sinon, et reste alors bloqué sur un écran noir après la fin du jeu.
+
+# Annexe B - Les boutons de chaque jeu, panneau par panneau
+
+Ce que fait chaque bouton dans les jeux qui ont plus que des vues et des
+vitesses. Dans les autres jeux, chaque bouton de vue choisit une vue, Start
+lance la partie et le levier passe les vitesses.
+
+Comment lire les tableaux :
+
+- **A → B → C** : une séquence, un appui par fonction, puis retour à A.
+- **A + B** : les deux en même temps, tant que le bouton est tenu. Avec
+  « Départ + nitro », Start lance la partie, puis donne le nitro en course.
+- **Départ ; et aussi A → B** : Start lance la partie et avance aussi dans la
+  séquence.
+- **Vue suivante, vue précédente** : avance ou recule d'une vue, sans boucle.
+- **Sans bouton** : ce que ce panneau ne permet pas dans ce jeu.
+
+## Deux boutons de vue
+
+Profils : `ControlSets-2VB-UpDn`.
+
+| Jeu | Vue 1 | Vue 2 | Start | Levier | Sans bouton |
+|:--|:--|:--|:--|:--|:--|
+| Battle Gear 4 Tuned et Pro | Vue | Frein à main | Départ | Vitesses | - |
+| Valve Limit R, NASCAR Racing, NASCAR Team Racing | Vue | Frein à main | Départ + nitro | Vitesses | - |
+| Need for Speed Underground | Vue | Nitro | Départ et remise en piste | Vitesses | Frein à main |
+| DiRT Showdown | Vue | Turbo | Départ | aucune | - |
+| R-Tuned | Vue | Turbo | Départ | Vitesses | - |
+| Maximum Heat | Vue | Nitro | Départ | Vitesses | - |
+| Dead Heat, Dead Heat Riders | Vue | Nitro | Départ | Vitesses | - |
+| Wangan Midnight Maximum Tune 3 | Vue | Réponse aux défis | Départ | Vitesses | - |
+| Wangan Midnight Maximum Tune 5 et 6 | Vue | Réponse aux défis | Départ | Vitesses | - |
+| Cars | Retournement | Saut | Départ | aucune | - |
+| Wacky Races | Vue | Objet | Départ | aucune | - |
+| Batman | Vue | Tir | Départ | aucune | Frein à main |
+| Sonic & SEGA All-Stars Racing | aucune | Objet | Départ | aucune | - |
+| Mario Kart Arcade GP DX | Bouton Mario | Objet | Départ | Bas : objet | - |
+| GTI Club Supermini Festa | aucune | Bouton d’action | Départ | Vitesses | - |
+| Let's Go Safari | Vue | Parcours 3 → parcours 4 → parcours 2 → parcours 1 | Feu d’artifice | Vitesses | - |
+| Tokyo Cop (linuxloader) | Vue | Sirène | Départ et klaxon | aucune | - |
+| Cruis'n Blast | Vue | Musique | Départ et turbo | aucune | - |
+| Fast and Furious Super Bikes 2 | Vue | Musique | Départ | Vitesses | - |
+| Fast and Furious, Super Bikes, SuperCars | Vue | Frein à main | Départ | Vitesses | - |
+| Winter X Games SnoCross | Vue | Boules de neige | Départ et nitro | aucune | - |
+| Chase H.Q. 2 | Nitro | Nitro du levier | Départ | Vitesses | - |
+| Sega World Drivers Championship | Vue | Jaune → vert → bleu → rouge | Départ | Vitesses | - |
+| Wasteland Racers 2071 | Vue | Touche spéciale 1 → touche spéciale 2 → touche spéciale 3 → touche spéciale 4 | Départ et turbo | Haut : vitesse ; bas : turbo | - |
+| Frenzy Express | Choix à droite | aucune | Départ | aucune | - |
+| Sega Rally (MAME) | Vue | Frein à main | Départ | Vitesses | - |
+| GTI Club (MAME) | Boîte auto/manuelle | Frein à main | Départ et vue | Vitesses | - |
+| Indy 500, Over Rev, Sega Touring Car (MAME) | Zoom avant | Zoom arrière | Départ | Vitesses | - |
+| Hydra | Turbo | Gâchette gauche + gâchette droite | Pouce gauche + pouce droit | Manche avant / arrière | - |
+| Vapor TRX | Vue gauche → vue droite | Gâchette gauche + gâchette droite | Pouce gauche + pouce droit | Manche avant / arrière | - |
+| Spy Hunter | Missiles | Huile → fumée | Départ et camion d’armes | Haut : vitesse ; bas : mitrailleuse | - |
+| Spy Hunter 2 | Mitrailleuse | Missiles → huile → fumée | Départ et camion d’armes | Vitesses | - |
+| Thrash Rally, Neo Drift Out | Bouton C | Bouton D | Départ | Vitesses | - |
+| Road Riot 4WD | Tir gauche | Tir droit | Départ | aucune | - |
+| Road Fighter | Bouton 1 | Bouton 2 | Départ | aucune | - |
+| Rally Bike | Bouton 1 | Bouton 2 | Départ | aucune | - |
+| Stadium Cross | Attaque | Cabrage | Départ | aucune | - |
+| Chequered Flag | Bouton 2 | Vitesse | Départ | aucune | - |
+| Motor Raid | Coup de pied | Coup de poing | Départ | aucune | - |
+| Maximum Speed | Rapport haut | Rapport bas | Départ et vue | Haut : rapport haut ; bas : rapport bas | - |
+| F-Zero AX | Vue 1 → vue 2 → vue 3 → vue 4 | Turbo | Départ | Monter / descendre | Palette gauche, palette droite |
+| Mario Kart Arcade GP 1 et 2 | Objet | Annuler | Départ | Haut : objet | - |
+| The King of Route 66 | Vue | Klaxon | Départ + essuie-glace | Vitesses | - |
+| OutRunners | Musique du DJ | Musique suivante | Départ | Vitesses | Musique précédente |
+| Cool Riders | Musique précédente | Musique suivante | Départ | Vitesses | - |
+| Harley-Davidson & L.A. Riders | Vue | Frein arrière | Départ + musique | Vitesses | - |
+| Chase Bombers | Nitro | Bouton 5 | Départ | Haut : vitesse | - |
+| Driver's Edge | Turbo | Dépanneuse → klaxon → ventilateur | Démarreur | Vitesses | - |
+| Roads Edge, Xtreme Rally | Vue 1 → vue 2 | Musique 1 → musique 2 → musique 3 → musique 4 | Départ | Vitesses | - |
+| Cruis'n Exotica | Vue 1 → vue 2 → vue 3 → vue 4 | Radio | Départ | Vitesses | - |
+| Sega Driving Simulator, Tokyo Bus Guide | Vue | Clignotant gauche → clignotant droit | Départ ; et aussi annonce → portes → klaxon | Vitesses | - |
+| ATV Track | Frein gauche | Frein droit | Départ | aucune | - |
+| Daytona USA (Keisho et Supermodel) | Vue précédente | Vue suivante | Départ | Vitesses | - |
+| Sega Rally (Keisho et Supermodel) | Vue | Frein à main | Départ | Vitesses | - |
+| Sega Touring Car, Super GT 24h (Keisho et Supermodel) | Zoom avant | Zoom arrière | Départ | Vitesses | - |
+| Sega Rally 2 (Keisho et Supermodel) | Vue | Frein à main | Départ | Vitesses | - |
+| Sega Rally 3 | Vue | Frein à main | Départ | Vitesses | - |
+| D1GP Arcade | Vue | Frein à main | Départ | Vitesses | - |
+| Thrill Drive | aucune | Frein à main | Départ | Vitesses | - |
+| Daytona Championship USA | Vue précédente | Vue suivante | Départ | Vitesses | - |
+
+## Un seul bouton de vue, sans frein à main
+
+Profils : `ControlSets-1VB-UpDn` et `ControlSets-1VB+H4`.
+
+| Jeu | Vue | Start | Levier | Sans bouton |
+|:--|:--|:--|:--|:--|
+| Battle Gear 4 Tuned et Pro | Vue | Départ + frein à main | Vitesses | - |
+| Valve Limit R, NASCAR Racing, NASCAR Team Racing | Vue | Départ + nitro | Vitesses | Frein à main |
+| Need for Speed Underground | Nitro | Départ et remise en piste | Vitesses | Vue, frein à main |
+| DiRT Showdown | Vue | Départ + turbo | aucune | - |
+| R-Tuned | Vue | Départ + turbo | Vitesses | - |
+| Maximum Heat | Vue | Départ + nitro | Vitesses | - |
+| Dead Heat, Dead Heat Riders | Vue | Départ + nitro | Vitesses | - |
+| Wangan Midnight Maximum Tune 3 | Vue | Départ + réponse aux défis | Vitesses | - |
+| Wangan Midnight Maximum Tune 5 et 6 | Vue | Départ + réponse aux défis | Vitesses | - |
+| Cars | Saut | Départ + retournement | aucune | - |
+| Wacky Races | Vue | Départ | Objet (haut ou bas) | - |
+| Batman | Vue | Départ + tir | aucune | Frein à main |
+| Sonic & SEGA All-Stars Racing | Objet | Départ | aucune | - |
+| Mario Kart Arcade GP DX | Bouton Mario | Départ + objet | Bas : objet | - |
+| GTI Club Supermini Festa | Bouton d’action | Départ | Vitesses | - |
+| Let's Go Safari | Vue | Parcours 3 → parcours 4 → parcours 2 → parcours 1 | Vitesses | Feu d’artifice |
+| Tokyo Cop (linuxloader) | Vue | Départ et klaxon + sirène | aucune | - |
+| Cruis'n Blast | Vue | Départ et turbo | aucune | Musique |
+| Fast and Furious Super Bikes 2 | Vue | Départ + musique | Vitesses | - |
+| Fast and Furious, Super Bikes, SuperCars | Vue | Départ + frein à main | Vitesses | - |
+| Winter X Games SnoCross | Vue | Départ et nitro | Boules de neige (haut ou bas) | - |
+| Chase H.Q. 2 | Nitro | Départ + nitro du levier | Vitesses | - |
+| Sega World Drivers Championship | Vue | Départ | Vitesses | Jaune, vert, bleu, rouge |
+| Wasteland Racers 2071 | Vue | Départ et turbo | Haut : vitesse ; bas : turbo | Touche spéciale 1, touche spéciale 2, touche spéciale 3, touche spéciale 4 |
+| Frenzy Express | Choix à droite | Départ | aucune | - |
+| Sega Rally (MAME) | Vue | Départ + frein à main | Vitesses | - |
+| GTI Club (MAME) | Frein à main | Départ et vue | Vitesses | Boîte auto/manuelle |
+| Indy 500, Over Rev, Sega Touring Car (MAME) | Zoom avant → zoom arrière | Départ | Vitesses | - |
+| Hydra | Gâchette gauche + gâchette droite + pouce gauche + pouce droit | Turbo | Manche avant / arrière | - |
+| Vapor TRX | Vue gauche → vue droite | Gâchette gauche + gâchette droite + pouce gauche + pouce droit | Manche avant / arrière | - |
+| Spy Hunter | Missiles → huile → fumée | Départ et camion d’armes | Haut : vitesse ; bas : mitrailleuse | - |
+| Spy Hunter 2 | Mitrailleuse | Départ et camion d’armes ; et aussi missiles → huile → fumée | Vitesses | - |
+| Thrash Rally, Neo Drift Out | Bouton C | Départ + bouton D | Vitesses | - |
+| Road Riot 4WD | Tir gauche + tir droit | Départ | aucune | - |
+| Road Fighter | Bouton 1 | Départ + bouton 2 | aucune | - |
+| Rally Bike | Bouton 1 | Départ + bouton 2 | aucune | - |
+| Stadium Cross | Attaque | Départ + cabrage | aucune | - |
+| Chequered Flag | Bouton 2 | Départ | Vitesse (haut ou bas) | - |
+| Motor Raid | Coup de pied | Départ + coup de poing | aucune | - |
+| Maximum Speed | Rapport haut | Départ et vue | Haut : rapport haut ; bas : rapport bas | - |
+| F-Zero AX | Vue 1 → vue 2 → vue 3 → vue 4 | Départ + turbo | Monter / descendre | Palette gauche, palette droite |
+| Mario Kart Arcade GP 1 et 2 | Objet | Départ | Haut : objet ; bas : annuler | - |
+| The King of Route 66 | Vue | Départ + klaxon | Vitesses | Essuie-glace |
+| OutRunners | Musique suivante | Départ | Vitesses | Musique du DJ, musique précédente |
+| Cool Riders | Musique suivante | Départ | Vitesses | Musique précédente |
+| Harley-Davidson & L.A. Riders | Vue | Départ + frein arrière | Vitesses | Musique |
+| Chase Bombers | Nitro | Départ + bouton 5 | Haut : vitesse | - |
+| Driver's Edge | Turbo | Démarreur ; et aussi dépanneuse → klaxon → ventilateur | Vitesses | - |
+| Roads Edge, Xtreme Rally | Vue 1 → vue 2 | Départ ; et aussi musique 1 → musique 2 → musique 3 → musique 4 | Vitesses | - |
+| Cruis'n Exotica | Vue 1 → vue 2 → vue 3 → vue 4 | Départ + radio | Vitesses | - |
+| Sega Driving Simulator, Tokyo Bus Guide | Vue | Départ ; et aussi annonce → portes → clignotant gauche → clignotant droit → klaxon | Vitesses | - |
+| ATV Track | Frein gauche + frein droit | Départ | aucune | - |
+| Daytona USA (Keisho et Supermodel) | Vue 1 → vue 2 → vue 3 → vue 4 | Départ | Vitesses | - |
+| Sega Rally (Keisho et Supermodel) | Vue | Départ | Vitesses | Frein à main |
+| Sega Touring Car, Super GT 24h (Keisho et Supermodel) | Zoom avant → zoom arrière | Départ | Vitesses | - |
+| Sega Rally 2 (Keisho et Supermodel) | Vue | Départ + frein à main | Vitesses | - |
+| Sega Rally 3 | Vue | Départ + frein à main | Vitesses | - |
+| D1GP Arcade | Vue | Départ + frein à main | Vitesses | - |
+| Thrill Drive | Frein à main | Départ | Vitesses | - |
+| Daytona Championship USA | Vue 1 → vue 2 → vue 3 → vue 4 | Départ | Vitesses | - |
+
+## Un bouton de vue et un frein à main
+
+Profils : `ControlSets-1VB+HandBrake-UpDn`, `-H4` et `-DeloH4UpDn`.
+
+| Jeu | Vue | Frein à main | Start | Levier | Sans bouton |
+|:--|:--|:--|:--|:--|:--|
+| Battle Gear 4 Tuned et Pro | Vue | Frein à main | Départ | Vitesses | - |
+| Valve Limit R, NASCAR Racing, NASCAR Team Racing | Vue | Frein à main | Départ + nitro | Vitesses | - |
+| Need for Speed Underground | Vue | Nitro | Départ et remise en piste | Vitesses | Frein à main |
+| DiRT Showdown | Vue | Turbo | Départ | aucune | - |
+| R-Tuned | Vue | Turbo | Départ | Vitesses | - |
+| Maximum Heat | Vue | Nitro | Départ | Vitesses | - |
+| Dead Heat, Dead Heat Riders | Vue | Nitro | Départ | Vitesses | - |
+| Wangan Midnight Maximum Tune 3 | Vue | Réponse aux défis | Départ | Vitesses | - |
+| Wangan Midnight Maximum Tune 5 et 6 | Vue | Réponse aux défis | Départ | Vitesses | - |
+| Cars | Retournement | Saut | Départ | aucune | - |
+| Wacky Races | Vue | Objet | Départ | aucune | - |
+| Batman | Vue | Frein à main | Départ + tir | aucune | - |
+| Sonic & SEGA All-Stars Racing | aucune | Objet | Départ | aucune | - |
+| Mario Kart Arcade GP DX | Bouton Mario | Objet | Départ | Bas : objet | - |
+| GTI Club Supermini Festa | aucune | Bouton d’action | Départ | Vitesses | - |
+| Let's Go Safari | Vue | Parcours 3 → parcours 4 → parcours 2 → parcours 1 | Feu d’artifice | Vitesses | - |
+| Tokyo Cop (linuxloader) | Vue | Sirène | Départ et klaxon | aucune | - |
+| Cruis'n Blast | Vue | Musique | Départ et turbo | aucune | - |
+| Fast and Furious Super Bikes 2 | Vue | Musique | Départ | Vitesses | - |
+| Fast and Furious, Super Bikes, SuperCars | Vue | Frein à main | Départ | Vitesses | - |
+| Winter X Games SnoCross | Vue | Boules de neige | Départ et nitro | aucune | - |
+| Chase H.Q. 2 | Nitro | Nitro du levier | Départ | Vitesses | - |
+| Sega World Drivers Championship | Vue | Jaune → vert → bleu → rouge | Départ | Vitesses | - |
+| Wasteland Racers 2071 | Vue | Touche spéciale 1 → touche spéciale 2 → touche spéciale 3 → touche spéciale 4 | Départ et turbo | Haut : vitesse ; bas : turbo | - |
+| Frenzy Express | Choix à droite | aucune | Départ | aucune | - |
+| Sega Rally (MAME) | Vue | Frein à main | Départ | Vitesses | - |
+| GTI Club (MAME) | Boîte auto/manuelle | Frein à main | Départ et vue | Vitesses | - |
+| Indy 500, Over Rev, Sega Touring Car (MAME) | Zoom avant | Zoom arrière | Départ | Vitesses | - |
+| Hydra | Gâchette gauche + gâchette droite | Turbo | Pouce gauche + pouce droit | Manche avant / arrière | - |
+| Vapor TRX | Vue gauche → vue droite | Gâchette gauche + gâchette droite | Pouce gauche + pouce droit | Manche avant / arrière | - |
+| Spy Hunter | Missiles | Huile → fumée | Départ et camion d’armes | Haut : vitesse ; bas : mitrailleuse | - |
+| Spy Hunter 2 | Mitrailleuse | Missiles → huile → fumée | Départ et camion d’armes | Vitesses | - |
+| Thrash Rally, Neo Drift Out | Bouton C | Bouton D | Départ | Vitesses | - |
+| Road Riot 4WD | Tir gauche | Tir droit | Départ | aucune | - |
+| Road Fighter | Bouton 1 | Bouton 2 | Départ | aucune | - |
+| Rally Bike | Bouton 1 | Bouton 2 | Départ | aucune | - |
+| Stadium Cross | Attaque | Cabrage | Départ | aucune | - |
+| Chequered Flag | Bouton 2 | Vitesse | Départ | aucune | - |
+| Motor Raid | Coup de pied | Coup de poing | Départ | aucune | - |
+| Maximum Speed | Rapport haut | Rapport bas | Départ et vue | Haut : rapport haut ; bas : rapport bas | - |
+| F-Zero AX | Vue 1 → vue 2 → vue 3 → vue 4 | Turbo | Départ | Monter / descendre | Palette gauche, palette droite |
+| Mario Kart Arcade GP 1 et 2 | Objet | Annuler | Départ | Haut : objet | - |
+| The King of Route 66 | Vue | Klaxon | Départ + essuie-glace | Vitesses | - |
+| OutRunners | Musique du DJ | Musique suivante | Départ | Vitesses | Musique précédente |
+| Cool Riders | Musique précédente | Musique suivante | Départ | Vitesses | - |
+| Harley-Davidson & L.A. Riders | Vue | Frein arrière | Départ + musique | Vitesses | - |
+| Chase Bombers | Nitro | Bouton 5 | Départ | Haut : vitesse | - |
+| Driver's Edge | Turbo | Dépanneuse → klaxon → ventilateur | Démarreur | Vitesses | - |
+| Roads Edge, Xtreme Rally | Vue 1 → vue 2 | Musique 1 → musique 2 → musique 3 → musique 4 | Départ | Vitesses | - |
+| Cruis'n Exotica | Vue 1 → vue 2 → vue 3 → vue 4 | Radio | Départ | Vitesses | - |
+| Sega Driving Simulator, Tokyo Bus Guide | Vue | Clignotant gauche → clignotant droit | Départ ; et aussi annonce → portes → klaxon | Vitesses | - |
+| ATV Track | Frein gauche | Frein droit | Départ | aucune | - |
+| Daytona USA (Keisho et Supermodel) | Vue 1 → vue 2 → vue 3 → vue 4 | Vue 2 | Départ | Vitesses | - |
+| Sega Rally (Keisho et Supermodel) | Vue | Frein à main | Départ | Vitesses | - |
+| Sega Touring Car, Super GT 24h (Keisho et Supermodel) | Zoom avant → zoom arrière | Zoom arrière | Départ | Vitesses | - |
+| Sega Rally 2 (Keisho et Supermodel) | Vue | Frein à main | Départ | Vitesses | - |
+| Sega Rally 3 | Vue | Frein à main | Départ | Vitesses | - |
+| D1GP Arcade | Vue | Frein à main | Départ | Vitesses | - |
+| Thrill Drive | aucune | Frein à main | Départ | Vitesses | - |
+| Daytona Championship USA | Vue 1 → vue 2 → vue 3 → vue 4 | Vue 2 | Départ | Vitesses | - |
+
+## Quatre boutons de vue
+
+Profils : `ControlSets-4VB-UpDn` et `ControlSets-4VB-H4`.
+
+| Jeu | Vue 1 | Vue 2 | Vue 3 | Vue 4 | Start | Levier | Sans bouton |
+|:--|:--|:--|:--|:--|:--|:--|:--|
+| Battle Gear 4 Tuned et Pro | Vue | Frein à main | aucune | aucune | Départ | Vitesses | - |
+| Valve Limit R, NASCAR Racing, NASCAR Team Racing | Vue | Frein à main | Nitro | aucune | Départ | Vitesses | - |
+| Need for Speed Underground | Vue | Frein à main | Nitro | aucune | Départ et remise en piste | Vitesses | - |
+| DiRT Showdown | Vue | aucune | Turbo | aucune | Départ | aucune | - |
+| R-Tuned | Vue | aucune | Turbo | aucune | Départ | Vitesses | - |
+| Maximum Heat | Vue | aucune | Nitro | aucune | Départ | Vitesses | - |
+| Dead Heat, Dead Heat Riders | Vue | aucune | Nitro | aucune | Départ | Vitesses | - |
+| Wangan Midnight Maximum Tune 3 | Vue | aucune | Réponse aux défis | aucune | Départ | Vitesses | - |
+| Wangan Midnight Maximum Tune 5 et 6 | Vue | Réponse aux défis | aucune | aucune | Départ | Vitesses | - |
+| Cars | aucune | Saut | Retournement | aucune | Départ | aucune | - |
+| Wacky Races | Vue | Objet | aucune | aucune | Départ | aucune | - |
+| Batman | Vue | Tir | Frein à main | aucune | Départ | aucune | - |
+| Sonic & SEGA All-Stars Racing | aucune | Objet | aucune | aucune | Départ | aucune | - |
+| Mario Kart Arcade GP DX | aucune | Objet | Bouton Mario | aucune | Départ | Bas : objet | - |
+| GTI Club Supermini Festa | aucune | Bouton d’action | aucune | aucune | Départ | Vitesses | - |
+| Let's Go Safari | Vue | Parcours 3 → parcours 4 → parcours 2 → parcours 1 | Parcours 3 → parcours 4 → parcours 2 → parcours 1 | aucune | Feu d’artifice | Vitesses | - |
+| Tokyo Cop (linuxloader) | Vue | Sirène | aucune | aucune | Départ et klaxon | aucune | - |
+| Cruis'n Blast | Vue | Musique | aucune | aucune | Départ et turbo | aucune | - |
+| Fast and Furious Super Bikes 2 | Vue | aucune | Musique | aucune | Départ | Vitesses | - |
+| Fast and Furious, Super Bikes, SuperCars | Vue | Frein à main | aucune | aucune | Départ | Vitesses | - |
+| Winter X Games SnoCross | Vue | Boules de neige | aucune | aucune | Départ et nitro | aucune | - |
+| Chase H.Q. 2 | Nitro | Nitro du levier | aucune | aucune | Départ | Vitesses | - |
+| Sega World Drivers Championship | Vue | aucune | Jaune → vert → bleu → rouge | Jaune → vert → bleu → rouge | Départ | Vitesses | - |
+| Wasteland Racers 2071 | Vue | Touche spéciale 1 → touche spéciale 2 → touche spéciale 3 → touche spéciale 4 | aucune | aucune | Départ et turbo | Haut : vitesse ; bas : turbo | - |
+| Frenzy Express | Choix à droite | aucune | aucune | aucune | Départ | aucune | - |
+| Sega Rally (MAME) | Vue | Frein à main | aucune | aucune | Départ | Vitesses | - |
+| GTI Club (MAME) | Boîte auto/manuelle | Frein à main | aucune | aucune | Départ et vue | Vitesses | - |
+| Indy 500, Over Rev, Sega Touring Car (MAME) | Zoom avant | Zoom arrière | aucune | aucune | Départ | Vitesses | - |
+| Hydra | Turbo | Gâchette gauche + gâchette droite | Pouce gauche | Pouce droit | aucune | Manche avant / arrière | - |
+| Vapor TRX | Vue gauche | Vue droite | Gâchette gauche | Gâchette droite | Pouce gauche + pouce droit | Manche avant / arrière | - |
+| Spy Hunter | Missiles | Huile | Fumée | Mitrailleuse | Départ et camion d’armes | Haut : vitesse ; bas : mitrailleuse | - |
+| Spy Hunter 2 | Missiles | Huile | Fumée | Mitrailleuse | Départ et camion d’armes | Vitesses | - |
+| Thrash Rally, Neo Drift Out | aucune | aucune | Bouton C | Bouton D | Départ | Vitesses | - |
+| Road Riot 4WD | Tir gauche | Tir droit | aucune | aucune | Départ | aucune | - |
+| Road Fighter | Bouton 1 | Bouton 2 | aucune | aucune | Départ | aucune | - |
+| Rally Bike | Bouton 1 | Bouton 2 | aucune | aucune | Départ | aucune | - |
+| Stadium Cross | Attaque | Cabrage | aucune | aucune | Départ | aucune | - |
+| Chequered Flag | Bouton 2 | Vitesse | aucune | aucune | Départ | aucune | - |
+| Motor Raid | Coup de pied | Coup de poing | aucune | aucune | Départ | aucune | - |
+| Maximum Speed | Rapport haut | Rapport bas | aucune | aucune | Départ et vue | Haut : rapport haut ; bas : rapport bas | - |
+| F-Zero AX | Vue 1 → vue 2 → vue 3 → vue 4 | Turbo | Palette gauche | Palette droite | Départ | Monter / descendre | - |
+| Mario Kart Arcade GP 1 et 2 | Objet | Annuler | aucune | aucune | Départ | Haut : objet | - |
+| The King of Route 66 | Vue | Klaxon | Essuie-glace | aucune | Départ | Vitesses | - |
+| OutRunners | Musique du DJ | Musique précédente | Musique suivante | aucune | Départ | Vitesses | - |
+| Cool Riders | Musique précédente | Musique suivante | aucune | aucune | Départ | Vitesses | - |
+| Harley-Davidson & L.A. Riders | Vue | Frein arrière | Musique | aucune | Départ | Vitesses | - |
+| Chase Bombers | Nitro | Bouton 5 | aucune | aucune | Départ | Haut : vitesse | - |
+| Driver's Edge | Turbo | Ventilateur | Dépanneuse | Klaxon | Démarreur | Vitesses | - |
+| Roads Edge, Xtreme Rally | Vue 1 | Vue 2 | Musique 1 → musique 2 → musique 3 → musique 4 | Musique 1 → musique 2 → musique 3 → musique 4 | Départ | Vitesses | - |
+| Cruis'n Exotica | Vue précédente | Vue suivante | aucune | Radio | Départ | Vitesses | - |
+| Sega Driving Simulator, Tokyo Bus Guide | Vue | Annonce → portes → klaxon | Clignotant gauche | Clignotant droit | Départ | Vitesses | - |
+| ATV Track | Frein gauche | Frein droit | aucune | aucune | Départ | aucune | - |
+| Daytona USA (Keisho et Supermodel) | Vue 1 | Vue 2 | Vue 3 | Vue 4 | Départ | Vitesses | - |
+| Sega Rally (Keisho et Supermodel) | Vue | Frein à main | aucune | aucune | Départ | Vitesses | - |
+| Sega Touring Car, Super GT 24h (Keisho et Supermodel) | Zoom avant | Zoom arrière | aucune | aucune | Départ | Vitesses | - |
+| Sega Rally 2 (Keisho et Supermodel) | Vue | Frein à main | aucune | aucune | Départ | Vitesses | - |
+| Sega Rally 3 | Vue | Frein à main | aucune | aucune | Départ | Vitesses | - |
+| D1GP Arcade | Vue | Frein à main | aucune | aucune | Départ | Vitesses | - |
+| Thrill Drive | aucune | Frein à main | aucune | aucune | Départ | Vitesses | - |
+| Daytona Championship USA | Vue 1 | Vue 2 | Vue 3 | Vue 4 | Départ | Vitesses | - |
+
+## Quatre boutons de vue, frein à main et levier en H
+
+Profils : `ControlSets-4VB+HandBrake-H4`.
+
+| Jeu | Vue 1 | Vue 2 | Vue 3 | Vue 4 | Frein à main | Start | Levier | Sans bouton |
+|:--|:--|:--|:--|:--|:--|:--|:--|:--|
+| Battle Gear 4 Tuned et Pro | Vue | aucune | aucune | aucune | Frein à main | Départ | Vitesses | - |
+| Valve Limit R, NASCAR Racing, NASCAR Team Racing | Vue | Nitro | aucune | aucune | Frein à main | Départ | Vitesses | - |
+| Need for Speed Underground | Vue | Nitro | aucune | aucune | Frein à main | Départ et remise en piste | Vitesses | - |
+| DiRT Showdown | Vue | Turbo | aucune | aucune | aucune | Départ | aucune | - |
+| R-Tuned | Vue | Turbo | aucune | aucune | aucune | Départ | Vitesses | - |
+| Maximum Heat | Vue | Nitro | aucune | aucune | aucune | Départ | Vitesses | - |
+| Dead Heat, Dead Heat Riders | Vue | Nitro | aucune | aucune | aucune | Départ | Vitesses | - |
+| Wangan Midnight Maximum Tune 3 | Vue | Réponse aux défis | aucune | aucune | aucune | Départ | Vitesses | - |
+| Wangan Midnight Maximum Tune 5 et 6 | Vue | Réponse aux défis | aucune | aucune | aucune | Départ | Vitesses | - |
+| Cars | aucune | Saut | Retournement | aucune | aucune | Départ | aucune | - |
+| Wacky Races | Vue | Objet | aucune | aucune | aucune | Départ | aucune | - |
+| Batman | Vue | Tir | aucune | aucune | Frein à main | Départ | aucune | - |
+| Sonic & SEGA All-Stars Racing | aucune | Objet | aucune | aucune | aucune | Départ | aucune | - |
+| Mario Kart Arcade GP DX | aucune | Objet | Bouton Mario | aucune | aucune | Départ | Bas : objet | - |
+| GTI Club Supermini Festa | aucune | Bouton d’action | aucune | aucune | aucune | Départ | Vitesses | - |
+| Let's Go Safari | Vue | Parcours 3 → parcours 4 → parcours 2 → parcours 1 | Parcours 3 → parcours 4 → parcours 2 → parcours 1 | aucune | aucune | Feu d’artifice | Vitesses | - |
+| Tokyo Cop (linuxloader) | Vue | Sirène | aucune | aucune | aucune | Départ et klaxon | aucune | - |
+| Cruis'n Blast | Vue | Musique | aucune | aucune | aucune | Départ et turbo | aucune | - |
+| Fast and Furious Super Bikes 2 | Vue | Musique | aucune | aucune | aucune | Départ | Vitesses | - |
+| Fast and Furious, Super Bikes, SuperCars | Vue | aucune | aucune | aucune | Frein à main | Départ | Vitesses | - |
+| Winter X Games SnoCross | Vue | Boules de neige | aucune | aucune | aucune | Départ et nitro | aucune | - |
+| Chase H.Q. 2 | Nitro | Nitro du levier | aucune | aucune | aucune | Départ | Vitesses | - |
+| Sega World Drivers Championship | Vue | aucune | Jaune → vert → bleu → rouge | Jaune → vert → bleu → rouge | aucune | Départ | Vitesses | - |
+| Wasteland Racers 2071 | Vue | Touche spéciale 1 → touche spéciale 2 → touche spéciale 3 → touche spéciale 4 | aucune | aucune | aucune | Départ et turbo | Haut : vitesse ; bas : turbo | - |
+| Frenzy Express | Choix à droite | aucune | aucune | aucune | aucune | Départ | aucune | - |
+| Sega Rally (MAME) | Vue | aucune | aucune | aucune | Frein à main | Départ | Vitesses | - |
+| GTI Club (MAME) | Boîte auto/manuelle | aucune | aucune | aucune | Frein à main | Départ et vue | Vitesses | - |
+| Indy 500, Over Rev, Sega Touring Car (MAME) | Zoom avant | Zoom arrière | aucune | aucune | aucune | Départ | Vitesses | - |
+| Hydra | Turbo | Gâchette gauche + gâchette droite | Pouce gauche | Pouce droit | aucune | aucune | Manche avant / arrière | - |
+| Vapor TRX | Vue gauche | Vue droite | Gâchette gauche | Gâchette droite | aucune | Pouce gauche + pouce droit | Manche avant / arrière | - |
+| Spy Hunter | Missiles | Huile | Fumée | Mitrailleuse | aucune | Départ et camion d’armes | Haut : vitesse ; bas : mitrailleuse | - |
+| Spy Hunter 2 | Missiles | Huile | Fumée | Mitrailleuse | aucune | Départ et camion d’armes | Vitesses | - |
+| Thrash Rally, Neo Drift Out | aucune | aucune | Bouton C | Bouton D | aucune | Départ | Vitesses | - |
+| Road Riot 4WD | Tir gauche | Tir droit | aucune | aucune | aucune | Départ | aucune | - |
+| Road Fighter | Bouton 1 | Bouton 2 | aucune | aucune | aucune | Départ | aucune | - |
+| Rally Bike | Bouton 1 | Bouton 2 | aucune | aucune | aucune | Départ | aucune | - |
+| Stadium Cross | Attaque | Cabrage | aucune | aucune | aucune | Départ | aucune | - |
+| Chequered Flag | Bouton 2 | Vitesse | aucune | aucune | aucune | Départ | aucune | - |
+| Motor Raid | Coup de pied | Coup de poing | aucune | aucune | aucune | Départ | aucune | - |
+| Maximum Speed | Rapport haut | Rapport bas | aucune | aucune | aucune | Départ et vue | Haut : rapport haut ; bas : rapport bas | - |
+| F-Zero AX | Vue 1 → vue 2 → vue 3 → vue 4 | Turbo | Palette gauche | Palette droite | aucune | Départ | Monter / descendre | - |
+| Mario Kart Arcade GP 1 et 2 | Objet | Annuler | aucune | aucune | aucune | Départ | Haut : objet | - |
+| The King of Route 66 | Vue | Klaxon | Essuie-glace | aucune | aucune | Départ | Vitesses | - |
+| OutRunners | Musique du DJ | Musique précédente | Musique suivante | aucune | aucune | Départ | Vitesses | - |
+| Cool Riders | Musique précédente | Musique suivante | aucune | aucune | aucune | Départ | Vitesses | - |
+| Harley-Davidson & L.A. Riders | Vue | Musique | aucune | aucune | Frein arrière | Départ | Vitesses | - |
+| Chase Bombers | Nitro | Bouton 5 | aucune | aucune | aucune | Départ | Haut : vitesse | - |
+| Driver's Edge | Turbo | Ventilateur | Dépanneuse | Klaxon | aucune | Démarreur | Vitesses | - |
+| Roads Edge, Xtreme Rally | Vue 1 | Vue 2 | Musique 1 → musique 2 → musique 3 → musique 4 | Musique 1 → musique 2 → musique 3 → musique 4 | aucune | Départ | Vitesses | - |
+| Cruis'n Exotica | Vue précédente | Vue suivante | aucune | Radio | aucune | Départ | Vitesses | - |
+| Sega Driving Simulator, Tokyo Bus Guide | Vue | Annonce → portes → klaxon | Clignotant gauche | Clignotant droit | aucune | Départ | Vitesses | - |
+| ATV Track | Frein gauche | Frein droit | aucune | aucune | aucune | Départ | aucune | - |
+| Daytona USA (Keisho et Supermodel) | Vue 1 | Vue 2 | Vue 3 | Vue 4 | aucune | Départ | Vitesses | - |
+| Sega Rally (Keisho et Supermodel) | Vue | aucune | aucune | aucune | Frein à main | Départ | Vitesses | - |
+| Sega Touring Car, Super GT 24h (Keisho et Supermodel) | Zoom avant | Zoom arrière | aucune | aucune | aucune | Départ | Vitesses | - |
+| Sega Rally 2 (Keisho et Supermodel) | Vue | aucune | aucune | aucune | Frein à main | Départ | Vitesses | - |
+| Sega Rally 3 | Vue | aucune | aucune | aucune | Frein à main | Départ | Vitesses | - |
+| D1GP Arcade | Vue | aucune | aucune | aucune | Frein à main | Départ | Vitesses | - |
+| Thrill Drive | aucune | aucune | aucune | aucune | Frein à main | Départ | Vitesses | - |
+| Daytona Championship USA | Vue 1 | Vue 2 | Vue 3 | Vue 4 | aucune | Départ | Vitesses | - |

@@ -1,0 +1,14 @@
+{
+  "GameName": "daytona,daytonas,daytonagtx",
+  "Description": "Sega Daytona USA",
+  "ExecType": 2,
+  "OutputType": 3,
+  "ProcessName": "conhost|cmd",
+  "MainWindowTitle": "*[daytona]-Supermodel*|*[daytonagtx]-Supermodel*|*[daytonas]-Supermodel*",
+  "PriorityLevel": 1,
+  "AddressesValues": [],
+  "MatchingWordValues": [],
+  "ForceSoundVolume": -1.0,
+  "ScriptFilename": "init.lua",
+  "KeyStrokeMode": 0
+}

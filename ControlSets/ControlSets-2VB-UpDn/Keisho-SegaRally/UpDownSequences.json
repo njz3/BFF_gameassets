@@ -1,6 +1,6 @@
 [
   {
-    "Enabled": true,
+    "Enabled": false,
     "Name": "2VR->4VR",
     "MappedButtons": [
       4,

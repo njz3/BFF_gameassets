@@ -1,0 +1,178 @@
+[
+  {
+    "Name": "",
+    "IsInvertedLogic": false,
+    "IsToggle": false,
+    "Source": 1,
+    "SourceName": "",
+    "SourceBit": 0,
+    "Type": 0,
+    "ValueBase": 0,
+    "SourceOutput": 0
+  },
+  {
+    "Name": "LampItemGreen",
+    "IsInvertedLogic": false,
+    "IsToggle": false,
+    "Source": 4,
+    "SourceName": "LampItemGreen",
+    "SourceBit": 0,
+    "Type": 0,
+    "ValueBase": 0,
+    "SourceOutput": 0
+  },
+  {
+    "Name": "LampStart",
+    "IsInvertedLogic": false,
+    "IsToggle": false,
+    "Source": 4,
+    "SourceName": "LampStart",
+    "SourceBit": 0,
+    "Type": 0,
+    "ValueBase": 0,
+    "SourceOutput": 0
+  },
+  {
+    "Name": "",
+    "IsInvertedLogic": false,
+    "IsToggle": false,
+    "Source": 1,
+    "SourceName": "",
+    "SourceBit": 3,
+    "Type": 0,
+    "ValueBase": 0,
+    "SourceOutput": 0
+  },
+  {
+    "Name": "LampItemRed",
+    "IsInvertedLogic": false,
+    "IsToggle": false,
+    "Source": 4,
+    "SourceName": "LampItemRed",
+    "SourceBit": 0,
+    "Type": 0,
+    "ValueBase": 0,
+    "SourceOutput": 0
+  },
+  {
+    "Name": "LampItemBlue",
+    "IsInvertedLogic": false,
+    "IsToggle": false,
+    "Source": 4,
+    "SourceName": "LampItemBlue",
+    "SourceBit": 0,
+    "Type": 0,
+    "ValueBase": 0,
+    "SourceOutput": 0
+  },
+  {
+    "Name": "",
+    "IsInvertedLogic": false,
+    "IsToggle": false,
+    "Source": 1,
+    "SourceName": "",
+    "SourceBit": 6,
+    "Type": 0,
+    "ValueBase": 0,
+    "SourceOutput": 0
+  },
+  {
+    "Name": "LampLeader",
+    "IsInvertedLogic": false,
+    "IsToggle": false,
+    "Source": 4,
+    "SourceName": "LampLeader",
+    "SourceBit": 0,
+    "Type": 0,
+    "ValueBase": 0,
+    "SourceOutput": 0
+  },
+  {
+    "Name": "",
+    "IsInvertedLogic": false,
+    "IsToggle": false,
+    "Source": 1,
+    "SourceName": "",
+    "SourceBit": 8,
+    "Type": 0,
+    "ValueBase": 0,
+    "SourceOutput": 0
+  },
+  {
+    "Name": "",
+    "IsInvertedLogic": false,
+    "IsToggle": false,
+    "Source": 1,
+    "SourceName": "",
+    "SourceBit": 9,
+    "Type": 0,
+    "ValueBase": 0,
+    "SourceOutput": 0
+  },
+  {
+    "Name": "",
+    "IsInvertedLogic": false,
+    "IsToggle": false,
+    "Source": 1,
+    "SourceName": "",
+    "SourceBit": 10,
+    "Type": 0,
+    "ValueBase": 0,
+    "SourceOutput": 0
+  },
+  {
+    "Name": "",
+    "IsInvertedLogic": false,
+    "IsToggle": false,
+    "Source": 1,
+    "SourceName": "",
+    "SourceBit": 11,
+    "Type": 0,
+    "ValueBase": 0,
+    "SourceOutput": 0
+  },
+  {
+    "Name": "",
+    "IsInvertedLogic": false,
+    "IsToggle": false,
+    "Source": 1,
+    "SourceName": "",
+    "SourceBit": 12,
+    "Type": 0,
+    "ValueBase": 0,
+    "SourceOutput": 0
+  },
+  {
+    "Name": "",
+    "IsInvertedLogic": false,
+    "IsToggle": false,
+    "Source": 1,
+    "SourceName": "",
+    "SourceBit": 13,
+    "Type": 0,
+    "ValueBase": 0,
+    "SourceOutput": 0
+  },
+  {
+    "Name": "",
+    "IsInvertedLogic": false,
+    "IsToggle": false,
+    "Source": 1,
+    "SourceName": "",
+    "SourceBit": 14,
+    "Type": 0,
+    "ValueBase": 0,
+    "SourceOutput": 0
+  },
+  {
+    "Name": "",
+    "IsInvertedLogic": false,
+    "IsToggle": false,
+    "Source": 1,
+    "SourceName": "",
+    "SourceBit": 15,
+    "Type": 0,
+    "ValueBase": 0,
+    "SourceOutput": 0
+  }
+]

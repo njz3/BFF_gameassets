@@ -1,0 +1,14 @@
+{
+  "GameName": "lemans24",
+  "Description": "Le Mans 24 ",
+  "ExecType": 2,
+  "OutputType": 3,
+  "ProcessName": "conhost|cmd",
+  "MainWindowTitle": "*[lemans24]-Supermodel*",
+  "PriorityLevel": 0,
+  "AddressesValues": [],
+  "MatchingWordValues": [],
+  "ForceSoundVolume": -1.0,
+  "ScriptFilename": "init.lua",
+  "KeyStrokeMode": 0
+}

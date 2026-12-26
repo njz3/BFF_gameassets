@@ -71,5 +71,22 @@
     "DownRawInputIndex": 9,
     "NeutralDelay_ms": 200,
     "Maintain_ms": 1000
+  },
+  {
+    "Enabled": true,
+    "Name": "Input 6 cycle",
+    "MappedButtons": [
+      6,
+      7,
+      5,
+      4
+    ],
+    "IsNeutralFirstBtn": false,
+    "CanRollOver": true,
+    "Board": 1,
+    "UpRawInputIndex": 5,
+    "DownRawInputIndex": -1,
+    "NeutralDelay_ms": 0,
+    "Maintain_ms": 1000
   }
 ]
